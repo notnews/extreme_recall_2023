@@ -1,0 +1,28 @@
+# Generated from https://github.com/soodoku/soodoku.github.io/blob/main/research/catalog.json
+# Edit the catalog, not this file.
+cff-version: 1.2.0
+message: If you use these materials, please cite the paper.
+title: "Replication materials for: Extreme Recall: Which Politicians Come to Mind?"
+authors:
+  - given-names: "Gaurav"
+    family-names: "Sood"
+  - given-names: "Daniel"
+    family-names: "Weitzel"
+repository-code: "https://github.com/notnews/extreme_recall_2023"
+url: "https://gsood.com/research/extreme-recall-which-politicians-come-to-mind/"
+preferred-citation:
+  type: article
+  title: "Extreme Recall: Which Politicians Come to Mind?"
+  authors:
+    - given-names: "Gaurav"
+      family-names: "Sood"
+    - given-names: "Daniel"
+      family-names: "Weitzel"
+  journal: "Journal of Elections, Public Opinion and Parties"
+  volume: "35"
+  issue: "2"
+  start: "247"
+  end: "268"
+  year: 2025
+  doi: "10.1080/17457289.2025.2474411"
+  url: "https://doi.org/10.1080/17457289.2025.2474411"
