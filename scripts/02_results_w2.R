@@ -11,6 +11,7 @@ library("lme4")
 
 # Source the data file
 source("scripts/00_survey_df_clean.R")
+source("scripts/recall_order.R")
 
 ## Data
 list_bonica <- c(
@@ -43,35 +44,21 @@ list_bonica <- c(
   "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee")
 
 df_er_open_w2 <-
-  df_er_open_w2 |> 
-  ungroup() |> 
-  mutate(recipient.cfscore.dyn = ifelse(is.na(politican_clean_count), NA, recipient.cfscore.dyn),
-         recipient.cfscore.dyn = ifelse(party_open_q != party_name, NA, recipient.cfscore.dyn),
-         recipient.cfscore.dyn_scaled1 = ifelse(party_open_q == "Democrat", recipient.cfscore.dyn, NA),
-         recipient.cfscore.dyn_scaled2 = ifelse(party_open_q == "Republican", recipient.cfscore.dyn, NA),
-         recipient.cfscore.dyn_scaled_comb = coalesce(abs(recipient.cfscore.dyn_scaled1),recipient.cfscore.dyn_scaled2),
-         recipient.cfscore.dyn_scaled_comb = rescale(recipient.cfscore.dyn_scaled_comb),
-         recipient.cfscore.dyn_scaled1 = rescale(abs(recipient.cfscore.dyn_scaled1)),
-         recipient.cfscore.dyn_scaled2 = rescale(recipient.cfscore.dyn_scaled2),
-         recipient.cfscore.dyn_scaled = coalesce(recipient.cfscore.dyn_scaled1,recipient.cfscore.dyn_scaled2),
-         recipient.cfscore.dyn_scaled_prop_1 = ifelse(party_open_q == "Democrat", recipient.cfscore.dyn_prop, NA),
-         recipient.cfscore.dyn_scaled_prop_2 = ifelse(party_open_q == "Republican", recipient.cfscore.dyn_prop, NA),
-         recipient.cfscore.dyn_scaled_moderate_1 = ifelse(party_open_q == "Democrat", recipient.cfscore.dyn_extreme, NA),
-         recipient.cfscore.dyn_scaled_moderate_2 = ifelse(party_open_q == "Republican", recipient.cfscore.dyn_extreme, NA),
-         recipient.cfscore.dyn_scaled_extreme_1 = ifelse(party_open_q == "Democrat", recipient.cfscore.dyn_moderate, NA),
-         recipient.cfscore.dyn_scaled_extreme_2 = ifelse(party_open_q == "Republican", recipient.cfscore.dyn_moderate, NA),
-         recipient.cfscore.dyn_scaled_comb = coalesce(abs(recipient.cfscore.dyn_scaled1),recipient.cfscore.dyn_scaled2),
-         recipient.cfscore.dyn_scaled_comb = rescale(recipient.cfscore.dyn_scaled_comb),
-         recipient.cfscore.dyn_scaled_prop_comb = coalesce(abs(recipient.cfscore.dyn_scaled_prop_1),recipient.cfscore.dyn_scaled_prop_2),
-         recipient.cfscore.dyn_scaled_prop_comb = rescale(recipient.cfscore.dyn_scaled_prop_comb),
-         recipient.cfscore.dyn_scaled_extreme_comb = coalesce(abs(recipient.cfscore.dyn_scaled_extreme_1),recipient.cfscore.dyn_scaled_extreme_2),
-         recipient.cfscore.dyn_scaled_extreme_comb = rescale(recipient.cfscore.dyn_scaled_extreme_comb),
-         recipient.cfscore.dyn_scaled_moderate_comb = coalesce(abs(recipient.cfscore.dyn_scaled_moderate_1),recipient.cfscore.dyn_scaled_moderate_2),
-         recipient.cfscore.dyn_scaled_moderate_comb = rescale(recipient.cfscore.dyn_scaled_moderate_comb),
-         number_inverse = ((number -4)*-1)/3,)|> 
-  dplyr::select(-c(recipient.cfscore.dyn_scaled1,recipient.cfscore.dyn_scaled2)) |> 
-  ungroup()
-
+  df_er_open_w2 |>
+  ungroup() |>
+  mutate(
+    number_inverse = inverse_order(number),
+    score_label = case_when(
+      politican_clean_count == "George W Bush, ambiguous" ~ "Bush",
+      politican_clean_count == "Hillary Clinton, ambiguous" ~ "Clinton",
+      .default = politican_clean_count
+    ),
+    recall_extremity(
+      score_label, recipient.cfscore.dyn, party_open_q,
+      bush = c("George HW Bush" = 1.282, "George W Bush, unambiguous" = 1.348),
+      clinton = c("Bill Clinton" = -1.089, "Hillary Clinton, unambiguous" = -1.223)
+    )
+  )
 
 df_polinfo <-   read_csv("data/cf_scores/dime_recipients_1979_2020.csv.gz") |> 
   dplyr::select(cycle, fecyear, bonica.rid, state, seat, cand.gender, 
@@ -250,22 +237,12 @@ figure_1_rep <-
 ggarrange(figure_1_dem, figure_1_rep, labels = c("A", "B"), ncol = 2, nrow = 1, widths = c(0.5, 0.5))
 
 ## Figure 5
-mean(df_er_open_w2$recipient.cfscore.dyn_scaled_prop_comb[df_er_open_w2$party_open_q == 'Democrat'], na.rm = TRUE)
-mean(df_er_open_w2$recipient.cfscore.dyn_scaled_prop_comb[df_er_open_w2$party_open_q == 'Republican'], na.rm = TRUE)
+means_w2 <- df_er_open_w2 |>
+  summarize(extremity = mean(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),
+            .by = party_open_q)
 
-ggplot(df_er_open_w2, aes(x = recipient.cfscore.dyn_scaled_prop_comb)) +
-  #geom_histogram(aes(x = recipient.cfscore.dyn_scaled_comb, fill = party_open_q, alpha = 0.8)) + 
-  geom_histogram(data=subset(df_er_open_w2,party_open_q == 'Democrat'),fill = "blue", alpha = 0.5) +
-  geom_histogram(data=subset(df_er_open_w2,party_open_q == 'Republican'),fill = "red", alpha = 0.5) +
-  # geom_histogram(aes(x = dwnom2), fill = "blue") + 
-  theme_bw()+
-  labs(#title = "CF Score Distribution",
-    #subtitle = "Political parties are scaled on shared min and max",
-    x = "Extremity", y = "Count", fill = "Party")  +
-  theme(legend.position = "none") +
-  geom_vline(xintercept = 0.80, linetype = "dashed", color = "blue") +
-  geom_vline(xintercept = 0.85, linetype = "dashed", color = "red") 
-## export as w2_scaled_extremity_distribution 1996x1246
+fig_5 <- with(df_er_open_w2, plot_recall_scores(recipient.cfscore.dyn_scaled_prop_comb, party_open_q))
+print(fig_5)
 
 ## Table 3
 lm_tab3_1 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
@@ -294,15 +271,15 @@ plot_model(lm_fig_6, type = "int") +
 
 ## Table 4
 lm_tab4_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1|ResponseId), data=df_closed_long_w2)
-lm_tab4_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race_ethnicity + recency + most_recent_office_f + (1|ResponseId), data=df_closed_long_w2)
+lm_tab4_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race_ethnicity + recency + cand.gender + most_recent_office_f + (1|ResponseId), data=df_closed_long_w2)
 
 screenreg(list(lm_tab4_1, lm_tab4_2),
-          custom.coef.names = c("(Intercept)", "Extremity", "Race: White", "Recent Politican",
+          custom.coef.names = c("(Intercept)", "Extremity", "Race: White", "Recent Politician", "Gender: Male",
                                 "Governor", "House", "Sec. of State", "Senate",
                                 "Vice President"))
 
 texreg(list(lm_tab4_1, lm_tab4_2),
-          custom.coef.names = c("(Intercept)", "Extremity", "Race: White", "Recent Politican",
+          custom.coef.names = c("(Intercept)", "Extremity", "Race: White", "Recent Politician", "Gender: Male",
                                 "Governor", "House", "Sec. of State", "Senate",
                                 "Vice President"))
 

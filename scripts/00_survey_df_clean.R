@@ -253,62 +253,9 @@ df_er_open_w2 <-
          recency_num = ifelse(recency == "recent", 1, 0),
          recall_white = ifelse(race_ethnicity == "W", 1, 0),
          pres_gov_dummy = ifelse(most_recent_office %in% c("governor", "president"), 1, 0),
-         # fix the HW Bush issue in the DIME data 
-         recipient.cfscore.dyn = ifelse(bonica.rid == "cand3334nominee", 1.348, recipient.cfscore.dyn),
-         recipient.cfscore.dyn = ifelse(bonica.rid == "cand3334nominee", 1.348, recipient.cfscore.dyn),
-         ## proportional coding
-         bush_assign = ifelse(politican_clean == "George W Bush, ambiguous", sample(c("Senior", "Junior"), prob = c(0.22, 0.78)), NA),
-         clinton_assign = ifelse(politican_clean == "Hillary Clinton, ambiguous", sample(c("Bill", "Hillary"), prob = c(0.54, 0.46)), NA),
-         recipient.cfscore.dyn_prop = case_when(
-           bush_assign == "Junior" ~ 1.348,
-           bush_assign == "Senior" ~ 1.282,
-           clinton_assign == "Bill" ~ -1.089,
-           clinton_assign == "Hillary" ~ -1.223,
-           .default = recipient.cfscore.dyn),
-         recipient.cfscore_prop = case_when(
-           bush_assign == "Junior" ~ 1.205,
-           bush_assign == "Senior" ~ 0.992,
-           clinton_assign == "Bill" ~ -0.960,
-           clinton_assign == "Hillary" ~ -1.055,
-           .default = recipient.cfscore),
-         politican_clean_prop = case_when(
-           bush_assign == "Junior" ~ "George W Bush, unambiguous",
-           bush_assign == "Senior" ~ "George HW Bush",
-           clinton_assign == "Bill" ~ "Bill Clinton",
-           clinton_assign == "Hillary" ~ "Hillary Clinton, unambiguous",
-           .default = politican_clean),
-         bonica.rid_prop = case_when(
-           bush_assign == "Junior" ~ "cand3334nominee",
-           bush_assign == "Senior" ~ "cand3332nominee",
-           clinton_assign == "Bill" ~ "cand3333nominee",
-           clinton_assign == "Hillary" ~ "cand1572nominee",
-           .default = bonica.rid),
-         # extreme coding
-         recipient.cfscore.dyn_extreme = recipient.cfscore.dyn,
-         recipient.cfscore_extreme = recipient.cfscore,
-         politican_clean_extreme = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ "George W Bush, unambiguous",
-           politican_clean == "Hillary Clinton, ambiguous" ~ "Hillary Clinton, unambiguous",
-           .default = politican_clean),
-         bonica.rid_extreme = bonica.rid,
-         # moderate coding 
-         recipient.cfscore.dyn_moderate = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ 1.282,
-           politican_clean == "Hillary Clinton, ambiguous" ~ -1.089,
-           .default = recipient.cfscore.dyn),
-         recipient.cfscore_moderate = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ 0.992,
-           politican_clean == "Hillary Clinton, ambiguous" ~ -0.960,
-           .default = recipient.cfscore),
-         politican_clean_moderate = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ "George HW Bush",
-           politican_clean == "Hillary Clinton, ambiguous" ~ "Bill Clinton",
-           .default = politican_clean),
-         bonica.rid_moderate = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ "cand3332nominee",
-           politican_clean == "Hillary Clinton, ambiguous" ~ "cand3333nominee",
-           .default = bonica.rid)) |> 
-  dplyr::select(-c(bush_assign,clinton_assign))
+         # Use the last nonmissing George W. Bush score retained by the study.
+         recipient.cfscore.dyn = if_else(bonica.rid %in% "cand3334nominee", 1.348, recipient.cfscore.dyn)) |>
+  ungroup()
 rm(df_open_ids, df_open_ids_complicated)
 
 ## Process the closed responses and merge the other data with that 
