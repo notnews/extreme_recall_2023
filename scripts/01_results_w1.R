@@ -289,34 +289,12 @@ df_w1_complete |>
   add_tally(recalled_frequency) 
 
 
-df_w1_complete |> 
-  dplyr::select(ResponseId, recall_party, recall_order, name) |> 
-  group_by(ResponseId, recall_party) |> 
-  add_count(name = "recalled_number") |> 
-  dplyr::select(ResponseId, recall_party,recalled_number) |> 
-  distinct() |> 
-  arrange(ResponseId) |> 
-  ungroup() |> 
-  add_tally(recalled_number, name = "recalled_total") |> 
-  group_by(recalled_number) |> 
-  add_count(name = "recalled_categories") |> 
-  dplyr::select(recalled_categories, recalled_total) |> 
-  distinct() |> 
-  ungroup() |> 
-  mutate(recalled_proportion = recalled_categories/sum(recalled_categories)) 
-
-df_w1_complete |> 
-  ungroup() |> 
-  dplyr::select(ResponseId, party_name, politicians_open_count) |> 
-  distinct() |> 
-  dplyr::select(party_name, politicians_open_count) |> 
-  group_by(party_name, politicians_open_count) |> 
-  add_count() |> 
-  distinct()
-
-
-
-
+study1_counts <- df_w1_complete |>
+  ungroup() |>
+  distinct(ResponseId, recall_party, politicians_open_count)
+stopifnot(!anyDuplicated(study1_counts[c("ResponseId", "recall_party")]),
+          all(count(study1_counts, ResponseId)$n == 2))
+count(study1_counts, recall_party, politicians_open_count)
 
 ## Figure 1 in text
 fig_1a_wave1 <-
@@ -500,15 +478,21 @@ library(lme4)
 lm_1 <- lm(selected ~ 1, data=df_closed_longformat_w1)
 screenreg(lm_1)
 
-lm_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1|ResponseId), data=df_closed_longformat_w1)
-lm_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race + gender + most_recent_office_f + (1|ResponseId), data=df_closed_longformat_w1)
-lm_3 <- lmer(selected ~ recent + race + gender + most_recent_office_f + (1|ResponseId), data=df_closed_longformat_w1)
+# Study 1 Table 2 uses a score absent from the archived choice file.
+# The column named extremity covers only 22 leaders and omits all earlier ones.
+if ("recipient.cfscore.dyn_scaled_comb" %in% names(df_closed_longformat_w1)) {
+  lm_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1|ResponseId), data=df_closed_longformat_w1)
+  lm_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race + gender + most_recent_office_f + (1|ResponseId), data=df_closed_longformat_w1)
+  lm_3 <- lmer(selected ~ recent + race + gender + most_recent_office_f + (1|ResponseId), data=df_closed_longformat_w1)
 
 
-screenreg(list(lm_1, lm_2, lm_3),
-          custom.coef.names = c("(Intercept)", "Extremity", "Race: White", "Gender: Male",
-                                "Vice President", "House", "Governor", "Senate", "Contemporaneous"))
+  screenreg(list(lm_1, lm_2, lm_3),
+            custom.coef.names = c("(Intercept)", "Extremity", "Race: White", "Gender: Male",
+                                  "Vice President", "House", "Governor", "Senate", "Contemporaneous"))
 
+} else {
+  warning("Study 1 Table 2 unavailable. Missing recipient.cfscore.dyn_scaled_comb.")
+}
 
 df_int <-
   df_w1_complete |> 
@@ -533,16 +517,9 @@ plot_model(lm_2_6, type = "int") +
 
 
 ## Inline numbers
-df_w1_complete |> 
-  ungroup() |> 
-  dplyr::select(ResponseId, party_name, politicians_open_count) |> 
-  distinct() |> 
-  dplyr::select(politicians_open_count) |> 
-  group_by(politicians_open_count) |> 
-  add_count() |> 
-  distinct() |> 
-  ungroup() |> 
-  mutate(poportion = n/sum(n))
+study1_counts |>
+  count(politicians_open_count) |>
+  mutate(proportion = n / sum(n))
 
 df_w1_complete |> 
   ungroup() |> 
@@ -558,16 +535,3 @@ df_w1_complete |>
   ungroup() |> 
   add_tally(recalled_frequency) |> 
   print(n = 15)
-
-
-
-# Number of three politicians
-df_w1_complete |> 
-  dplyr::select(ResponseId, politicians_open_count) |> 
-  distinct() |> 
-  add_count(politicians_open_count) |> 
-  dplyr::select(politicians_open_count, n) |> 
-  distinct()
-
-328/(328+55+9+2)
-# 0.8324873

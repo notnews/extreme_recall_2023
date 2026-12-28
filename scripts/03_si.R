@@ -1,43 +1,14 @@
 # SI 1 Number of Recalled Politicians
 # Figure SI 1.1: Number of politicians recalled in open-ended questions in Study 1
-df_w1_complete |> 
-  ungroup() |> 
-  dplyr::select(ResponseId, party_name, politicians_open_count) |> 
-  distinct() |> 
+study1_counts |>
   ggplot(aes(x = politicians_open_count)) +
   geom_bar(aes(y = after_stat(count / sum(count)))) + theme_bw() +
   labs(title = "Number of politicians recalled in the open-ended questions (Study 1)",
-       y = "Proportion",
+       y = "Proportion of party prompts",
        x = "Number of politicians recalled")
 
-# Figure SI 1.2: Number of politicians recalled in open-ended questions in Study 2
-df_er_open_w2 |> 
-  ggplot(aes(x = politicians_open_count)) +
-  geom_bar(aes(y = stat(count / sum(count)))) +
-  #geom_bar() + 
-  theme_bw() +
-  labs(title = "Number of recalled politicians in the open-ended question (Study 2)",
-       y = "Proportion", x = "Number of politicians recalled")
-
-# Figure SI 1.3: Number of state and local politicians recalled in open-ended questions in Study 2
-df_er_state_open |> 
-  ggplot(aes(x = politicians_state_open_count)) +
-  geom_bar(aes(y = stat(count / sum(count)))) +
-  theme_bw() +
-  labs(title = "Number of recalled state or local politicians in the open-ended question (Study 2)",
-       y = "Proportion", x = "Number of state or local politicians recalled")
-
-# Figure SI 1.4: Number of politicians recalled in close-ended questions in Study 2
-df_er_closed_analysis |> 
-  ggplot(aes(x = politicians_closed_count)) +
-  geom_bar(aes(y = stat(count / sum(count)))) +
-  theme_bw() +
-  labs(title = "Number of recalled politicians in the close-ended question",
-       y = "Proportion", x = "Number of politicians recalled")
-
-# Table SI 1.1: Descriptive statistics of recall in Study 2
-
-## ADD inline code here
+# Study 2, Figures SI 1.2–1.4 and Table SI 1.1
+source("scripts/recall_counts.R")
 
 # SI 2 Who is Recalled?
 #Figure SI 2.1: Frequency of politicians that come to mind when people think about the parties in the open-ended questions in Study 1
@@ -102,9 +73,8 @@ ggarrange(fig_1a_wave1, fig_1b_wave1, labels = c("A", "B"), ncol = 2, nrow = 1, 
 
 ## Figure SI 2.2: Figure SI 2.2: Frequency of politicians in the open-ended questions in Study 2
 figure_1_dem <-
-  df_er_open_w2 |> 
-  ungroup() |> 
-  dplyr::select(politican_clean, party_name) |> 
+  study2_mentions |>
+  dplyr::select(politican_clean, party_name) |>
   filter(party_name %in%  c("Democrat")) |> 
   drop_na(politican_clean) |> 
   add_count(politican_clean) |> 
@@ -132,9 +102,8 @@ figure_1_dem <-
   ylim(0,0.4)
 
 figure_1_rep <-
-  df_er_open_w2 |> 
-  ungroup() |> 
-  dplyr::select(politican_clean, party_name) |> 
+  study2_mentions |>
+  dplyr::select(politican_clean, party_name) |>
   filter(party_name %in%  c("Republican")) |> 
   drop_na(politican_clean) |> 
   add_count(politican_clean) |> 
@@ -177,7 +146,7 @@ df_w1_complete |>
   coord_flip()
 
 ## Figure SI 2.4: Office of politicians named in open-ended responses in Study 2
-df_er_open |> 
+study2_mentions |>
   ungroup() |> 
   drop_na(bonica.rid) |> 
   mutate(seat = ifelse(politican_clean == "Jim Danner", "state:lower",
@@ -195,7 +164,12 @@ df_er_open |>
   coord_flip()
 
 # SI 3 Alternate Specifications
-# Table SI 3.3: Statistical models
+# Exploratory Study 2 specifications from keep_old/longformat.R.
+# The archived Table SI 3.3 concerns Study 1.
+df_open_longform <- df_er_open_w2 |>
+  ungroup() |>
+  drop_na(bonica.rid, politican_clean_count) |>
+  mutate(cand.gender = na_if(cand.gender, "U"))
 lm_5 <- lmer(number_inverse ~ recipient.cfscore.dyn_scaled_prop_comb + party_open_q + cand.gender + partisan + pol_interest_scaled + ideological_extremity_scaled + gender + (1|ResponseId), data=df_open_longform) 
 lm_6 <- lmer(recipient.cfscore.dyn_scaled_prop_comb ~number_inverse+ party_open_q + cand.gender + partisan + pol_interest_scaled + ideological_extremity_scaled + gender + (1|ResponseId), data=df_open_longform) 
 
