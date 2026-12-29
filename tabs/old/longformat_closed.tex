@@ -1,0 +1,41 @@
+\begin{table}
+\begin{center}
+\caption{Predicting what kinds of politicians are selected in closed-ended questions (Study 2).}
+\begin{tabular}{l c c}
+\hline
+ & \multicolumn{2}{c}{Selected} \\
+\cline{2-3}
+ & (1) & (2) \\
+\hline
+(Intercept)                 & $0.38^{***}$ & $0.70^{***}$  \\
+                            & $(0.01)$     & $(0.02)$      \\
+Extremity                   & $0.17^{***}$ & $0.09^{***}$  \\
+                            & $(0.01)$     & $(0.01)$      \\
+Contemporaneous             &              & $0.06^{***}$  \\
+                            &              & $(0.01)$      \\
+Race: White                 &              & $-0.02^{**}$  \\
+                            &              & $(0.01)$      \\
+Gender: Male                &              & $0.05^{***}$  \\
+                            &              & $(0.01)$      \\
+Most recent office          &              &  \\
+\quad \emph{Ref: President} &              &  \\
+\quad Vice President        &              & $-0.14^{***}$ \\
+                            &              & $(0.01)$      \\
+\quad House                 &              & $-0.51^{***}$ \\
+                            &              & $(0.01)$      \\
+\quad Secretary             &              & $0.02$        \\
+                            &              & $(0.02)$      \\
+\quad Governor              &              & $-0.49^{***}$ \\
+                            &              & $(0.01)$      \\
+\quad Senate                &              & $-0.40^{***}$ \\
+                            &              & $(0.01)$      \\
+\hline
+Num. obs.                   & $18325$      & $18325$       \\
+Num. groups: Respondents     & $733$        & $733$         \\
+\hline
+\multicolumn{3}{l}{\scriptsize{$^{***}p<0.001$; $^{**}p<0.01$; $^{*}p<0.05$}}
+\end{tabular}
+\label{table:closed_biases}
+     \caption*{\textit{Note:} Reported are the coefficients of a hierarchical linear probability model with random intercepts for respondents. Dependent variable indicates whether a respondent selected a politician from a given list.}
+\end{center}
+\end{table}
