@@ -443,6 +443,14 @@ lm_1_1 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = 
 lm_1_2 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse + party_name*number_inverse, data = df_w1_complete, se = "cluster", cluster = "ResponseId")
 
 
+dir.create(here::here("tabs"), recursive = TRUE, showWarnings = FALSE)
+etable(
+  lm_1_1,
+  lm_1_2,
+  tex = TRUE,
+  replace = TRUE,
+  file = here::here("tabs", "table_1.tex")
+)
 print(etable(lm_1_1, lm_1_2))
 
 

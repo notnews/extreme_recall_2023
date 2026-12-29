@@ -6,9 +6,9 @@ Replication materials for Gaurav Sood and Daniel Weitzel, *Extreme Recall: Which
 
 When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later.
 
-In Study 1 (MTurk; 962 Democratic and 922 Republican open-ended mentions with dynamic DIME CFscores), Barack Obama accounts for 31.1% of Democratic mentions, while John Boehner (14.5%) and George W. Bush (13.6%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.723 for Democratic mentions and 0.745 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.csv](tabs/table_si_2_2.csv) for moderate and extreme bounds).
+In Study 1 (MTurk; 962 Democratic and 922 Republican open-ended mentions with dynamic DIME CFscores), Barack Obama accounts for 31.1% of Democratic mentions, while John Boehner (14.5%) and George W. Bush (13.6%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.723 for Democratic mentions and 0.745 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
 
-In Study 2 (Lucid, January 2023; 1,563 Democratic and 1,466 Republican mentions), three leaders account for most open-ended recall in each party. Joe Biden (35.7%), Barack Obama (15.7%), and Kamala Harris (13.8%) make up 65.2% of Democratic mentions. Donald Trump (37.6%), Ron DeSantis (11.4%), and Nikki Haley (6.4%) make up 55.4% of Republican mentions. Mean scaled extremity is 0.801 for Democratic mentions and 0.846 for Republican mentions. Respondents name 2.18 national leaders on average per party, compared with 0.85 state or local leaders ([tabs/table_si_1_1.csv](tabs/table_si_1_1.csv)).
+In Study 2 (Lucid, January 2023; 1,563 Democratic and 1,466 Republican mentions), three leaders account for most open-ended recall in each party. Joe Biden (35.7%), Barack Obama (15.7%), and Kamala Harris (13.8%) make up 65.2% of Democratic mentions. Donald Trump (37.6%), Ron DeSantis (11.4%), and Nikki Haley (6.4%) make up 55.4% of Republican mentions. Mean scaled extremity is 0.801 for Democratic mentions and 0.846 for Republican mentions. Respondents name 2.18 national leaders on average per party, compared with 0.85 state or local leaders ([tabs/table_si_1_1.tex](tabs/table_si_1_1.tex)).
 
 ## Repository layout
 
@@ -24,7 +24,7 @@ In Study 2 (Lucid, January 2023; 1,563 Democratic and 1,466 Republican mentions)
 | `scripts/02_results_w2.R` | Study 2 main-text estimates and figures |
 | `scripts/03_si.R` | Supporting Information figures and tables |
 | `figs/` | Rendered figures |
-| `tabs/` | Generated summary tables (`table_si_1_1.csv`, `table_si_2_2.csv`) |
+| `tabs/` | Generated LaTeX table fragments (`table_1.tex`, `table_3.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`) |
 | `tests/testthat/` | Regression tests for coding and scaling invariants |
 | `ms/` | Manuscript (`ms/recall.pdf`) |
 | `admin/` | IRB protocols |

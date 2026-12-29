@@ -281,6 +281,14 @@ ggplot(df_er_open_w2, aes(x = recipient.cfscore.dyn_scaled_prop_comb)) +
 lm_tab3_1 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
 lm_tab3_2 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse*party_open_q, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
 
+dir.create(here::here("tabs"), recursive = TRUE, showWarnings = FALSE)
+etable(
+  lm_tab3_1,
+  lm_tab3_2,
+  tex = TRUE,
+  replace = TRUE,
+  file = here::here("tabs", "table_3.tex")
+)
 print(etable(lm_tab3_1, lm_tab3_2))
 
 ## Figure 6

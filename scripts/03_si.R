@@ -90,7 +90,15 @@ tab_si_1_1 <- tibble::tibble(
   )
 )
 dir.create(here::here("tabs"), recursive = TRUE, showWarnings = FALSE)
-readr::write_csv(tab_si_1_1, here::here("tabs", "table_si_1_1.csv"))
+tab_si_1_1 |>
+  dplyr::transmute(
+    Question = question,
+    `Respondent-party pairs` = n_respondent_party,
+    Mean = mean_recalled,
+    SD = sd_recalled
+  ) |>
+  knitr::kable(format = "latex", booktabs = TRUE, digits = 2) |>
+  writeLines(here::here("tabs", "table_si_1_1.tex"))
 print(tab_si_1_1)
 
 # 3. SI 2: Who is recalled and scaled ideology summary ---
@@ -118,7 +126,17 @@ tab_si_2_2 <- bind_rows(
     ) |>
     rename(party_name = party_open_q)
 )
-readr::write_csv(tab_si_2_2, here::here("tabs", "table_si_2_2.csv"))
+tab_si_2_2 |>
+  dplyr::transmute(
+    Study = study,
+    Party = party_name,
+    Mentions = n,
+    `Proportional` = mean_prop,
+    `Moderate bound` = mean_moderate,
+    `Extreme bound` = mean_extreme
+  ) |>
+  knitr::kable(format = "latex", booktabs = TRUE, digits = 3) |>
+  writeLines(here::here("tabs", "table_si_2_2.tex"))
 print(tab_si_2_2)
 
 # Figure SI 2.3: Office of politicians named in open-ended responses in Study 1
