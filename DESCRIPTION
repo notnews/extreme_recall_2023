@@ -1,0 +1,29 @@
+Package: extremerecall2023
+Type: Project
+Title: Extreme Recall: Which Politicians Come to Mind? (JEPOP 2025 Replication)
+Version: 0.1.0
+Description: Replication materials for Sood and Weitzel (2025), Journal of
+    Elections, Public Opinion and Parties, covering Study 1 (MTurk) and
+    Study 2 (Lucid) politician recall surveys.
+Encoding: UTF-8
+Depends:
+    R (>= 4.3)
+Imports:
+    broom.mixed,
+    dplyr,
+    fixest,
+    ggplot2,
+    here,
+    lme4,
+    patchwork,
+    readr,
+    readxl,
+    rio,
+    scales,
+    stringr,
+    tibble,
+    tidyr,
+    tidyverse
+Suggests:
+    testthat
+Config/testthat/edition: 3

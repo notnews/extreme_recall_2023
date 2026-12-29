@@ -89,6 +89,8 @@ tab_si_1_1 <- tibble::tibble(
     sd(distinct(df_er_closed, ResponseId, party, politicians_closed_count)$politicians_closed_count)
   )
 )
+dir.create(here::here("tabs"), recursive = TRUE, showWarnings = FALSE)
+readr::write_csv(tab_si_1_1, here::here("tabs", "table_si_1_1.csv"))
 print(tab_si_1_1)
 
 # 3. SI 2: Who is recalled and scaled ideology summary ---
@@ -116,6 +118,7 @@ tab_si_2_2 <- bind_rows(
     ) |>
     rename(party_name = party_open_q)
 )
+readr::write_csv(tab_si_2_2, here::here("tabs", "table_si_2_2.csv"))
 print(tab_si_2_2)
 
 # Figure SI 2.3: Office of politicians named in open-ended responses in Study 1

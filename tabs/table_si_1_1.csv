@@ -1,0 +1,4 @@
+question,n_respondent_party,mean_recalled,sd_recalled
+Open-ended national,1466,2.179399727148704,1.018537354493301
+Open-ended state/local,1466,0.8540245566166439,1.1288222909671177
+Closed-ended national,1466,7.260698475159862,3.8270837183791615
