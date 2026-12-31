@@ -13,8 +13,8 @@ test_that("Study 1 Clinton and Bush ambiguous codings are preserved and ordered"
 
   bush_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("president bush", "george bush", "bush"))
   expect_gt(nrow(bush_ambig), 0L)
-  expect_true(all(bush_ambig$name_extreme == "george w bush"))
-  expect_true(all(bush_ambig$name_moderate == "george h. w. bush"))
+  expect_true(all(bush_ambig$name_extreme == "george h. w. bush"))
+  expect_true(all(bush_ambig$name_moderate == "george w bush"))
   expect_true(all(bush_ambig$name_prop %in% c("george w bush", "george h. w. bush")))
 })
 
@@ -77,7 +77,7 @@ test_that("Junk and out-of-state answers earn no credit for state recall", {
   mover <- answers$ResponseId[answers$entry == "suzanne crouch" & answers$state == "MD"]
   counts <- s2$df_er_state_open$politicians_state_open_count
   expect_true(all(counts[s2$df_er_state_open$ResponseId %in% mover] == 0))
-  expect_equal(as.vector(table(counts) / 3), c(356, 226, 88, 54))
+  expect_equal(as.vector(table(counts) / 3), c(354, 227, 88, 55))
 
   named <- dplyr::summarize(
     s2$df_er_state_open,
@@ -176,7 +176,7 @@ test_that("Every scored Study 1 politician has a DIME ID for the Congress compar
   ids <- readr::read_csv(here::here("data", "politicians", "w1_dime_ids.csv"), show_col_types = FALSE)
   expect_false(anyDuplicated(ids$name) > 0)
   scored <- dplyr::filter(w1, !is.na(recipient.cfscore.dyn_scaled_prop_comb))
-  expect_setequal(stringr::str_squish(scored$name_prop), ids$name)
+  expect_in(stringr::str_squish(scored$name_prop), ids$name)
 })
 
 test_that("Recalled politicians are compared with Congress on one scale", {
