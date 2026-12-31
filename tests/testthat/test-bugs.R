@@ -141,7 +141,7 @@ test_that("Study 2 scores come from cycles with at least 25 donors, not PACs", {
 
 test_that("Marianne Williamson counts and is scored as a Democrat", {
   named <- dplyr::filter(s2$df_er_open_w2, politican_clean == "Marianne Williamson")
-  expect_equal(nrow(named), 2L)
+  expect_equal(nrow(named), 3L)
   expect_equal(unique(named$party_name), "Democrat")
   expect_equal(named$politican_clean_count, named$politican_clean)
   expect_equal(unique(named$recipient.cfscore.dyn), -1.164)
@@ -222,6 +222,11 @@ test_that("Answers go to the person named, not to someone whose name they contai
   expect_equal(coded[["george santos"]], "George Santos")
   expect_equal(coded[["condoleezza rice"]], "Condoleezza Rice")
   expect_equal(coded[["herman cain"]], "Herman Cain")
+  expect_equal(coded[["harry truman"]], "Harry Truman")
+  expect_equal(coded[["jeffries"]], "Hakeem Jeffries")
+  # Relatives of politicians are not politicians
+  expect_true(all(is.na(coded[c("michelle obama", "jill biden", "hunter biden")])))
+  expect_true(all(is.na(w1$name[w1$politician_as_entered %in% "michelle obama"])))
   jeb <- dplyr::filter(w1, politician_as_entered == "jeb bush")
   expect_true(all(jeb$name_prop == "jeb bush"))
 })

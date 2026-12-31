@@ -43,7 +43,8 @@ list_bonica <- c(
   "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
   "cand68893433", "cand68896317", "cand189537", "cand137082",
   "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee",
-  "cand98958", "cand69038887", "cand168170", "cand80")
+  "cand98958", "cand69038887", "cand168170", "cand80",
+  "cand154478", "cand131015", "cand150625", "cand85184", "cand134890", "cand43291")
 
 df_er_open_w2 <-
   df_er_open_w2 |> 
@@ -159,7 +160,8 @@ mentions <- df_er_open_w2 |>
     respondent_gender = gender,
     politician_gender = case_when(
       politican_clean %in% c(
-        "Janet Mills", "Ronna Mcdaniel", "Maura Healey", "Condoleezza Rice", "Sarah Huckabee Sanders"
+        "Janet Mills", "Ronna Mcdaniel", "Maura Healey", "Condoleezza Rice", "Sarah Huckabee Sanders",
+        "Kristina Karamo"
       ) ~ "Female",
       cand.gender == "F" ~ "Female",
       # DIME has no gender for the rest, all men
@@ -242,7 +244,7 @@ print(bind_rows(
 
 # Politicians named under the wrong party, leaving aside historical and
 # third-party figures and "Kennedy" (which could be either party's)
-not_clearly_wrong <- c("Abraham Lincoln", "Thomas Jefferson", "Benjamin Franklin",
+not_clearly_wrong <- c("Dwight Eisenhower", "Abraham Lincoln", "Thomas Jefferson", "Benjamin Franklin",
                        "Ross Perot", "John F. Kennedy ambiguous")
 df_er_open_w2 |>
   filter(!is.na(politican_clean), party_name != party_open_q, !politican_clean %in% not_clearly_wrong) |>
@@ -326,7 +328,7 @@ black_moc <- c("Kweisi Mfume", "Eleanor Holmes-Norton", "Maxine Waters", "Sanfor
                "Ilhan Omar", "Steven Horsford", "Antonio Delgado", "Colin Allred", 
                "Kweisi Mfume", "Byron Donalds", "Cori Bush", "Ritchie Torres", 
                "Jamaal Bowman", "Mondaire Jones", "Burgess Owens", "Marilyn Strickland",
-               "Nikema Williams", "Shontel Brown", "Cory Booker", "Condoleezza Rice", "Herman Cain", 
+               "Nikema Williams", "Shontel Brown", "Cory Booker", "Condoleezza Rice", "Herman Cain", "Raphael Warnock", "Cheikh Taylor", "Kristina Karamo", 
                "Tim Scott", "Jaime Harrison", "Ben Carson", "Hakeem Jeffries")
 
 latino_moc <- c("Adriano Espaillat", "Alexandria Ocasio Cortez", "Andrea Salinas", "Darren Soto", 
