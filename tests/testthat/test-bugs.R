@@ -111,8 +111,9 @@ test_that("Study 2 leaves politicians named for the wrong party unscored", {
   expect_false(any(c("chuck hagel", "orin hatch") %in% w1$name))
 })
 
-test_that("Governors Healey and Youngkin are not linked to other candidates", {
+test_that("Healey, Youngkin and Hutchinson are not linked to other candidates", {
   open <- s2$df_er_open_w2
   expect_false(any(c("cand69014415", "cand190769") %in% open$bonica.rid))
   expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Maura Healey"]), "cand175167")
+  expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Asa Hutchinson"]), "cand5364")
 })
