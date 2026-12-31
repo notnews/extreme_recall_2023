@@ -242,3 +242,11 @@ test_that("The shares in the paper match the data", {
     expect_match(text, paste(name, shares$share[shares$politican_clean == name]), fixed = TRUE)
   }
 })
+
+test_that("The media table covers everyone named, and the paper cites its size", {
+  attributes <- readr::read_csv(here::here("data", "politicians", "w1_attributes.csv"), show_col_types = FALSE)
+  named <- unique(gsub("[.]", "", tolower(stats::na.omit(w1$name_prop))))
+  expect_setequal(attributes$name, named)
+  observations <- grep("Observations", readLines(here::here("tabs", "table_5.tex")), value = TRUE)
+  expect_match(observations, as.character(length(named) - 3L), fixed = TRUE)
+})

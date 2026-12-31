@@ -29,8 +29,9 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 | `scripts/02_results_w2.R` | Study 2 main-text estimates and figures |
 | `scripts/03_si.R` | Supporting Information figures and tables |
 | `scripts/04_congress.R` | Compare recalled politicians with their party in Congress |
+| `scripts/05_media.R` | Relate recall in Study 1 to screen time on cable news |
 | `figs/` | Rendered figures |
-| `tabs/` | Generated LaTeX table fragments (`table_1.tex` to `table_4.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`, `table_si_congress.tex`, `table_si_gender.tex`, `table_si_ideology.tex`) |
+| `tabs/` | Generated LaTeX table fragments (`table_1.tex` to `table_5.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`, `table_si_congress.tex`, `table_si_gender.tex`, `table_si_ideology.tex`, `table_si_media_no_obama.tex`, `table_si_media_observed.tex`) |
 | `tests/testthat/` | Regression tests for coding and scaling invariants |
 | `ms/` | Manuscript (`ms/recall.pdf`) |
 | `admin/` | IRB protocols |
