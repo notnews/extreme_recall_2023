@@ -128,13 +128,26 @@
 \newpage
 
 \section{Replicating Table \ref{table:media} without Obama}
-\input{../tabs/old/media_appendix_1}
+\begin{table}[ht]
+\centering
+\caption{Predicting recall based on screen time in 2013, without Obama}
+\label{table:media_appendix1}
+\input{../tabs/table_si_media_no_obama}
+\caption*{\textit{Note:} Same as Table~\ref{table:media}, without Barack Obama.}
+\end{table}
 
 \clearpage
 \newpage
 
-\section{Replicating Table \ref{table:media} without 10 hours imputation}
-\input{../tabs/old/media_appendix_2}
+\section{Replicating Table \ref{table:media} with only politicians in the media data}
+\begin{table}[ht]
+\centering
+\caption{Predicting recall based on screen time in 2013, only politicians in the media data}
+\label{table:media_appendix2}
+\footnotesize
+\input{../tabs/table_si_media_observed}
+\caption*{\textit{Note:} Same as Table~\ref{table:media}, without the politicians below the media data's cutoff.}
+\end{table}
 
 \clearpage
 \newpage
