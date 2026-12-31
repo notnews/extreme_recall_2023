@@ -35,12 +35,21 @@ recalled_w1 <- readRDS(here::here("data", "build", "study1_clean.rds")) |>
 recalled_w2 <- readRDS(here::here("data", "build", "study2_analysis.rds"))$df_er_open_w2 |>
   transmute(party = party_open_q, extremity = extremity(recipient.cfscore.dyn_prop, party))
 
+# DIME marks these people as winning a seat they did not win: Donald Payne Sr.
+# (died in office), Robert Turner, Michael Williams, Sander Levin (retired in 2018),
+# Sarah Smith, Kiran Sreepada, Mark Pickrell, and David Young
+not_winners <- c(
+  "cand791", "cand1185", "cand45173", "cand619",
+  "cand140786", "cand153663", "cand154606", "cand186559"
+)
+
 # Everyone who won the latest House race or one of the last three Senate races
 score_congress <- function(last_cycle) {
   winners <- dime |>
     filter(
       gwinner == "W",
       !is.na(party_name),
+      !bonica.rid %in% not_winners,
       (seat == "federal:house" & cycle == last_cycle) |
         (seat == "federal:senate" & cycle %in% (last_cycle - c(0, 2, 4)))
     ) |>
