@@ -6,6 +6,7 @@ library(tidyverse)
 library(patchwork)
 library(lme4)
 library(broom.mixed)
+library(fixest)
 
 # 1. Load built analysis datasets ---
 
@@ -193,3 +194,65 @@ print(bind_rows(
   mutate(tidy(lm_5, effects = "fixed"), model = "Recall order (inverse)"),
   mutate(tidy(lm_6, effects = "fixed"), model = "Ideology (scaled)")
 ))
+
+# 5. SI 9: Ideology of respondents and of the politicians they recall ---
+
+ideology <- df_er_open_w2 |>
+  transmute(
+    ResponseId,
+    party = party_open_q,
+    cfscore = recipient.cfscore.dyn_prop,
+    extremity = recipient.cfscore.dyn_scaled_prop_comb,
+    respondent_ideology = factor(
+      ideology_self,
+      levels = 0:6,
+      labels = c(
+        "Very liberal", "Liberal", "Somewhat liberal", "Moderate",
+        "Somewhat conservative", "Conservative", "Very conservative"
+      )
+    ),
+    respondent_extremity = factor(
+      abs(ideology_self - 3),
+      levels = 0:3,
+      labels = c("Moderate", "Somewhat ideological", "Distinctly ideological", "Very ideological")
+    )
+  ) |>
+  drop_na(cfscore)
+
+plot_ideology <- function(data, x, y, x_label, y_label) {
+  ggplot(data, aes({{ x }}, {{ y }}, color = party)) +
+    geom_jitter(width = 0.15, height = 0, alpha = 0.15, size = 0.6) +
+    geom_smooth(aes(group = party), method = "lm", formula = y ~ x) +
+    scale_color_manual(values = c(Democrat = "blue", Republican = "red")) +
+    labs(x = x_label, y = y_label) +
+    theme_bw() +
+    theme(legend.position = "none")
+}
+fig_ideology <-
+  plot_ideology(ideology, respondent_ideology, cfscore, "Respondent's ideology", "Politician's dynamic CF-Score") /
+  plot_ideology(ideology, respondent_extremity, extremity, "Respondent's extremity", "Politician's extremity")
+ggsave(here::here("figs", "respondent_ideology_w2.pdf"), fig_ideology, width = 9, height = 9)
+
+lm_ideology <- feols(cfscore ~ respondent_ideology, data = ideology, cluster = ~ResponseId)
+lm_extremity <- feols(extremity ~ respondent_extremity, data = ideology, cluster = ~ResponseId)
+etable(
+  lm_ideology,
+  lm_extremity,
+  tex = TRUE,
+  replace = TRUE,
+  dict = c(
+    cfscore = "Dynamic CF-Score",
+    extremity = "Extremity",
+    setNames(
+      levels(ideology$respondent_ideology),
+      paste0("respondent_ideology", levels(ideology$respondent_ideology))
+    ),
+    setNames(
+      levels(ideology$respondent_extremity),
+      paste0("respondent_extremity", levels(ideology$respondent_extremity))
+    )
+  ),
+  digits = 3,
+  file = here::here("tabs", "table_si_ideology.tex")
+)
+print(etable(lm_ideology, lm_extremity))

@@ -9,6 +9,7 @@ library("lme4")
 library("broom.mixed")
 
 source(here::here("R", "tables.R"))
+source(here::here("R", "figures.R"))
 
 # Source the data file
 source("scripts/00_survey_df_clean.R")
@@ -218,8 +219,15 @@ etable(
 print(etable(lm_tab3_1, lm_tab3_2))
 
 ## Figure 6
-lm_fig_6 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ party_open_q * partisan, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
-print(etable(lm_fig_6))
+fig_6 <- df_er_open_w2 |>
+  transmute(
+    ResponseId,
+    extremity = recipient.cfscore.dyn_scaled_prop_comb,
+    party = party_open_q,
+    partisan
+  ) |>
+  plot_partisanship(center = 0.8)
+ggsave(here::here("figs", "partisanship_w2.pdf"), fig_6, width = 6, height = 5)
 
 ## Table 4
 lm_tab4_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1 | ResponseId), data = df_closed_long_w2)
