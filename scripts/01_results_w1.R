@@ -17,13 +17,6 @@ set.seed(20230101L)
 dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
 
 # Loading the data
-w1_state_politicians <- c("chris christie","jeb bush", "jerry brown", "jon huntsman", 
-                          "michael bloomberg", "michael steele", "mitch daniels", "jack dorgan", 
-                          "sarah palin", "nikki haley","rick perry", "rick scott", "ron cuccinelli",
-                          "scott walker","Terry McAuliffe","wendy davis",
-                          "martin o'malley", "rahm emanuel", "steve sweeney",
-                          "bobby jindal", "john kasich")
-
 bill    <- c("bill clinton", "pres. clinton", "president clinton")
 hillary <- c("hilary clinton", "hillary clinton", "hillary", "hilliary clinton", "hillary cliton", "hiliary clinton", "hillary rodham clinton", "hillary cllinton")
 clinton <- c("clinton", "klinton", "clintony")
@@ -40,7 +33,7 @@ ghwb <- c("george hw bush", "george h.w. bush", "george h. w. bush",
 
 
 
-scores <- readRDS(here::here("data", "build", "politician_scores.rds")) |>
+scores <- readRDS(here::here("data", "build", "politicians.rds")) |>
   filter(study == 1)
 
 df_missing_names <- read_csv("data/politicians/wave1_politicians - wave1_names.csv") |> 
@@ -48,11 +41,8 @@ df_missing_names <- read_csv("data/politicians/wave1_politicians - wave1_names.c
   dplyr::select(-recall_party) |> 
   distinct()
 
-df_w1_seats <- read_csv("data/politicians/w1_seats.csv") |>  
-  rename(seat = seat_new)
-
 df_w1       <- import("data/turk/cleansurvey.dta") |> 
-  # Scores come from data/build/politician_scores.rds
+  # Scores come from data/build/politicians.rds
   dplyr::select(-c(cfscore, dwnom1, dwnom2, cfscoresdyn)) |>
   rename(ResponseId = uniqid) |> 
   mutate(party_name = ifelse(recall_party == "dem", "Democrat", 
@@ -133,8 +123,7 @@ df_w1_complete <-
   dplyr::select(-c(ends_with("_new"), drop)) |> 
   left_join(df_w1_survey) |> 
   group_by(ResponseId, recall_party) |>
-  mutate(politicians_open_count = sum(!is.na(name)),
-         state_politician = name %in% w1_state_politicians) |>
+  mutate(politicians_open_count = sum(!is.na(name))) |>
   ungroup() |>
   mutate(
     name = ifelse(name %in% jeb, "jeb bush", name),
@@ -189,8 +178,7 @@ df_w1_complete <-
     extremity_moderate = scale_extremity(cfscores[name_moderate], party_name),
     extremity_extreme = scale_extremity(cfscores[name_extreme], party_name)
   ) |>
-  dplyr::select(-c(bush_assign, clinton_assign)) |>
-  left_join(df_w1_seats)
+  dplyr::select(-c(bush_assign, clinton_assign))
 
 stopifnot(all(na.omit(df_w1_complete$name_prop) %in% scores$name))
 saveRDS(df_w1_complete, here::here("data", "build", "study1_clean.rds"), compress = FALSE)
@@ -291,10 +279,16 @@ mention_shares |>
   print()
 
 # State and local politicians
-mention_shares |>
-  filter(str_to_lower(politician) %in% str_to_lower(w1_state_politicians)) |>
-  mutate(share = n / sum(mention_shares$n), politicians = n(), total = sum(n), total_share = sum(share)) |>
-  print(n = 20)
+mentions <- df_w1_complete |>
+  filter(!is.na(name_prop)) |>
+  left_join(scores, by = c(name_prop = "name"), relationship = "many-to-one")
+mentions |>
+  count(politician, state_or_local, sort = TRUE) |>
+  mutate(share = n / sum(n)) |>
+  filter(state_or_local) |>
+  mutate(politicians = n(), total = sum(n), total_share = sum(share)) |>
+  print(n = 25)
+ggsave(here::here("figs", "recalled_office_w1.pdf"), plot_offices(mentions), width = 7.5, height = 4)
 
 # Figure 1 and the full version in the SI
 top_mentions <- slice_max(mention_shares, n, n = 20, by = party, with_ties = FALSE)
@@ -393,9 +387,6 @@ df_w1_ids <-
   dplyr::select(ResponseId) |> 
   distinct()
 
-df_closed_merge <- read_csv("data/turk/politicians_closed_ended.csv") |> 
-  rename(politician = name_of_politician)
-
 df_closed_w1_pols <-
   enframe(c("John F. Kennedy", "George W. Bush", "Barack Obama", 
             "John McCain", "Harry Reid", "Ronald Reagan", 
@@ -418,14 +409,18 @@ df_closed_longformat_w1 <-
   mutate(party = ifelse(is.na(party), "dem_ex_mc", party),
          party = str_remove_all(party, "_ex_mc"),
          selected = ifelse(is.na(selected), 0, selected)) |> 
-  left_join(df_closed_merge) |> 
+  ungroup() |>
+  left_join(dplyr::select(scores, politician = name, politician_gender, politician_race, office, recent),
+            by = "politician", relationship = "many-to-one") |>
   # On the scale of the open-ended question
   mutate(extremity = scales::rescale(
     extremity(cfscores[politician], if_else(party == "dem", "Democrat", "Republican")),
     from = range(extremity(df_w1_complete$cfscore, df_w1_complete$party_name), na.rm = TRUE)
   )) |>
-  mutate(most_recent_office_f = as.factor(position),
-         most_recent_office_f = relevel(most_recent_office_f, ref = "President"))
+  mutate(office = fct_relevel(office, "president"),
+         politician_gender = fct_relevel(politician_gender, "female"),
+         politician_race = fct_relevel(politician_race, "non-white"))
+stopifnot(!anyNA(df_closed_longformat_w1$office))
 
 
 saveRDS(df_closed_longformat_w1, here::here("data", "build", "study1_closed.rds"), compress = FALSE)
@@ -435,22 +430,23 @@ lm_1_null <- lm(selected ~ 1, data = df_closed_longformat_w1)
 print(summary(lm_1_null))
 
 lm_1 <- lmer(selected ~ extremity + (1 | ResponseId) + (1 | politician), data = df_closed_longformat_w1)
-lm_2 <- lmer(selected ~ extremity + recent + race + gender + most_recent_office_f + (1 | ResponseId) + (1 | politician), data = df_closed_longformat_w1)
+lm_2 <- lmer(selected ~ extremity + recent + politician_race + politician_gender + office + (1 | ResponseId) + (1 | politician), data = df_closed_longformat_w1)
 # Kennedy and Roosevelt have no extremity score, so estimate recency without it too
-lm_3 <- lmer(selected ~ recent + race + gender + most_recent_office_f + (1 | ResponseId) + (1 | politician), data = df_closed_longformat_w1)
+lm_3 <- lmer(selected ~ recent + politician_race + politician_gender + office + (1 | ResponseId) + (1 | politician), data = df_closed_longformat_w1)
 
 save_closed_ended_table(
   list(lm_1, lm_2, lm_3),
   c(
     "(Intercept)" = "Intercept",
     "extremity" = "Extremity",
-    "recentrecent" = "Contemporaneous",
-    "most_recent_office_fVice President" = "Vice president",
-    "most_recent_office_fRepresentative" = "House",
-    "most_recent_office_fSenator" = "Senate",
-    "most_recent_office_fGovernor" = "Governor",
-    "racew" = "Race: White",
-    "genderm" = "Gender: Male"
+    "recentyes" = "Contemporaneous",
+    "officevice president" = "Vice president",
+    "officesecretary of state" = "Secretary of state",
+    "officerepresentative" = "House",
+    "officesenator" = "Senate",
+    "officegovernor" = "Governor",
+    "politician_racewhite" = "Race: White",
+    "politician_gendermale" = "Gender: Male"
   ),
   title = "Predicting what kinds of politicians are selected in closed-ended questions (Study 1)",
   label = "table:closed_biases_w1",

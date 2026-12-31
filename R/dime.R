@@ -1,4 +1,4 @@
-# Pick each politician's DIME score. Only scripts/00_politician_scores.R uses this;
+# Pick each politician's DIME score. Only scripts/00_politicians.R uses this;
 # the analyses read the files it writes.
 #
 # DIME has a row for every election cycle in which a politician's campaign got
@@ -46,10 +46,8 @@ score_politicians <- function(dime, ids, through) {
     dplyr::arrange(
       dplyr::desc(usable), dplyr::desc(cycle), dplyr::desc(num.givers), seat != "federal:president"
     ) |>
-    # Some rows leave out party or gender, so take them from the next one that has them
-    tidyr::fill(party_name, cand.gender, .direction = "up", .by = politician) |>
     dplyr::distinct(politician, .keep_all = TRUE) |>
-    dplyr::select(politician, cfscore, bonica.rid, cycle, donors = num.givers, seat, cand.gender, dime_party = party_name)
+    dplyr::select(politician, cfscore, bonica.rid, cycle, donors = num.givers, seat)
 }
 
 # Higher = further from the other party

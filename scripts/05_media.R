@@ -16,51 +16,51 @@ library(ggrepel)
 minutes_if_below_cutoff <- 60
 
 # On Stanford's list, so above the cutoff, but missing from the Kim et al. panel
-not_in_panel <- c("sarah palin", "jon huntsman", "karl rove")
+not_in_panel <- c("Sarah Palin", "Jon Huntsman", "Karl Rove")
+
+# Every other office was held by five or fewer of the politicians named
+main_offices <- c("president", "vice president", "secretary of state", "governor", "senator", "representative")
 
 load(here::here("data", "kim_et_al", "dataverse_files", "screen_panel.RData"))
 screen_time <- screen.all |>
   filter(year == 2013) |>
   summarize(minutes = sum(screentime) / 60, .by = stanford_name)
-stopifnot(!any(not_in_panel %in% screen.all$stanford_name))
+stopifnot(!any(str_to_lower(not_in_panel) %in% screen.all$stanford_name))
 
-attributes <- read_csv(here::here("data", "politicians", "w1_attributes.csv"), show_col_types = FALSE)
+facts <- readRDS(here::here("data", "build", "politicians.rds")) |>
+  filter(study == 1) |>
+  # The panel writes names in lower case without punctuation
+  mutate(tv_name = str_remove_all(str_to_lower(politician), "[.']"))
 
 politicians <- readRDS(here::here("data", "build", "study1_clean.rds")) |>
   filter(!is.na(name_prop)) |>
-  mutate(name = str_remove_all(str_to_lower(name_prop), "\\.")) |>
-  summarize(
-    mentions = n(),
-    extremity = first(extremity),
-    .by = c(name, party_name)
-  ) |>
-  left_join(attributes, by = "name", relationship = "one-to-one", unmatched = "error") |>
+  summarize(mentions = n(), extremity = first(extremity), .by = c(name_prop, party_name)) |>
+  left_join(facts, by = c(name_prop = "name"), relationship = "one-to-one") |>
   left_join(screen_time, by = c(tv_name = "stanford_name"), relationship = "one-to-one") |>
-  filter(!name %in% not_in_panel) |>
+  filter(!politician %in% not_in_panel) |>
   mutate(
     log_mentions = log(mentions),
     has_screen_time = !is.na(minutes),
     log_minutes = log(coalesce(minutes, minutes_if_below_cutoff)),
-    most_recent_office = fct_relevel(most_recent_office, "president"),
-    race = fct_relevel(race, "white"),
-    gender = fct_relevel(gender, "male")
+    office = fct_other(office, keep = main_offices) |> fct_relevel("president"),
+    politician_race = fct_relevel(politician_race, "white"),
+    politician_gender = fct_relevel(politician_gender, "male")
   )
 
 observed <- filter(politicians, has_screen_time)
 print(count(politicians, has_screen_time))
-print(filter(politicians, name == "george w bush")$minutes / 60)
-for (variable in c("party_name", "gender", "race", "contemporaneous", "most_recent_office")) {
+print(filter(politicians, politician == "George W. Bush")$minutes / 60)
+for (variable in c("party_name", "politician_gender", "politician_race", "recent", "office")) {
   print(count(politicians, .data[[variable]]))
 }
 
 # 2. Figure 8 ---
 
 fig_media <- observed |>
-  mutate(label = str_to_title(name) |> str_replace("Mc(\\w)", \(x) paste0("Mc", str_to_upper(str_sub(x, 3))))) |>
   ggplot(aes(log_minutes, log_mentions)) +
   geom_smooth(method = "loess", formula = y ~ x, se = FALSE, color = "grey70") +
   geom_point(size = 1) +
-  geom_text_repel(aes(label = label), size = 2.8, seed = 1, max.overlaps = 15) +
+  geom_text_repel(aes(label = politician), size = 2.8, seed = 1, max.overlaps = 15) +
   labs(x = "Screen time in 2013 (minutes, logged)", y = "Mentions in Study 1 (logged)") +
   theme_bw()
 ggsave(here::here("figs", "media_recall_w1.pdf"), fig_media, width = 9.5, height = 5.5)
@@ -68,7 +68,7 @@ ggsave(here::here("figs", "media_recall_w1.pdf"), fig_media, width = 9.5, height
 # 3. Tables ---
 
 fit_models <- function(data) {
-  controls <- "gender + race + party_name + contemporaneous + most_recent_office"
+  controls <- "politician_gender + politician_race + party_name + recent + office"
   list(
     feols(log_mentions ~ log_minutes, data = data),
     feols(as.formula(paste("log_mentions ~ log_minutes +", controls)), data = data),
@@ -80,16 +80,16 @@ labels <- c(
   log_mentions = "Mentions (logged)",
   log_minutes = "Screen time in 2013 (logged)",
   extremity = "Ideological extremity",
-  genderfemale = "Gender: Female",
-  "racenon-white" = "Race: Non-White",
+  politician_genderfemale = "Gender: Female",
+  "politician_racenon-white" = "Race: Non-White",
   party_nameRepublican = "Party: Republican",
-  contemporaneousyes = "Contemporaneous",
-  most_recent_officegovernor = "Governor",
-  most_recent_officeother = "Other office",
-  most_recent_officerepresentative = "House",
-  most_recent_officesecretary = "Secretary of state",
-  most_recent_officesenator = "Senate",
-  "most_recent_officevice president" = "Vice president"
+  recentyes = "Contemporaneous",
+  officegovernor = "Governor",
+  officeOther = "Other office",
+  officerepresentative = "House",
+  "officesecretary of state" = "Secretary of state",
+  officesenator = "Senate",
+  "officevice president" = "Vice president"
 )
 
 save_media_table <- function(models, file, headers = NULL) {
@@ -108,7 +108,7 @@ save_media_table <- function(models, file, headers = NULL) {
   print(etable(models, digits = 2))
 }
 
-no_obama <- \(data) filter(data, name != "barack obama")
+no_obama <- \(data) filter(data, politician != "Barack Obama")
 
 save_media_table(fit_models(politicians), "table_5.tex")
 save_media_table(fit_models(no_obama(politicians)), "table_si_media_no_obama.tex")

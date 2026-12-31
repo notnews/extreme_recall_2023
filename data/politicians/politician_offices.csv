@@ -1,0 +1,262 @@
+study,politician,office,recent
+1,Abraham Lincoln,president,no
+1,Adlai Stevenson,governor,no
+1,Al Gore,vice president,yes
+1,Amy Klobuchar,senator,yes
+1,Barack Obama,president,yes
+1,Barbara Boxer,senator,yes
+1,Barney Frank,representative,yes
+1,Barry Goldwater,senator,no
+1,Ben Cardin,senator,yes
+1,Bernie Sanders,senator,yes
+1,Bill Clinton,president,yes
+1,Bob Casey Jr.,senator,yes
+1,Bob Dole,senator,no
+1,Bobby Jindal,governor,yes
+1,Chris Christie,governor,yes
+1,Chuck Schumer,senator,yes
+1,Condoleezza Rice,secretary of state,yes
+1,Cory Booker,senator,yes
+1,Dan Quayle,vice president,no
+1,Debbie Wasserman Schultz,representative,yes
+1,Dianne Feinstein,senator,yes
+1,Dick Cheney,vice president,yes
+1,Dick Durbin,senator,yes
+1,Dwight Eisenhower,president,no
+1,Elizabeth Warren,senator,yes
+1,Eric Cantor,representative,yes
+1,Erik Paulsen,representative,yes
+1,Franklin D. Roosevelt,president,no
+1,Fred Upton,representative,yes
+1,Gabby Giffords,representative,yes
+1,George H. W. Bush,president,no
+1,George McGovern,senator,no
+1,George W. Bush,president,yes
+1,George Washington,president,no
+1,Gerald Ford,president,no
+1,Greg Walden,representative,yes
+1,Hal Rogers,representative,yes
+1,Harry Reid,senator,yes
+1,Harry Truman,president,no
+1,Heidi Heitkamp,senator,yes
+1,Hillary Clinton,secretary of state,yes
+1,Jack Dorgan,state party leader,yes
+1,Jeanne Shaheen,senator,yes
+1,Jeb Bush,governor,yes
+1,Jerry Brown,governor,yes
+1,Jimmy Carter,president,no
+1,Joe Biden,vice president,yes
+1,John Boehner,representative,yes
+1,John Campbell,representative,yes
+1,John Conyers,representative,yes
+1,John Cornyn,senator,yes
+1,John Ensign,senator,yes
+1,John F. Kennedy,president,no
+1,John Kasich,governor,yes
+1,John Kerry,secretary of state,yes
+1,John McCain,senator,yes
+1,Jon Huntsman,governor,yes
+1,Karl Rove,none,yes
+1,Kelly Ayotte,senator,yes
+1,Ken Calvert,representative,yes
+1,Ken Cuccinelli,other state office,yes
+1,Kevin McCarthy,representative,yes
+1,Kirsten Gillibrand,senator,yes
+1,Lee Terry,representative,yes
+1,Lindsey Graham,senator,yes
+1,Lyndon Johnson,president,no
+1,Marco Rubio,senator,yes
+1,Mark Warner,senator,yes
+1,Martin O'Malley,governor,yes
+1,Max Baucus,senator,yes
+1,Michael Bloomberg,local office,yes
+1,Michael Steele,other state office,yes
+1,Michele Bachmann,representative,yes
+1,Mike Johanns,senator,yes
+1,Mike Lee,senator,yes
+1,Mitch Daniels,governor,yes
+1,Mitch McConnell,senator,yes
+1,Mitt Romney,governor,yes
+1,Nancy Pelosi,representative,yes
+1,Newt Gingrich,representative,yes
+1,Nikki Haley,governor,yes
+1,Pat Buchanan,none,yes
+1,Patrick Leahy,senator,yes
+1,Paul Ryan,representative,yes
+1,Rahm Emanuel,local office,yes
+1,Rand Paul,senator,yes
+1,Reince Priebus,national party leader,yes
+1,Richard Nixon,president,no
+1,Rick Berg,representative,yes
+1,Rick Perry,governor,yes
+1,Rick Santorum,senator,yes
+1,Rick Scott,governor,yes
+1,Robert Byrd,senator,yes
+1,Robert F. Kennedy,senator,no
+1,Ron Paul,representative,yes
+1,Ronald Reagan,president,no
+1,Russ Feingold,senator,yes
+1,Sarah Palin,governor,yes
+1,Scott Walker,governor,yes
+1,Sherrod Brown,senator,yes
+1,Steny Hoyer,representative,yes
+1,Steve Sweeney,state legislator,yes
+1,Ted Cruz,senator,yes
+1,Ted Kennedy,senator,yes
+1,Terry McAuliffe,governor,yes
+1,Theodore Roosevelt,president,no
+1,Tim Kaine,senator,yes
+1,Virginia Foxx,representative,yes
+1,Wendy Davis,state legislator,yes
+2,Abraham Lincoln,president,
+2,Adam Kinzinger,representative,
+2,Adriano Espaillat,representative,
+2,Al Franken,senator,
+2,Al Gore,vice president,
+2,Alex Padilla,senator,
+2,Alexandria Ocasio Cortez,representative,yes
+2,Amy Klobuchar,senator,
+2,Andrew Johnson,president,
+2,Arnold Schwarzenegger,governor,
+2,Asa Hutchinson,governor,
+2,Barack Obama,president,no
+2,Ben Carson,other cabinet secretary,
+2,Benjamin Franklin,none,
+2,Benjamin Harrison,president,
+2,Bernie Sanders,senator,yes
+2,Bill Clinton,president,no
+2,Bill Lee,governor,
+2,Bob Menendez,senator,
+2,Brian Kemp,governor,
+2,Cheikh Taylor,state legislator,
+2,Chip Roy,representative,
+2,Chris Christie,governor,
+2,Chuck Schumer,senator,
+2,Condoleezza Rice,secretary of state,
+2,Cory Booker,senator,
+2,Dean Phillips,representative,
+2,Dianne Feinstein,senator,no
+2,Dick Cheney,vice president,
+2,Dick Durbin,senator,
+2,Donald Trump,president,yes
+2,Doug Burgum,governor,
+2,Dwight Eisenhower,president,
+2,Elise Stefanik,representative,
+2,Elizabeth Warren,senator,yes
+2,Eric Schmitt,senator,
+2,Franklin D. Roosevelt,president,
+2,Gary Palmer,representative,
+2,Gavin Newsom,governor,
+2,George H. W. Bush,president,
+2,George Santos,representative,
+2,George W. Bush,president,no
+2,Gerald Ford,president,
+2,Glenn Youngkin,governor,
+2,Greg Abbott,governor,yes
+2,Greg Gianforte,governor,
+2,Gretchen Whitmer,governor,
+2,Hakeem Jeffries,representative,
+2,Harry Truman,president,
+2,Herman Cain,none,
+2,Hillary Clinton,secretary of state,yes
+2,Ilhan Omar,representative,yes
+2,J.D. Vance,senator,
+2,JB Pritzker,governor,
+2,Jaime Harrison,national party leader,
+2,Janet Mills,governor,
+2,Jason Rae,national party leader,
+2,Jerry Nadler,representative,
+2,Jim Danner,,
+2,Jim Jordan,representative,
+2,Jimmy Carter,president,
+2,Joe Biden,president,yes
+2,Joe Manchin,senator,yes
+2,John Barrasso,senator,
+2,John Curran,local office,
+2,John F Robert,,
+2,John F. Kennedy,president,
+2,John Fetterman,senator,
+2,John Kasich,governor,
+2,John Kerry,secretary of state,
+2,John Lewis,representative,no
+2,John McCain,senator,no
+2,Jon Tester,senator,
+2,Josh Green,governor,
+2,Josh Hawley,senator,
+2,Kamala Harris,vice president,yes
+2,Katherine Clark,representative,
+2,Kathy Hochul,governor,
+2,Katie Porter,representative,
+2,Keith Greiner,state legislator,
+2,Kevin McCarthy,representative,
+2,Kevin Stitt,governor,
+2,Kristina Karamo,state party leader,
+2,Larry Hogan,governor,
+2,Lauren Boebert,representative,
+2,Lindsey Graham,senator,yes
+2,Lisa Murkowski,senator,yes
+2,Liz Cheney,representative,
+2,Lyndon Johnson,president,
+2,Maggie Hassan,senator,
+2,Marco Rubio,senator,
+2,Marianne Williamson,none,
+2,Marjorie Taylor Greene,representative,
+2,Mark Kelly,senator,
+2,Mark Meadows,representative,
+2,Marsha Blackburn,senator,
+2,Matt Gaetz,representative,
+2,Maura Healey,governor,
+2,Michele Bachmann,representative,no
+2,Mike Braun,senator,
+2,Mike DeWine,governor,
+2,Mike Huckabee,governor,
+2,Mike Johnson,representative,
+2,Mike Lee,senator,
+2,Mike Pence,vice president,yes
+2,Mitch McConnell,senator,yes
+2,Mitt Romney,senator,yes
+2,Nancy Pelosi,representative,yes
+2,Newt Gingrich,representative,no
+2,Nicole Beus Harris,none,
+2,Nikki Haley,governor,yes
+2,Pete Aguilar,representative,
+2,Pete Buttigieg,other cabinet secretary,
+2,Phil Murphy,governor,
+2,Philip Gunn,state legislator,
+2,Rand Paul,senator,
+2,Raphael Warnock,senator,
+2,Richard Daley,local office,
+2,Richard Nixon,president,
+2,Rick Scott,senator,
+2,Robert F. Kennedy,senator,
+2,Robert F. Kennedy Jr.,none,
+2,Ron DeSantis,governor,
+2,Ron Johnson,senator,
+2,Ron Paul,representative,
+2,Ronald Reagan,president,no
+2,Ronna McDaniel,national party leader,
+2,Ross Perot,none,
+2,Rudy Giuliani,local office,
+2,Sarah Huckabee Sanders,governor,
+2,Sarah Palin,governor,
+2,Steve Scalise,representative,
+2,Susan Collins,senator,
+2,Susan Wild,representative,
+2,Tammy Duckworth,senator,
+2,Tate Reeves,governor,
+2,Ted Budd,senator,
+2,Ted Cruz,senator,yes
+2,Ted Kennedy,senator,
+2,Theodore Roosevelt,president,
+2,Thomas Jefferson,president,
+2,Tim Ryan,representative,
+2,Tim Scott,senator,
+2,Tip O'Neill,representative,
+2,Tom Cotton,senator,
+2,Tom Emmer,representative,
+2,Tony McCombie,state legislator,
+2,Tulsi Gabbard,representative,yes
+2,Vicente Gonzalez,representative,
+2,Victoria Spartz,representative,
+2,Vivek Ramaswamy,none,
+2,William Howard Taft,president,

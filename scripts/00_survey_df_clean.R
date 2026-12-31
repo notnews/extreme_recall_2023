@@ -6,7 +6,6 @@
 
 # Working directory and libraries
 library(tidyverse)
-library(readxl)
 
 source(here::here("R", "dime.R"))
 
@@ -14,34 +13,21 @@ set.seed(20230101L)
 dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
 
 
-scores <- readRDS(here::here("data", "build", "politician_scores.rds")) |>
+scores <- readRDS(here::here("data", "build", "politicians.rds")) |>
   filter(study == 2)
 
 df_open_ids_complicated <- read_csv("data/politicians/names_open_to_id.csv", show_col_types = FALSE)
 
 name_corrections <- read_csv("data/politicians/name_corrections.csv", show_col_types = FALSE)
 
-## Load the politicians data 
-df_politicians <- read_excel("data/politicians/politicians_attributes.xlsx") |> 
-  drop_na(bonica.rid) |> 
-  inner_join(dplyr::select(scores, name, politician), by = "name") |>
-  dplyr::select(politician, race_ethnicity, recency, most_recent_office)
-
-df_missing_party <- read_csv("data/politicians/partisanship.csv") |> 
-  distinct()
-
-# Scores, office and coded attributes by the name each question uses
+# What we know about each politician, by the name each question uses
 df_politician_info <- scores |>
-  dplyr::select(name, politician, cfscore, seat, cand.gender, party_name = dime_party) |>
-  left_join(df_politicians, by = "politician")
+  dplyr::select(name, politician, cfscore, party_name = party, politician_gender, politician_race, office, recent, state_or_local)
 
 cfscores <- deframe(dplyr::select(scores, name, cfscore))
 by_name <- transmute(scores, politician = name, cfscore)
 clintons <- by_extremity(by_name, c("Bill Clinton", "Hillary Clinton, unambiguous"))
 bushes <- by_extremity(by_name, c("George W Bush, unambiguous", "George HW Bush"))
-
-rm(df_politicians)
-
 
 ## Load the data
 ## Process the survey data so it's ready for analysis (remove text, make vars numeric etc)
@@ -196,11 +182,9 @@ df_er_open_w2 <-
   left_join(df_open_ids_complicated) |> 
   mutate(politican_clean = coalesce(politican_clean, politican_clean2)) |> 
   dplyr::select(-ends_with("2")) |> 
-  left_join(dplyr::select(df_politician_info, -cfscore), by = c(politican_clean = "name"), relationship = "many-to-one") |> 
-  left_join(df_missing_party) |> 
+  left_join(dplyr::select(df_politician_info, name, party_name), by = c(politican_clean = "name"), relationship = "many-to-one") |> 
   mutate(party_open_q = ifelse(str_detect(party_open_q,"Demo"), "Democrat",
                                ifelse(str_detect(party_open_q, "Repub"), "Republican", NA)),
-         party_name = coalesce(party_name, party_name2), 
          politican_clean_count = ifelse(politican_clean == "Spam", NA, politican_clean),
          politican_clean_count = ifelse(is.na(party_name), NA, politican_clean_count),
          politican_clean_count = ifelse(party_name != party_open_q, NA, politican_clean_count)) |> 
@@ -216,9 +200,6 @@ df_er_open_w2 <-
   mutate(partisan_type = ifelse(partisan == party_open_q, "Copartisan", "Outpartisan"),
          partisan_type = ifelse(is.na(partisan_type), "Independent/Other", partisan_type),
          politican_clean = ifelse(politican_clean == "Spam", NA, politican_clean),
-         recency_num = ifelse(recency == "recent", 1, 0),
-         recall_white = ifelse(race_ethnicity == "W", 1, 0),
-         pres_gov_dummy = ifelse(most_recent_office %in% c("governor", "president"), 1, 0),
          ## proportional coding (ungrouped, seeded, replace = TRUE)
          bush_assign = ifelse(
            politican_clean == "George W Bush, ambiguous",
@@ -343,7 +324,7 @@ stopifnot(!anyNA(df_er_state_open$office[!is.na(df_er_state_open$entry)]))
 
 
 rm(state_codes,
-   df_politician_info, by_name, df_missing_party)
+   df_politician_info, by_name)
 
 saveRDS(
   list(

@@ -77,7 +77,7 @@ c("Study 1" = "extremity_w1.pdf", "Study 2" = "extremity_w2.pdf") |>
 
 # 4. Table 1, column 1, with the scores collected in 2013 ---
 
-politician_scores <- read_build("politician_scores.rds") |>
+politician_scores <- read_build("politicians.rds") |>
   filter(study == 1) |>
   select(name_prop = name, cfscore_2013)
 mentions <- read_build("study1_clean.rds") |>

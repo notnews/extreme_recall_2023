@@ -16,15 +16,15 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 
 | Path | Contents |
 |---|---|
-| `data/turk/` | Study 1 (MTurk) survey data and closed-ended politician attributes |
+| `data/turk/` | Study 1 (MTurk) survey data |
 | `data/lucid/` | Study 2 (Lucid, January 2024) survey data, codebook, and questionnaire |
-| `data/politicians/` | `politician_names.csv` (how each study writes a name), `politician_dime_ids.csv` (every DIME record of each politician), party labels, seats, and attributes |
+| `data/politicians/` | `politician_names.csv` (how each study writes a name), `politician_dime_ids.csv` (every DIME record of each politician), `politician_facts.csv` (party, gender and race), `politician_offices.csv` (office and recency as of each survey) |
 | `data/cf_scores/` | DIME recipient CFscores (1979–2020) |
 | `data/kim_et_al/` | Media coverage replication files from Kim et al. |
 | `R/dime.R` | The rule for each politician's DIME score: the last real campaign before the survey |
-| `R/figures.R` | Shared layouts for Figures 1 and 4, and for Figures 3 and 6 |
+| `R/figures.R` | Shared layouts for Figures 1 and 4, for Figures 3 and 6, and for the office figures |
 | `R/tables.R` | Shared layout for Tables 2 and 4 |
-| `scripts/00_politician_scores.R` | Score every politician once from DIME, for all the analyses |
+| `scripts/00_politicians.R` | Gather each politician's party, gender, race, office and DIME score once, for all the analyses |
 | `scripts/00_survey_df_clean.R` | Clean and code Study 2 open-ended, closed-ended, issue, and state responses |
 | `scripts/01_results_w1.R` | Study 1 main-text estimates and figures |
 | `scripts/02_results_w2.R` | Study 2 main-text estimates and figures |

@@ -1,7 +1,8 @@
-# 00_politician_scores.R
-# Score every politician once, from one DIME release, for all the analyses.
+# 00_politicians.R
+# Gather what we know about every politician, once, for all the analyses: party,
+# gender, race and office, which we coded, and a score from one DIME release.
 # Writes to data/build/:
-#   politician_scores.rds   one row per study and name, as that study writes it
+#   politicians.rds         one row per study and name, as that study writes it
 #   congress_scores.rds     one row per study and member of Congress
 # The scoring rule is in R/dime.R.
 
@@ -43,15 +44,33 @@ scores_2013 <- rio::import(here::here("data", "turk", "names_scores.dta")) |>
   inner_join(names_2013, by = "name", relationship = "one-to-one") |>
   transmute(study = 1, politician, cfscore_2013)
 
-politician_scores <- map(last_cycle, \(cycle) score_politicians(dime, ids, cycle)) |>
+# `office` and `recent` are as of each survey. Race was coded for the politicians
+# on the closed-ended lists, everyone named in Study 1 and those who are not white,
+# so a blank in Study 2 counts as white.
+state_offices <- c("governor", "other state office", "state legislator", "local office", "state party leader")
+facts <- read_politicians("politician_offices.csv") |>
+  left_join(read_politicians("politician_facts.csv"), by = "politician", relationship = "many-to-one", unmatched = "error") |>
+  mutate(
+    race = if_else(!is.na(gender), coalesce(race, "white"), NA),
+    # Presidential nominees such as Mitt Romney are national politicians
+    state_or_local = office %in% state_offices & presidential_nominee == "no"
+  ) |>
+  select(study, politician, party, politician_gender = gender, politician_race = race, office, recent, state_or_local)
+stopifnot(
+  setequal(paste(facts$study, facts$politician), paste(names$study, names$politician)),
+  !anyNA(facts$recent[facts$study == 1])
+)
+
+politicians <- map(last_cycle, \(cycle) score_politicians(dime, ids, cycle)) |>
   list_rbind(names_to = "study") |>
   mutate(study = as.numeric(study)) |>
   right_join(names, by = c("study", "politician"), relationship = "one-to-many") |>
+  left_join(facts, by = c("study", "politician"), relationship = "many-to-one") |>
   left_join(scores_2013, by = c("study", "politician"), relationship = "many-to-one") |>
   relocate(study, name)
-saveRDS(politician_scores, here::here("data", "build", "politician_scores.rds"))
+saveRDS(politicians, here::here("data", "build", "politicians.rds"))
 
-politician_scores |>
+politicians |>
   distinct(study, politician, cfscore) |>
   summarize(politicians = n(), scored = sum(!is.na(cfscore)), .by = study) |>
   print()
