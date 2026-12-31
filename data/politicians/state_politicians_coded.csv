@@ -67,7 +67,7 @@ R_1Cxb7J9XwsMRy8W,CA,gavin newsom,state_local
 R_1Cxb7J9XwsMRy8W,CA,hoover,national
 R_1Cxb7J9XwsMRy8W,CA,nancy pelosi,congress
 R_1Cxb7J9XwsMRy8W,CA,richard nixon,national
-R_1Cxb7J9XwsMRy8W,CA,ronald reagan,national
+R_1Cxb7J9XwsMRy8W,CA,ronald reagan,state_local
 R_1G24DzT0ZQbt6Ro,MA,healy,state_local
 R_1G24DzT0ZQbt6Ro,MA,no one,non_answer
 R_1G24DzT0ZQbt6Ro,MA,warren,congress
@@ -283,7 +283,7 @@ R_3BA7EcgNkTC7xhI,CA,barbara feinstein,congress
 R_3BA7EcgNkTC7xhI,CA,gavin newsom,state_local
 R_3BA7EcgNkTC7xhI,CA,nancy pelosi,congress
 R_3BA7EcgNkTC7xhI,CA,nixon,national
-R_3BA7EcgNkTC7xhI,CA,reagon,national
+R_3BA7EcgNkTC7xhI,CA,reagon,state_local
 R_3BpngYJxLUOh4DD,NE,bob kerry,state_local
 R_3BpngYJxLUOh4DD,NE,don bacon,congress
 R_3BpngYJxLUOh4DD,NE,jane kaleb,state_local
@@ -980,7 +980,7 @@ R_6wcW8QdukxchgUG,TX,sheila jackson lee,congress
 R_6yaEmvKCSFB5iff,IN,biden,national
 R_6yaEmvKCSFB5iff,IN,holcomb,state_local
 R_6yaEmvKCSFB5iff,IN,jfk,national
-R_6yaEmvKCSFB5iff,IN,pence,national
+R_6yaEmvKCSFB5iff,IN,pence,state_local
 R_6yaEmvKCSFB5iff,IN,pritzker,other_state
 R_6yaEmvKCSFB5iff,IN,trump,national
 R_6z8EJ4dzXgrIfId,KY,none,non_answer
@@ -1012,7 +1012,7 @@ R_71mI6r0s5zZSmA2,CA,gavin newsome,state_local
 R_71mI6r0s5zZSmA2,CA,george deukmajian,state_local
 R_71mI6r0s5zZSmA2,CA,kevin johnson,state_local
 R_71mI6r0s5zZSmA2,CA,nancy pelosi,congress
-R_71mI6r0s5zZSmA2,CA,ronald reagan,national
+R_71mI6r0s5zZSmA2,CA,ronald reagan,state_local
 R_71mmJekZo5CZmie,TX,greg abbott,state_local
 R_71mmJekZo5CZmie,TX,none,non_answer
 R_720ac5lDg5BelGR,OH,biden,national

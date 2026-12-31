@@ -166,7 +166,7 @@ df_w1_complete <-
       politician_as_entered %in% clinton ~ "hillary clinton",
       politician_as_entered %in% bill ~ "bill clinton",
       politician_as_entered %in% hillary ~ "hillary clinton",
-      politician_as_entered %in% bush ~ "george w bush",
+      politician_as_entered %in% bush ~ "george h. w. bush",
       politician_as_entered %in% ghwb ~ "george h. w. bush",
       politician_as_entered %in% gwb ~ "george w bush",
       .default = name
@@ -176,7 +176,7 @@ df_w1_complete <-
       politician_as_entered %in% clinton ~ "bill clinton",
       politician_as_entered %in% bill ~ "bill clinton",
       politician_as_entered %in% hillary ~ "hillary clinton",
-      politician_as_entered %in% bush ~ "george h. w. bush",
+      politician_as_entered %in% bush ~ "george w bush",
       politician_as_entered %in% ghwb ~ "george h. w. bush",
       politician_as_entered %in% gwb ~ "george w bush",
       .default = name
@@ -196,43 +196,43 @@ df_w1_complete <-
     cfscore_prob = case_when(
       name_prop == "bill clinton" ~ -0.8249882,
       name_prop == "hillary clinton" ~ -1.1018933,
-      name_prop == "george w bush" ~ 0.9920000,
-      name_prop == "george h. w. bush" ~ 0.9224605,
+      name_prop == "george w bush" ~ 0.9224605,
+      name_prop == "george h. w. bush" ~ 0.9920000,
       .default = cfscore
     ),
     cfscore_moderate = case_when(
       name_moderate == "bill clinton" ~ -0.8249882,
       name_moderate == "hillary clinton" ~ -1.1018933,
-      name_moderate == "george w bush" ~ 0.9920000,
-      name_moderate == "george h. w. bush" ~ 0.9224605,
+      name_moderate == "george w bush" ~ 0.9224605,
+      name_moderate == "george h. w. bush" ~ 0.9920000,
       .default = cfscore
     ),
     cfscore_extreme = case_when(
       name_extreme == "bill clinton" ~ -0.8249882,
       name_extreme == "hillary clinton" ~ -1.1018933,
-      name_extreme == "george w bush" ~ 0.9920000,
-      name_extreme == "george h. w. bush" ~ 0.9224605,
+      name_extreme == "george w bush" ~ 0.9224605,
+      name_extreme == "george h. w. bush" ~ 0.9920000,
       .default = cfscore
     ),
     recipient.cfscore.dyn_prob = case_when(
       name_prop == "bill clinton" ~ -0.6689523,
       name_prop == "hillary clinton" ~ -0.9435650,
-      name_prop == "george w bush" ~ 1.3020000,
-      name_prop == "george h. w. bush" ~ 0.8344688,
+      name_prop == "george w bush" ~ 0.8344688,
+      name_prop == "george h. w. bush" ~ 1.3020000,
       .default = recipient.cfscore.dyn
     ),
     recipient.cfscore.dyn_moderate = case_when(
       name_moderate == "bill clinton" ~ -0.6689523,
       name_moderate == "hillary clinton" ~ -0.9435650,
-      name_moderate == "george w bush" ~ 1.3020000,
-      name_moderate == "george h. w. bush" ~ 0.8344688,
+      name_moderate == "george w bush" ~ 0.8344688,
+      name_moderate == "george h. w. bush" ~ 1.3020000,
       .default = recipient.cfscore.dyn
     ),
     recipient.cfscore.dyn_extreme = case_when(
       name_extreme == "bill clinton" ~ -0.6689523,
       name_extreme == "hillary clinton" ~ -0.9435650,
-      name_extreme == "george w bush" ~ 1.3020000,
-      name_extreme == "george h. w. bush" ~ 0.8344688,
+      name_extreme == "george w bush" ~ 0.8344688,
+      name_extreme == "george h. w. bush" ~ 1.3020000,
       .default = recipient.cfscore.dyn
     )
   ) |>
