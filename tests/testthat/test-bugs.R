@@ -5,17 +5,25 @@ w1 <- readRDS(here::here("data", "build", "study1_clean.rds"))
 s2 <- readRDS(here::here("data", "build", "study2_analysis.rds"))
 
 test_that("Study 1 Clinton and Bush ambiguous codings are preserved and ordered", {
-  clinton_ambig <- dplyr::filter(w1, politician_as_entered %in% c("clinton", "klinton", "clintony"))
+  clinton_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("clinton", "klinton", "clintony"))
   expect_gt(nrow(clinton_ambig), 0L)
   expect_true(all(clinton_ambig$name_extreme == "hillary clinton"))
   expect_true(all(clinton_ambig$name_moderate == "bill clinton"))
   expect_true(all(clinton_ambig$name_prop %in% c("bill clinton", "hillary clinton")))
 
-  bush_ambig <- dplyr::filter(w1, politician_as_entered %in% c("president bush", "george bush", "bush"))
+  bush_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("president bush", "george bush", "bush"))
   expect_gt(nrow(bush_ambig), 0L)
   expect_true(all(bush_ambig$name_extreme == "george w bush"))
   expect_true(all(bush_ambig$name_moderate == "george h. w. bush"))
   expect_true(all(bush_ambig$name_prop %in% c("george w bush", "george h. w. bush")))
+})
+
+test_that("Study 1 leaves politicians named for the wrong party unscored", {
+  excluded <- dplyr::filter(w1, is.na(name))
+  expect_true(all(c("bill clinton", "hillary", "bush") %in% excluded$politician_as_entered))
+  scored <- c("name_prop", "name_moderate", "name_extreme", "recipient.cfscore.dyn_scaled_prop_comb")
+  expect_contains(names(excluded), scored)
+  expect_true(all(is.na(excluded[scored])))
 })
 
 test_that("moderate <= prop <= extreme means hold in both studies and parties", {
@@ -46,4 +54,66 @@ test_that("Study 2 issue and state-politician party labels match Qualtrics block
   expect_true(all(state$party[stringr::str_starts(state$question_open, "Q11")] == "rep"))
   expect_true(all(state$party[stringr::str_starts(state$question_open, "Q12")] == "dem"))
   expect_setequal(unique(state$party), c("dem", "rep"))
+})
+
+test_that("State questions count only the respondents who were asked", {
+  state <- s2$df_er_state_open
+  expect_equal(dplyr::n_distinct(state$ResponseId), 362)
+  expect_equal(dplyr::n_distinct(s2$df_er_issues_open$ResponseId), 371)
+  expect_length(intersect(state$ResponseId, s2$df_er_issues_open$ResponseId), 0)
+})
+
+test_that("Junk and out-of-state answers earn no credit for state recall", {
+  answers <- dplyr::filter(s2$df_er_state_open, !is.na(entry))
+  expect_setequal(
+    unique(answers$office),
+    c("state_local", "congress", "other_state", "national", "unidentified", "non_answer")
+  )
+  junk <- dplyr::filter(answers, entry %in% c("none", "idk", "peter griffin", "baphomet", "donald trump"))
+  expect_gt(nrow(junk), 0L)
+  expect_false(any(junk$office %in% c("state_local", "congress")))
+
+  # Every answer from this respondent is about Indiana, but they live in Maryland.
+  mover <- answers$ResponseId[answers$entry == "suzanne crouch" & answers$state == "MD"]
+  counts <- s2$df_er_state_open$politicians_state_open_count
+  expect_true(all(counts[s2$df_er_state_open$ResponseId %in% mover] == 0))
+  expect_equal(as.vector(table(counts) / 3), c(354, 227, 88, 55))
+
+  named <- dplyr::summarize(
+    s2$df_er_state_open,
+    state_local = any(office %in% "state_local"),
+    with_congress = any(office %in% c("state_local", "congress")),
+    .by = ResponseId
+  )
+  expect_equal(sum(!named$state_local), 108)
+  expect_equal(sum(!named$with_congress), 88)
+})
+
+test_that("Closed-ended choices carry the party of their question", {
+  closed <- s2$df_er_closed
+  expect_true(all(closed$party[stringr::str_starts(closed$question_closed, "Q5")] == "dem"))
+  expect_true(all(closed$party[stringr::str_starts(closed$question_closed, "Q6")] == "rep"))
+})
+
+test_that("Recall order runs from 1 for the first name to 0 for the third", {
+  expect_equal(w1$number_inverse, c(1, 0.5, 0)[w1$recall_order])
+  expect_equal(s2$df_er_open_w2$number_inverse, c(1, 0.5, 0)[s2$df_er_open_w2$number])
+})
+
+test_that("Study 2 leaves politicians named for the wrong party unscored", {
+  open <- s2$df_er_open_w2
+  scored <- c("recipient.cfscore.dyn_scaled_prop_comb", "recipient.cfscore.dyn_scaled_moderate_comb",
+              "recipient.cfscore.dyn_scaled_extreme_comb")
+  expect_contains(names(open), scored)
+  wrong <- dplyr::filter(open, !is.na(politican_clean), party_name != party_open_q)
+  expect_true(all(c("Joseph Biden", "Donald Trump") %in% wrong$politican_clean))
+  expect_true(all(is.na(wrong[scored])))
+  expect_false(any(c("chuck hagel", "orin hatch") %in% w1$name))
+})
+
+test_that("Healey, Youngkin and Hutchinson are not linked to other candidates", {
+  open <- s2$df_er_open_w2
+  expect_false(any(c("cand69014415", "cand190769") %in% open$bonica.rid))
+  expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Maura Healey"]), "cand175167")
+  expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Asa Hutchinson"]), "cand5364")
 })

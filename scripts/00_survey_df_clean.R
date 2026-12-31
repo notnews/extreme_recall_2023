@@ -27,13 +27,13 @@ list_bonica_open <- c("cand3335nominee", "cand221nominee", "cand100270nominee", 
                       "cand116996", "cand141779", "cand1161", "cand110286","cand583", "cand159281", 
                       "cand1002", "cand149269", "cand140679", "cand137716", "cand1403", "cand159285",
                       "cand141152", "cand50384", "cand144919", "cand1608", "cand61168", "cand142635",
-                      "cand180820", "cand1603", "cand418", "cand69014415", "cand607", "cand909", 
-                      "cand188224", "cand69030231", "cand50421", "cand47166", "cand1119", "cand147768", 
+                      "cand180820", "cand1603", "cand418", "cand175167", "cand607", "cand909", 
+                      "cand188224", "cand69030231", "cand50421", "cand47166", "cand1119", "cand5364", "cand147768", 
                       "cand190976", "cand142740", "cand197013", "cand43832", "cand140557", "cand100450",
                       "cand10", "cand160447", "cand616", "cand143041", "cand1312", "cand145542",
                       "cand104638", "cand1635", "cand1588", "cand1592", "cand303", "cand143308", 
                       "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
-                      "cand68893433", "cand68896317", "cand190769", "cand189537", "cand137082",
+                      "cand68893433", "cand68896317", "cand189537", "cand137082",
                       "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee")
 
 df_open_ids <- read_csv("data/politicians/names_open_to_id_coded.csv", show_col_types = FALSE)
@@ -359,7 +359,7 @@ df_er_closed <-
     politicians_closed == "Richard Nixon" ~ "", # empty
     politicians_closed == "Lisa Murkowski" ~ "cand1573")) |> 
   separate(question_closed, into = c("question_stem", "number"), sep = "_", remove = FALSE) |> 
-  mutate(party = ifelse(str_detect(question_closed, "5"), "dem", "rep"),
+  mutate(party = ifelse(question_stem == "Q5.2", "dem", "rep"),
          number = as.numeric(number),
          number = ifelse(party == "dem", number-70, number-36)) |> 
   group_by(ResponseId, question_stem) |> 
@@ -373,8 +373,9 @@ df_er_closed <-
   left_join(df_er_participants)
 
 ## Issues
-df_er_issues_open <- 
-  df_er_clean |> 
+df_er_issues_open <-
+  df_er_clean |>
+  filter(experiment == "issue") |>
   dplyr::select(ResponseId, Q9.1_1:Q9.1_3,Q10.1_1:Q10.1_3) |> 
   pivot_longer(cols = -ResponseId,
                names_to = "question_open",
@@ -411,32 +412,40 @@ df_er_issues_open <-
 
 
 
-## State politicians 
-state_politicians_to_drop <- read_csv("data/politicians/state_politicians.csv") |> 
-  filter(comment == "drop") 
+## State and local politicians
+# Half the respondents were asked; the rest got the issue questions instead.
+# Each answer is coded by hand for the respondent's own state (from ZIP code).
+# Politicians are classified by the office they held in January 2024 or, if none,
+# last held or ran for. Former governors always count for the state they governed,
+# so Mitt Romney is a state politician in Massachusetts but not in Utah:
+#   state_local   state, county or city office, or state party post
+#   congress      Congress, from that state
+#   other_state   state or local politician from somewhere else
+#   national      presidents, cabinet, and Congress from other states
+#   unidentified  could not be matched to a politician
+#   non_answer    "none", "not sure", jokes and keyboard mashing
+state_codes <- read_csv("data/politicians/state_politicians_coded.csv", show_col_types = FALSE)
 
-df_er_state_open <- 
-  df_er_clean |> 
-  dplyr::select(ResponseId,  Q11.1_1:Q11.1_3,Q12.1_1:Q12.1_3) |> 
+df_er_state_open <-
+  df_er_clean |>
+  filter(experiment == "state") |>
+  dplyr::select(ResponseId, Q11.1_1:Q11.1_3, Q12.1_1:Q12.1_3) |>
   pivot_longer(cols = -ResponseId,
                names_to = "question_open",
                values_to = "politicians_state_open") |>
-  separate(question_open, into = c("question_stem", "number"), sep = "_", remove = FALSE) |>
   # Q11.1 = Republican Party in state, Q12.1 = Democratic Party in state (see extreme_recall.docx)
-  mutate(party = ifelse(str_starts(question_open, "Q12"), "dem", "rep")) |> 
-  left_join(state_politicians_to_drop) |> 
-  mutate(politicians_state_open =  ifelse(!is.na(comment), NA, politicians_state_open)) |> 
-  dplyr::select(-comment) |> 
-  group_by(ResponseId, question_stem) |> 
-  mutate(number = as.numeric(number),
-         politicians_state_open_count = sum(!is.na(politicians_state_open))) |> 
-  ungroup() |> 
-  #unite("party_open", c(party_open, number), sep = "_", remove = FALSE) |> 
-  dplyr::select(-question_stem) |> 
-  left_join(df_er_participants)
+  mutate(party = ifelse(str_starts(question_open, "Q12"), "dem", "rep"),
+         number = as.numeric(str_extract(question_open, "[0-9]$")),
+         entry = str_to_lower(str_squish(politicians_state_open))) |>
+  left_join(state_codes, by = c("ResponseId", "entry"), relationship = "many-to-one") |>
+  group_by(ResponseId, party) |>
+  mutate(politicians_state_open_count = n_distinct(entry[office %in% "state_local"])) |>
+  ungroup() |>
+  left_join(df_er_participants, by = "ResponseId")
+stopifnot(!anyNA(df_er_state_open$office[!is.na(df_er_state_open$entry)]))
 
 
-rm(state_politicians_to_drop,
+rm(state_codes,
    list_bonica_closed, list_bonica_open, df_missing_party)
 
 saveRDS(

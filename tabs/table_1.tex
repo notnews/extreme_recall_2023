@@ -3,23 +3,23 @@
 \centering
 \begin{tabular}{lcc}
    \tabularnewline \midrule \midrule
-   Dependent Variable: & \multicolumn{2}{c}{recipient.cfscore.dyn\_scaled\_prop\_comb}\\
-   Model:                                            & (1)            & (2)\\  
+   Dependent Variable: & \multicolumn{2}{c}{Ideological extremity}\\
+   Model:                                                   & (1)           & (2)\\  
    \midrule
    \emph{Variables}\\
-   Constant                                          & 0.6355$^{***}$ & 0.5648$^{***}$\\   
-                                                     & (0.0081)       & (0.0108)\\   
-   number\_inverse                                   & 0.1448$^{***}$ & 0.2333$^{***}$\\   
-                                                     & (0.0105)       & (0.0145)\\   
-   party\_nameRepublican                             &                & 0.1457$^{***}$\\   
-                                                     &                & (0.0146)\\   
-   number\_inverse $\times$ party\_nameRepublican    &                & -0.1821$^{***}$\\   
-                                                     &                & (0.0188)\\   
+   Constant                                                 & 0.424$^{***}$ & 0.346$^{***}$\\   
+                                                            & (0.009)       & (0.011)\\   
+   Recall order (first = 1, third = 0)                      & 0.175$^{***}$ & 0.285$^{***}$\\   
+                                                            & (0.013)       & (0.018)\\   
+   Republican                                               &               & 0.161$^{***}$\\   
+                                                            &               & (0.016)\\   
+   Recall order (first = 1, third = 0) $\times$ Republican  &               & -0.227$^{***}$\\   
+                                                            &               & (0.023)\\   
    \midrule
    \emph{Fit statistics}\\
-   Observations                                      & 1,884          & 1,884\\  
-   R$^2$                                             & 0.09759        & 0.14387\\  
-   Adjusted R$^2$                                    & 0.09711        & 0.14250\\  
+   Observations                                             & 1,879         & 1,879\\  
+   R$^2$                                                    & 0.09865       & 0.14942\\  
+   Adjusted R$^2$                                           & 0.09817       & 0.14806\\  
    \midrule \midrule
    \multicolumn{3}{l}{\emph{Clustered (ResponseId) standard-errors in parentheses}}\\
    \multicolumn{3}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
