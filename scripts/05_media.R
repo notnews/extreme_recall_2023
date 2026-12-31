@@ -31,7 +31,8 @@ politicians <- readRDS(here::here("data", "build", "study1_clean.rds")) |>
   mutate(name = str_remove_all(str_to_lower(name_prop), "\\.")) |>
   summarize(
     mentions = n(),
-    extremity = first(na.omit(recipient.cfscore.dyn_scaled_prop_comb)),
+    # A few answers carry a slightly different score for the same politician
+    extremity = median(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),
     .by = c(name, party_name)
   ) |>
   left_join(attributes, by = "name", relationship = "one-to-one", unmatched = "error") |>
@@ -115,7 +116,7 @@ save_media_table(fit_models(no_obama(politicians)), "table_si_media_no_obama.tex
 save_media_table(
   c(fit_models(observed), fit_models(no_obama(observed))),
   "table_si_media_observed.tex",
-  headers = c("With Obama" = 3, "Without Obama" = 3)
+  headers = list(Sample = list("With Obama" = 3, "Without Obama" = 3))
 )
 
 # The screen-time coefficient under the literal cutoff of 10 hours
