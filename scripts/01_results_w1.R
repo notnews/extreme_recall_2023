@@ -403,51 +403,6 @@ fig_1b_wave1 <-
 fig_1_wave1 <- fig_1a_wave1 + fig_1b_wave1 + plot_annotation(tag_levels = "A")
 # saved as wave1_politicians_dotplot_byparty 1815 x 921 pixels
 
-## Figure 2
-## Calculating the ideology mean of the survey
-mean(df_w1_complete$recipient.cfscore.dyn_scaled_prop_comb[df_w1_complete$party_name == 'Democrat'], na.rm = TRUE)
-mean(df_w1_complete$recipient.cfscore.dyn_scaled_prop_comb[df_w1_complete$party_name == 'Republican'], na.rm = TRUE)
-
-
-ggplot(df_w1_complete, aes(x = recipient.cfscore.dyn_scaled_prop_comb)) +
-  #geom_histogram(aes(x = recipient.cfscore.dyn_scaled_comb, fill = party_open_q, alpha = 0.8)) + 
-  geom_histogram(data=subset(df_w1_complete, party_name == 'Democrat'),fill = "blue", alpha = 0.5) +
-  geom_histogram(data=subset(df_w1_complete, party_name == 'Republican'),fill = "red", alpha = 0.5) +
-  geom_vline(xintercept = 0.49, linetype = "dashed", color = "blue") +
-  geom_vline(xintercept = 0.53, linetype = "dashed", color = "red") +
-  # geom_histogram(aes(x = dwnom2), fill = "blue") + 
-  theme_bw() +
-  labs(#title = "CF Score Distribution",
-    # subtitle = "Political parties are scaled on party-specific min and max",
-    x = "Extremity", y = "Count", fill = "Party")  +
-  theme(legend.position = "none")
-# w1_scaled_extremity_distribution 2994 × 1869 pixels
-
-## Figure 2
-## Calculating the ideology mean of Congress for 2013
-mean(df_w1_complete$recipient.cfscore.dyn_scaled_prop_comb[df_w1_complete$party_name == 'Democrat'], na.rm = TRUE)
-mean(df_w1_complete$recipient.cfscore.dyn_scaled_prop_comb[df_w1_complete$party_name == 'Republican'], na.rm = TRUE)
-
-check <- 
-  df_w1_complete |> 
-  dplyr::select(name, name_prop,party_name, recipient.cfscore.dyn, recipient.cfscore.dyn_scaled_comb)
-
-ggplot(df_w1_complete, aes(x = recipient.cfscore.dyn_scaled_prop_comb)) +
-  #geom_histogram(aes(x = recipient.cfscore.dyn_scaled_comb, fill = party_open_q, alpha = 0.8)) + 
-  geom_histogram(data=subset(df_w1_complete, party_name == 'Democrat'),fill = "blue", alpha = 0.5) +
-  geom_histogram(data=subset(df_w1_complete, party_name == 'Republican'),fill = "red", alpha = 0.5) +
-  geom_vline(xintercept = 0.47, linetype = "dashed", color = "blue") +
-  geom_vline(xintercept = 0.67, linetype = "solid", color = "gray50") +
-  geom_vline(xintercept = 0.67, linetype = "solid", color = "gray50") +
-  geom_vline(xintercept = 0.7, linetype = "dashed", color = "red") +
-  # geom_histogram(aes(x = dwnom2), fill = "blue") + 
-  theme_bw() +
-  labs(#title = "CF Score Distribution",
-    # subtitle = "Political parties are scaled on party-specific min and max",
-    x = "Extremity", y = "Count", fill = "Party")  +
-  theme(legend.position = "none")
-
-
 ## Table 1
 lm_1_1 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = df_w1_complete, se = "cluster", cluster = "ResponseId")
 lm_1_2 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse + party_name*number_inverse, data = df_w1_complete, se = "cluster", cluster = "ResponseId")
