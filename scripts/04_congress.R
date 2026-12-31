@@ -168,23 +168,22 @@ estimate_gap <- function(data, score, keep) {
 compare_measures <- function(data) {
   map(c(cf = "cfscore", dw = "dwnom1"), \(score) {
     list(
-      "Everyone" = estimate_gap(data, score, TRUE),
-      "No presidents or vice presidents" = estimate_gap(data, score, !office %in% c("president", "vice president")),
-      "Members of Congress only" = estimate_gap(data, score, office %in% c("senator", "representative")),
-      "No Obama, Biden, or Trump" = estimate_gap(
-        data, score, !politician %in% c("Barack Obama", "Joe Biden", "Donald Trump")
+      "All politicians" = estimate_gap(data, score, TRUE),
+      "Without presidents or VPs" = estimate_gap(
+        data, score, !office %in% c("president", "vice president")
       )
     ) |>
       list_rbind(names_to = "politicians")
   }) |>
     list_rbind(names_to = "measure") |>
-    pivot_wider(names_from = measure, values_from = c(gap, se, n), names_vary = "slowest")
+    mutate(gap = sprintf("%.2f (%.2f)", gap, se), .keep = "unused") |>
+    pivot_wider(names_from = measure, values_from = c(gap, n), names_vary = "slowest")
 }
 
 measures <- map(all_mentions, compare_measures) |>
   set_names("Study 1", "Study 2") |>
   list_rbind(names_to = "study")
-print(measures, width = Inf)
+print(measures)
 
 measures |>
   select(-study) |>
@@ -192,10 +191,9 @@ measures |>
     format = "latex",
     booktabs = TRUE,
     linesep = "",
-    digits = c(0, 3, 3, 0, 3, 3, 0),
+    align = "lrrrr",
     format.args = list(big.mark = ","),
-    col.names = c("Politicians", rep(c("Difference", "SE", "N"), 2))
+    col.names = c("", "CF-Score", "N", "DW-NOMINATE", "N")
   ) |>
-  kableExtra::add_header_above(c(" " = 1, "CF-Score" = 3, "DW-NOMINATE" = 3)) |>
-  kableExtra::pack_rows(index = table(measures$study)) |>
+  kableExtra::pack_rows(index = table(measures$study), bold = FALSE, italic = TRUE) |>
   writeLines(here::here("tabs", "table_si_dw_nominate.tex"))
