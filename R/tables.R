@@ -25,9 +25,9 @@ save_closed_ended_table <- function(models, coef_names, title, label, file) {
     escape = FALSE
   ) |>
     kableExtra::footnote(
-      general_title = "Note:",
+      general_title = "",
       general = paste(
-        "Hierarchical linear probability models with random intercepts for respondents.",
+        "Note: Hierarchical linear probability models with random intercepts for respondents.",
         "The outcome is whether a respondent selected a politician from a given list.",
         "The reference category for most recent office is president.",
         "Standard errors in parentheses. *** p < 0.001, ** p < 0.01, * p < 0.05."
