@@ -164,28 +164,17 @@ tab_si_2_2 |>
   writeLines(here::here("tabs", "table_si_2_2.tex"))
 print(tab_si_2_2)
 
-# Figure SI 2.3: Office of politicians named in open-ended responses in Study 1
-fig_si_2_3 <- df_w1_complete |>
-  ungroup() |>
-  drop_na(name, seat) |>
-  add_count(seat, name = "number") |>
-  ggplot(aes(x = reorder(seat, number))) +
-  geom_bar(aes(y = after_stat(count / sum(count)))) +
-  theme_bw() +
-  labs(x = "Office", y = "Proportion") +
-  coord_flip()
-
 # 4. SI 3: Alternate specifications ---
 
 lm_5 <- lmer(
   number_inverse ~ extremity + party_open_q +
-    cand.gender + partisan + pol_interest_scaled + ideological_extremity_scaled +
+    politician_gender + partisan + pol_interest_scaled + ideological_extremity_scaled +
     gender + (1 | ResponseId),
   data = df_er_open_w2
 )
 lm_6 <- lmer(
   extremity ~ number_inverse + party_open_q +
-    cand.gender + partisan + pol_interest_scaled + ideological_extremity_scaled +
+    politician_gender + partisan + pol_interest_scaled + ideological_extremity_scaled +
     gender + (1 | ResponseId),
   data = df_er_open_w2
 )

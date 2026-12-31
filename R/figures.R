@@ -50,3 +50,16 @@ plot_partisanship <- function(data) {
     ggplot2::theme_bw() +
     ggplot2::theme(legend.position = "bottom")
 }
+
+# Offices of recalled politicians, as a share of mentions. One row per mention.
+plot_offices <- function(mentions) {
+  mentions |>
+    tidyr::drop_na(office) |>
+    dplyr::count(office) |>
+    dplyr::mutate(share = n / sum(n)) |>
+    ggplot2::ggplot(ggplot2::aes(share, reorder(stringr::str_to_sentence(office), share))) +
+    ggplot2::geom_col() +
+    ggplot2::scale_x_continuous(labels = scales::percent) +
+    ggplot2::labs(x = "Share of mentions", y = "Office") +
+    ggplot2::theme_bw()
+}

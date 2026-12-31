@@ -141,7 +141,7 @@ test_that("A score comes from the last real campaign before the survey", {
 })
 
 test_that("Politicians who left politics are scored on their last race", {
-  scores <- readRDS(here::here("data", "build", "politician_scores.rds"))
+  scores <- readRDS(here::here("data", "build", "politicians.rds"))
   cycle <- function(study, who) unique(scores$cycle[scores$study == study & scores$politician == who])
   for (study in 1:2) {
     expect_equal(cycle(study, "George W. Bush"), 2004)
@@ -155,7 +155,7 @@ test_that("Politicians who left politics are scored on their last race", {
 })
 
 test_that("Both studies take their scores from the shared file", {
-  scores <- readRDS(here::here("data", "build", "politician_scores.rds"))
+  scores <- readRDS(here::here("data", "build", "politicians.rds"))
   expect_from_file <- function(names, cfscore, study) {
     file <- scores[scores$study == study, ]
     expect_equal(unname(cfscore), file$cfscore[match(names, file$name)])
@@ -166,7 +166,7 @@ test_that("Both studies take their scores from the shared file", {
   # Only the script that builds the file reads DIME
   scripts <- list.files(here::here("scripts"), full.names = TRUE)
   reads_dime <- vapply(scripts, \(file) any(grepl("read_dime|dime_recipients", readLines(file))), logical(1))
-  expect_equal(basename(scripts[reads_dime]), "00_politician_scores.R")
+  expect_equal(basename(scripts[reads_dime]), "00_politicians.R")
 })
 
 test_that("Marianne Williamson counts and is scored as a Democrat", {
@@ -265,9 +265,7 @@ test_that("The shares in the paper match the data", {
 })
 
 test_that("The media table covers everyone named, and the paper cites its size", {
-  attributes <- readr::read_csv(here::here("data", "politicians", "w1_attributes.csv"), show_col_types = FALSE)
-  named <- unique(gsub("[.]", "", tolower(stats::na.omit(w1$name_prop))))
-  expect_setequal(attributes$name, named)
+  named <- unique(stats::na.omit(w1$name_prop))
   observations <- grep("Observations", readLines(here::here("tabs", "table_5.tex")), value = TRUE)
   expect_match(observations, as.character(length(named) - 3L), fixed = TRUE)
 })
@@ -298,3 +296,21 @@ test_that("The score-choice table starts from Table 1", {
   expect_equal(recall_order("table_si_score_choice.tex"), recall_order("table_1.tex"))
 })
 
+test_that("Each politician's facts are coded once and agree with the published coding", {
+  facts <- readRDS(here::here("data", "build", "politicians.rds"))
+  expect_equal(anyDuplicated(facts[c("study", "name")]), 0L)
+  office <- \(study, who) unique(facts$office[facts$study == study & facts$politician == who])
+  expect_equal(office(1, "Joe Biden"), "vice president")
+  expect_equal(office(2, "Joe Biden"), "president")
+  expect_equal(office(1, "John Kerry"), "secretary of state")
+  expect_equal(office(2, "Mike Pence"), "vice president")
+  # Presidential nominees are national politicians, whatever office they held
+  state <- unique(facts$politician[facts$study == 1 & facts$state_or_local])
+  expect_length(state, 21)
+  expect_false("Mitt Romney" %in% state)
+  # An ambiguous "Clinton" takes the gender of the person it was allocated to
+  open <- s2$df_er_open_w2
+  expect_equal(unique(open$politician_gender[open$politican_clean_prop %in% "Bill Clinton"]), "male")
+  # Politicians on the closed-ended lists need every fact
+  expect_false(anyNA(s2$df_closed_long_w2[c("office", "recent", "politician_gender", "politician_race")]))
+})

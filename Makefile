@@ -3,7 +3,7 @@
 analysis: scores study1 study2 si congress media
 
 scores:
-	Rscript scripts/00_politician_scores.R
+	Rscript scripts/00_politicians.R
 
 study1: scores
 	Rscript scripts/01_results_w1.R
