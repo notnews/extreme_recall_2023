@@ -103,13 +103,13 @@ print(tab_si_1_1)
 
 # People asked about their state who named no one, under a narrow and a wide rule
 state_recall <- df_er_state_open |>
-  summarise(
+  summarize(
     state_local = any(office %in% "state_local"),
     state_local_or_congress = any(office %in% c("state_local", "congress")),
     .by = ResponseId
   )
 state_recall |>
-  summarise(
+  summarize(
     asked = n(),
     named_no_state_local = sum(!state_local),
     named_no_state_local_or_congress = sum(!state_local_or_congress)
@@ -130,7 +130,7 @@ purrr::iwalk(figures, \(figure, name) {
 # Table SI 2.2: Summary statistics of scaled ideology of recalled politicians
 tab_si_2_2 <- bind_rows(
   df_w1_complete |>
-    summarise(
+    summarize(
       study = "Study 1 (MTurk)",
       n = sum(!is.na(recipient.cfscore.dyn_scaled_prop_comb)),
       mean_prop = mean(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),
@@ -140,7 +140,7 @@ tab_si_2_2 <- bind_rows(
     ) |>
     filter(!is.na(party_name)),
   df_er_open_w2 |>
-    summarise(
+    summarize(
       study = "Study 2 (Lucid)",
       n = sum(!is.na(recipient.cfscore.dyn_scaled_prop_comb)),
       mean_prop = mean(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),
