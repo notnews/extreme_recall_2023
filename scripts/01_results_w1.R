@@ -392,6 +392,29 @@ etable(
 )
 print(etable(lm_1_1, lm_1_2))
 
+## Perceived extremity (appendix)
+# Respondents rated each politician they named from 1 (very liberal) to 7 (very conservative)
+df_perceived <- df_w1_complete |>
+  filter(!is.na(name_prop)) |>
+  mutate(perceived_extremity = (if_else(party_name == "Democrat", 8 - recall_rating, recall_rating) - 1) / 6)
+lm_perceived <- list(
+  feols(perceived_extremity ~ number_inverse, data = df_perceived, cluster = ~ResponseId),
+  feols(perceived_extremity ~ number_inverse * party_name, data = df_perceived, cluster = ~ResponseId)
+)
+etable(
+  lm_perceived,
+  tex = TRUE,
+  replace = TRUE,
+  dict = c(
+    perceived_extremity = "Perceived extremity",
+    number_inverse = "Recall order (first = 1, third = 0)",
+    party_nameRepublican = "Republican"
+  ),
+  digits = 3,
+  file = here::here("tabs", "table_si_perceived_extremity.tex")
+)
+print(etable(lm_perceived))
+
 # The gap with uncertainty over politicians too, and without the most-named one
 print(etable(
   lm_1_1,
@@ -416,8 +439,15 @@ df_w1_complete |>
 
 ## Closed ended analysis
 
+# dem_ex_mc files everyone who picked Al Gore under Harry Reid. demlead4 is the
+# answer Qualtrics recorded.
+picked_gore <- import("data/turk/cleansurvey.dta") |>
+  filter(demlead4 == "Al Gore") |>
+  distinct(uniqid)
+
 df_closed_w1  <- import("data/turk/clean_names.dta") |> 
   dplyr::select(uniqid, dem_ex_mc, rep_ex_mc) |> 
+  mutate(dem_ex_mc = ifelse(uniqid %in% picked_gore$uniqid, "Al Gore", dem_ex_mc)) |>
   mutate(dem_ex_mc = ifelse(dem_ex_mc == "", NA, dem_ex_mc), 
          rep_ex_mc = ifelse(rep_ex_mc == "", NA, rep_ex_mc)) |> 
   filter(!is.na(dem_ex_mc) & !is.na(rep_ex_mc)) |> 
@@ -463,7 +493,7 @@ df_closed_longformat_w1 <-
          most_recent_office_f = relevel(most_recent_office_f, ref = "President"))
 
 
-names(df_closed_longformat_w1)
+saveRDS(df_closed_longformat_w1, here::here("data", "build", "study1_closed.rds"), compress = FALSE)
 
 ## Longform analysis
 lm_1_null <- lm(selected ~ 1, data = df_closed_longformat_w1)

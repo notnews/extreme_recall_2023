@@ -2,7 +2,7 @@ name_of_politician,DWNOM,position,pres_cand_gen,pres_cand_prim,vp_cand,PID,race,
 Al Franken,-0.461,Senator,0,0,0,Democratic,w,m,,recent
 Al Gore,-0.336,Vice President,1,1,1,Democratic,w,m,0.20119766,recent
 Barack Obama,-0.329,President,1,1,0,Democratic,nw,m,0.75712483,recent
-Barney Frank,-0.545,Representative,0,0,0,Democratic,w,m,,recent
+Barney Frank,-0.545,Representative,0,0,0,Democratic,w,m,0.567991,recent
 Bernie Sanders,-0.541,Senator,0,0,0,Democratic,w,m,0.69915981,recent
 Bill Clinton,-0.472,President,1,1,0,Democratic,w,m,0.32557256,recent
 Chris Christie,,Governor,0,0,0,Republican,w,m,0.18883032,recent
@@ -19,7 +19,7 @@ John F. Kennedy,-0.505,President,1,1,0,Democratic,w,m,,not_recent
 John Kerry,-0.386,Senator,1,1,0,Democratic,w,m,0.44349621,recent
 John McCain,0.38,Senator,1,1,0,Republican,w,m,0.187743,recent
 Jon Huntsman,,Governor,0,1,0,Republican,w,m,0.19913964,recent
-Marco Rubio,0.57,Senator,0,0,0,Republican,w,m,0.68417281,recent
+Marco Rubio,0.57,Senator,0,0,0,Republican,nw,m,0.68417281,recent
 Max Baucus,-0.226,Senator,0,0,0,Democratic,w,m,0.14541223,recent
 Michele Bachmann,0.595,Representative,0,1,0,Republican,w,f,0.74430903,recent
 Mitch McConnell,0.407,Senator,0,0,0,Republican,w,m,0.26079774,recent
@@ -30,5 +30,5 @@ Rand Paul,0.983,Senator,0,0,0,Republican,w,m,0.85950579,recent
 Ronald Reagan,0.693,President,1,1,0,Republican,w,m,0.56601378,not_recent
 Sarah Palin,,Governor,0,0,1,Republican,w,f,0.38237037,recent
 Susan Collins,0.101,Senator,0,0,0,Republican,w,f,,recent
-Ted Cruz,,Senator,0,0,0,Republican,w,m,0.77829284,recent
-Ted Kennedy,-0.47,Senator,0,0,0,Democratic,w,m,,recent
+Ted Cruz,,Senator,0,0,0,Republican,nw,m,0.77829284,recent
+Ted Kennedy,-0.47,Senator,0,0,0,Democratic,w,m,0.375375,recent

@@ -64,9 +64,9 @@ sherrod brown,sherrod brown,senator,male,white,yes
 tim kaine,tim kaine,senator,male,white,yes
 john mccain,john mccain,senator,male,white,yes
 mitch mcconnell,mitch mcconnell,senator,male,white,yes
-ted cruz,ted cruz,senator,male,white,yes
+ted cruz,ted cruz,senator,male,non-white,yes
 rand paul,rand paul,senator,male,white,yes
-marco rubio,marco rubio,senator,male,white,yes
+marco rubio,marco rubio,senator,male,non-white,yes
 bob dole,bob dole,senator,male,white,no
 barry goldwater,barry goldwater,senator,male,white,no
 mike lee,mike lee,senator,male,white,yes

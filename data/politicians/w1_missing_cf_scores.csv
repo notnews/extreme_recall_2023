@@ -2,7 +2,7 @@ name,cfscore,recipient.cfscore.dyn,dwnom1,dwnom2,seat
 abraham lincoln,,,,,
 amy klobuchar,-0.99,-0.815,-0.284,-0.363,federal:senate
 barbara boxer,-1.158,-1.191,-0.45,-0.423,federal:senate
-barney frank,,,,,
+barney frank,-0.931,-1.008,-0.545,-0.523,federal:house
 barry goldwater,1.048,1.34,0.355,-0.025,federal:senate
 ben cardin,-0.593,-0.233,-0.32,-0.228,federal:senate
 bernie sanders,-1.323,-1.191,-0.539,-0.398,federal:senate
@@ -55,7 +55,7 @@ mike lee,1.298,1.08,0.891,-0.454,federal:senate
 mitch daniels,1.064,1.016,,,state:governor
 nikki haley,0.965,0.865,,,state:governor
 orin hatch,0.761,0.777,0.382,-0.004,federal:senate
-pat buchanan,,,,,
+pat buchanan,1.289,1.208,,,federal:president
 patrick leahy,-0.881,-0.801,-0.36,-0.121,federal:senate
 paul rand,,,,,
 reince priebus,,,,,
@@ -71,10 +71,13 @@ russ feingold,-1.18,-1.259,-0.308,-0.951,federal:senate
 scott walker,1.377,1.374,NA,NA,state:governor
 sherrod brown,-0.767,-0.768,-0.427,-0.105,federal:senate
 steny hoyer,-0.566,-0.507,-0.381,0.119,federal:house
-ted kennedy,,,,,
+ted kennedy,-0.823,-0.739,-0.470,-0.439,federal:senate
 teddy roosevelt,,,,,
 Terry McAuliffe,-0.645,-0.804,NA,NA,state:governor
 terry wilson,,,,,
 tim kaine,-0.937,-0.981,-0.245,-0.062,federal:senate
 virginia foxx,1.117,1.169,0.625,0.164,federal:house
 wendy davis,-0.755,-0.214,NA,NA,state:upper
+lee terry,0.885,0.794,0.436,-0.251,federal:house
+martin o'malley,-0.807,-0.783,,,state:governor
+rahm emanuel,-0.751,-0.822,-0.398,-0.195,federal:house

@@ -87,6 +87,12 @@ df_polinfo <-
 
 df_attributes <- read_excel("data/politicians/politicians_attributes.xlsx") |> 
   drop_na(bonica.rid) |> 
+  mutate(
+    # Both were in the Senate at the time of the survey
+    recency = if_else(name %in% c("Mitt Romney", "Lindsey Graham"), "recent", recency),
+    # Hispanic politicians count as non-white, as in the shares for Congress
+    race_ethnicity = if_else(name == "Ted Cruz", "NW", race_ethnicity)
+  ) |>
   dplyr::select(-c(party, name, executive, state, gender))
 
 df_selected <- 
@@ -159,9 +165,10 @@ mentions <- df_er_open_w2 |>
     seat,
     respondent_gender = gender,
     politician_gender = case_when(
+      politican_clean_prop == "Bill Clinton" ~ "Male",
       politican_clean %in% c(
         "Janet Mills", "Ronna Mcdaniel", "Maura Healey", "Condoleezza Rice", "Sarah Huckabee Sanders",
-        "Kristina Karamo"
+        "Kristina Karamo", "Tony Mccombie"
       ) ~ "Female",
       cand.gender == "F" ~ "Female",
       # DIME has no gender for the rest, all men
@@ -310,13 +317,15 @@ fig_office <- mentions |>
   theme_bw()
 ggsave(here::here("figs", "recalled_office_w2.pdf"), fig_office, width = 7.5, height = 4)
 
-# State and local politicians, with and without DeSantis and Haley. Mike Pence's
-# last DIME race is for governor, but he was vice president.
+# State and local politicians, with and without the presidential candidates. Mike Pence's
+# last DIME race is for governor, but he was vice president. Chris Christie's last
+# DIME race is for president, but his last office was governor.
 mentions |>
-  mutate(state_local = str_detect(coalesce(seat, ""), "^(state|local)") & politician != "Mike Pence") |>
+  mutate(state_local = (str_detect(coalesce(seat, ""), "^(state|local)") & politician != "Mike Pence") |
+    politician == "Chris Christie") |>
   summarize(
     state_local_share = mean(state_local),
-    without_desantis_haley = mean(state_local & !politician %in% c("Ron DeSantis", "Nikki Haley"))
+    without_candidates = mean(state_local & !politician %in% c("Ron DeSantis", "Nikki Haley", "Chris Christie"))
   ) |>
   print()
 
@@ -348,7 +357,7 @@ latino_moc <- c("Adriano Espaillat", "Alexandria Ocasio Cortez", "Andrea Salinas
                 "Raul Grijalva", "Ritchie Torres", "Robert Garcia", "Bob Menendez", "Robert Menendez", 
                 "Ruben Gallego", "Salud Carbajal", "Sylvia Garcia", "Teresa Leger Fernandez", 
                 "Tony Cardenas", "Veronica Escobar", "Vicente Gonzalez", "Yadira Caraveo", "George Santos",
-                "Alex Padilla", "Ben Ray Lujan", "Catherine Cortez Masto", "Robert Menendez")
+                "Alex Padilla", "Ted Cruz", "Marco Rubio", "Ben Ray Lujan", "Catherine Cortez Masto", "Robert Menendez")
 
 asian_moc <- c("Andy Kim", "Jill Tokuda", "Kai Kahele", "Marilyn Strickland", "Michelle Steel", 
                "Shri Thanedar", "Stephanie Bice", "TJ Cox", "Young Kim", "Colleen Hanabusa", 
@@ -362,11 +371,8 @@ asian_moc <- c("Andy Kim", "Jill Tokuda", "Kai Kahele", "Marilyn Strickland", "M
 
 mentions |>
   mutate(
-    white = if_else(
-      is.na(race_ethnicity),
-      !politician %in% c(black_moc, latino_moc, asian_moc),
-      race_ethnicity == "W"
-    )
+    white = !politician %in% c(black_moc, latino_moc, asian_moc) &
+      coalesce(race_ethnicity == "W", TRUE)
   ) |>
   count(party, white) |>
   mutate(share = n / sum(n)) |>
