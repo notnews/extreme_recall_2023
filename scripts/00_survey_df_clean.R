@@ -414,11 +414,13 @@ df_er_issues_open <-
 
 ## State and local politicians
 # Half the respondents were asked; the rest got the issue questions instead.
-# Each answer is coded by hand for the respondent's own state (from ZIP code):
-#   state_local   governor, mayor, legislator, state party leader, or candidate
-#   congress      member of, or candidate for, Congress from that state
+# Each answer is coded by hand for the respondent's own state (from ZIP code).
+# Politicians are classified by the elected or state party office they held in
+# January 2024, else the last elected office held, else the last one sought:
+#   state_local   state, county or city office, or state party post
+#   congress      Congress, from that state
 #   other_state   state or local politician from somewhere else
-#   national      presidents, and members of Congress from other states
+#   national      presidents, cabinet, and Congress from other states
 #   unidentified  could not be matched to a politician
 #   non_answer    "none", "not sure", jokes and keyboard mashing
 state_codes <- read_csv("data/politicians/state_politicians_coded.csv", show_col_types = FALSE)
