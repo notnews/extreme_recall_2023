@@ -10,6 +10,7 @@ library("lme4")
 library("broom.mixed")
 
 source(here::here("R", "tables.R"))
+source(here::here("R", "figures.R"))
 
 set.seed(20230101L)
 dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
@@ -523,17 +524,16 @@ print(bind_rows(
 ))
 
 
-df_int <-
-  df_w1_complete |> 
-  dplyr::select(ResponseId, recipient.cfscore.dyn_scaled_prop_comb, recall_party, pship) |> 
-  mutate(recall_party = ifelse(recall_party == "dem", "Democratic", "Republican"),
-         recall_party_f = as.factor(recall_party),
-         pship = ifelse(pship %in% c("Democrat", "Republican"), pship, NA),
-         pship_f = as.factor(pship))
-
-lm_2_6 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ recall_party_f * pship_f, data = df_int, se = "cluster", cluster = "ResponseId")
-print(etable(lm_2_6))
-
+## Figure 3
+fig_3 <- df_w1_complete |>
+  transmute(
+    ResponseId,
+    extremity = recipient.cfscore.dyn_scaled_prop_comb,
+    party = party_name,
+    partisan = if_else(pship %in% c("Democrat", "Republican"), pship, NA)
+  ) |>
+  plot_partisanship(center = 0.5)
+ggsave(here::here("figs", "partisanship_w1.pdf"), fig_3, width = 6, height = 5)
 
 ## Inline numbers
 df_w1_complete |> 

@@ -203,3 +203,15 @@ test_that("The paper gives the number of people in each Study 1 analysis", {
   expect_match(text, paste("recruited", dplyr::n_distinct(completed$uniqid), "survey participants"), fixed = TRUE)
   expect_match(text, paste("open-ended analysis uses", dplyr::n_distinct(w1$ResponseId)), fixed = TRUE)
 })
+
+test_that("The ideology table uses every scored Study 2 mention", {
+  scored <- sum(!is.na(s2$df_er_open_w2$recipient.cfscore.dyn_prop))
+  observations <- grep("Observations", readLines(here::here("tabs", "table_si_ideology.tex")), value = TRUE)
+  expect_match(observations, format(scored, big.mark = ","), fixed = TRUE)
+})
+
+test_that("Tables 2 and 4 have a row for contemporaneous politicians", {
+  for (file in c("table_2.tex", "table_4.tex")) {
+    expect_true(any(grepl("^Contemporaneous", readLines(here::here("tabs", file)))))
+  }
+})
