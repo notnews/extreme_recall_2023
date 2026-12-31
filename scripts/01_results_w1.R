@@ -239,9 +239,9 @@ print(etable(
 ))
 
 
-# Politicians named under the wrong party
+# Politicians named under the wrong party, leaving aside George Washington, who had none
 df_w1_complete |>
-  filter(politician_party != party_name) |>
+  filter(politician_party != party_name, politician_party != "Independent") |>
   count(party_name, name_any_party, sort = TRUE) |>
   mutate(total = sum(n)) |>
   print()

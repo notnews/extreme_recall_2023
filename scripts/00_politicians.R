@@ -44,6 +44,8 @@ scores_2013 <- rio::import(here::here("data", "turk", "names_scores.dta")) |>
   inner_join(names_2013, by = "name", relationship = "one-to-one") |>
   transmute(study = 1, politician, cfscore_2013)
 
+# `party` is the major party a politician last ran with. `office` is the last
+# elected office they held or had just won, or cabinet department they led.
 # `office` and `recent` are as of each survey. Race was coded for the politicians
 # on the closed-ended lists, everyone named in Study 1 and those who are not white,
 # so a blank in Study 2 counts as white.
