@@ -5,17 +5,25 @@ w1 <- readRDS(here::here("data", "build", "study1_clean.rds"))
 s2 <- readRDS(here::here("data", "build", "study2_analysis.rds"))
 
 test_that("Study 1 Clinton and Bush ambiguous codings are preserved and ordered", {
-  clinton_ambig <- dplyr::filter(w1, politician_as_entered %in% c("clinton", "klinton", "clintony"))
+  clinton_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("clinton", "klinton", "clintony"))
   expect_gt(nrow(clinton_ambig), 0L)
   expect_true(all(clinton_ambig$name_extreme == "hillary clinton"))
   expect_true(all(clinton_ambig$name_moderate == "bill clinton"))
   expect_true(all(clinton_ambig$name_prop %in% c("bill clinton", "hillary clinton")))
 
-  bush_ambig <- dplyr::filter(w1, politician_as_entered %in% c("president bush", "george bush", "bush"))
+  bush_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("president bush", "george bush", "bush"))
   expect_gt(nrow(bush_ambig), 0L)
   expect_true(all(bush_ambig$name_extreme == "george w bush"))
   expect_true(all(bush_ambig$name_moderate == "george h. w. bush"))
   expect_true(all(bush_ambig$name_prop %in% c("george w bush", "george h. w. bush")))
+})
+
+test_that("Study 1 leaves politicians named for the wrong party unscored", {
+  excluded <- dplyr::filter(w1, is.na(name))
+  expect_true(all(c("bill clinton", "hillary", "bush") %in% excluded$politician_as_entered))
+  scored <- c("name_prop", "name_moderate", "name_extreme", "recipient.cfscore.dyn_scaled_prop_comb")
+  expect_contains(names(excluded), scored)
+  expect_true(all(is.na(excluded[scored])))
 })
 
 test_that("moderate <= prop <= extreme means hold in both studies and parties", {
