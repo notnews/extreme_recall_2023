@@ -76,7 +76,7 @@
     \includegraphics[width=0.8\linewidth]{../figs/old/open_selected_office_w1.png}
     \caption{Office of politicians named in open-ended responses in Study 1}
     \label{fig:recalled_office_open_w1}
-    \caption*{\textit{Note:} Office classification is based on the office listed in Bonica (2023). The most recent office is used. For Rick Santorum, we used his presidential campaign. Hillary Clinton (Federal Admin.) and John McCain (Senator) were classified based on their last office and not the presidential campaign.}
+    \caption*{\textit{Note:} Office classification is based on the office listed in Bonica (2023). The most recent office held or sought is used, so the presidential category includes candidates, such as Mitt Romney and Sarah Palin. For Rick Santorum, we used his presidential campaign. Hillary Clinton (Federal Admin.) and John McCain (Senator) were classified based on their last office and not the presidential campaign.}
 \end{figure}
 
 \begin{figure}[ht]
@@ -111,6 +111,16 @@
 
 \section{Perceived Extremity (Study 1)}
 \label{si_perceived_extremity}
+
+Respondents rated how liberal or conservative they thought each politician they named was, from 1 (very liberal) to 7 (very conservative). We flip the scale for Democrats and rescale it, so 1 is the most extreme rating for both parties.
+
+\begin{table}[ht]
+\centering
+\caption{Recall order and perceived extremity (Study 1)}
+\label{table:perceived_extremity}
+\input{../tabs/table_si_perceived_extremity}
+\caption*{\footnotesize Linear regressions with one observation per mention and standard errors clustered by respondent.}
+\end{table}
 
 \clearpage
 \newpage
@@ -212,4 +222,17 @@ We further investigate this relationship in our Study 2 data with linear regress
 \label{table:congress}
 \input{../tabs/table_si_congress}
 \caption*{\textit{Note:} Dynamic CF-Scores, with the sign flipped for Democrats, so higher is more extreme for both parties. Study 1 uses election cycles through 2012, and Study 2 through 2020. Members of Congress are everyone who won the last House election or one of the last three Senate elections in that period, including the few who had left office by the survey.}
+\end{table}
+
+\clearpage
+\newpage
+
+\section{Recall order with other ideology scores}
+
+\begin{table}[ht]
+\centering
+\caption{Recall order and extremity under different scoring rules}
+\label{table:score_choice}
+\resizebox{\textwidth}{!}{\input{../tabs/table_si_score_choice}}
+\caption*{\textit{Note:} Columns 1 and 4 repeat column 1 of Tables~\ref{table:recall_order_w1} and \ref{table:recall_order}. The other columns change the scores. Current DIME is the release that covers 1979--2020; Study 1 uses its cycles through 2012. A minimum of 25 donors means we use the last cycle in which a politician raised money from at least 25 distinct donors. Without a minimum, we use the last cycle with a score. In column 3, two such scores stretch the scale: George W. Bush's 2010 score rests on two donors and Pat Buchanan's 2008 score on one, and both place them on the left. Leaving out mentions of the two, the difference is 0.14.}
 \end{table}

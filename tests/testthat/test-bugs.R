@@ -167,7 +167,7 @@ test_that("Tables 2 and 4 are written from the models", {
     expect_true(any(grepl("^Contemporaneous & ", lines)))
   }
   # The published Table 2 has 23 politicians for each of 345 respondents
-  expect_true(any(grepl("^Observations & 7935 & 7935 & ", readLines(here::here("tabs", "table_2.tex")))))
+  expect_true(any(grepl("^Observations & 8625 & 8625 & ", readLines(here::here("tabs", "table_2.tex")))))
   # All 28 listed politicians with a DIME score, for each of 733 respondents
   expect_equal(sum(!is.na(s2$df_closed_long_w2$recipient.cfscore.dyn_scaled_comb)), 28 * 733)
 })
@@ -260,4 +260,35 @@ test_that("Tables 2 and 4 treat politicians as a sample", {
   # With so few politicians, extremity is not distinguishable from zero
   expect_no_match(extremity("table_2.tex"), "*", fixed = TRUE)
   expect_no_match(extremity("table_4.tex"), "*", fixed = TRUE)
+})
+
+test_that("Each George Bush carries his own score", {
+  score <- function(who) unique(w1$recipient.cfscore.dyn_prob[w1$name_prop %in% who])
+  archive <- rio::import(here::here("data", "turk", "names_scores.dta"))
+  expect_equal(score("george w bush"), archive$cfscoresdyn[archive$name == "george w bush"], tolerance = 1e-6)
+  expect_gt(score("george h. w. bush"), score("george w bush"))
+})
+
+test_that("Al Gore picks are not filed under Harry Reid", {
+  counts <- readRDS(here::here("data", "build", "study1_closed.rds")) |>
+    dplyr::filter(selected == 1) |>
+    dplyr::count(politician)
+  expect_equal(counts$n[match(c("Al Gore", "Harry Reid"), counts$politician)], c(36, 14))
+})
+
+test_that("Every Study 1 politician in the 2013 score file is scored, however few their donors", {
+  archive <- rio::import(here::here("data", "turk", "names_scores.dta"))
+  byrd <- unique(w1$recipient.cfscore.dyn_prob[w1$name_prop %in% "robert byrd"])
+  expect_equal(byrd, archive$cfscoresdyn[archive$name == "robert byrd"], tolerance = 1e-6)
+})
+
+test_that("The score-choice table starts from the published specifications", {
+  recall_order <- function(file) {
+    row <- grep("^ *Recall order .*third = 0\\) +&", readLines(here::here("tabs", file)), value = TRUE)
+    trimws(strsplit(row, "&")[[1]][-1])
+  }
+  choices <- recall_order("table_si_score_choice.tex")
+  expect_length(choices, 5)
+  expect_equal(choices[1], recall_order("table_1.tex")[1])
+  expect_equal(choices[4], recall_order("table_3.tex")[1])
 })

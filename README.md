@@ -4,11 +4,11 @@ Replication materials for Gaurav Sood and Daniel Weitzel, *Extreme Recall: Which
 
 ## Main findings
 
-When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.17 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale. Much of the Study 2 gap is Donald Trump; without him it is 0.02. In both studies and both parties, recalled politicians are more extreme on average than the party's members of Congress ([tabs/table_si_congress.tex](tabs/table_si_congress.tex)).
+When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.15 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale. Much of the Study 2 gap is Donald Trump; without him it is 0.02. In both studies and both parties, recalled politicians are more extreme on average than the party's members of Congress ([tabs/table_si_congress.tex](tabs/table_si_congress.tex)).
 
-In Study 1 (MTurk; 997 Democratic and 975 Republican open-ended mentions, 957 and 922 of them with dynamic DIME CFscores), Barack Obama accounts for 32.0% of Democratic mentions, while John Boehner (15.4%) and George W. Bush (14.1%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.493 for Democratic mentions and 0.505 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
+In Study 1 (MTurk; 997 Democratic and 976 Republican open-ended mentions, 962 and 925 of them with dynamic DIME CFscores), Barack Obama accounts for 32.0% of Democratic mentions, while John Boehner (15.4%) and George W. Bush (14.0%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.492 for Democratic mentions and 0.505 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
 
-In Study 2 (Lucid, January 2024; 1,633 Democratic and 1,598 Republican mentions, 1,570 and 1,516 of them with CFscores), three leaders account for most open-ended recall in each party. Joe Biden (35.2%), Barack Obama (15.7%), and Kamala Harris (13.8%) make up 64.7% of Democratic mentions. Donald Trump (37.3%), Ron DeSantis (12.3%), and Nikki Haley (6.4%) make up 56.0% of Republican mentions. Mean scaled extremity is 0.765 for Democratic mentions and 0.850 for Republican mentions. Respondents name 2.20 national leaders on average per party ([tabs/table_si_1_1.tex](tabs/table_si_1_1.tex)).
+In Study 2 (Lucid, January 2024; 1,634 Democratic and 1,599 Republican mentions, 1,570 and 1,516 of them with CFscores), three leaders account for most open-ended recall in each party. Joe Biden (35.1%), Barack Obama (15.7%), and Kamala Harris (13.8%) make up 64.6% of Democratic mentions. Donald Trump (37.3%), Ron DeSantis (12.3%), and Nikki Haley (6.4%) make up 56.0% of Republican mentions. Mean scaled extremity is 0.765 for Democratic mentions and 0.850 for Republican mentions. Respondents name 2.21 national leaders on average per party ([tabs/table_si_1_1.tex](tabs/table_si_1_1.tex)).
 
 Half of Study 2 (362 people) was also asked which state or local leaders come to mind for each party in their state. Of these, 108 (30%) named no state or local politician from their state. Counting members of, and candidates for, Congress from their state as well, 88 (24%) named no one. Each answer is hand-coded against the respondent's state in [state_politicians_coded.csv](data/politicians/state_politicians_coded.csv); the categories are defined in `scripts/00_survey_df_clean.R`. The original coding, by name only, is in [state_politicians.csv](data/politicians/state_politicians.csv).
 
@@ -28,10 +28,10 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 | `scripts/01_results_w1.R` | Study 1 main-text estimates and figures |
 | `scripts/02_results_w2.R` | Study 2 main-text estimates and figures |
 | `scripts/03_si.R` | Supporting Information figures and tables |
-| `scripts/04_congress.R` | Compare recalled politicians with their party in Congress |
+| `scripts/04_congress.R` | Compare recalled politicians with their party in Congress, and repeat the recall-order result with other scores |
 | `scripts/05_media.R` | Relate recall in Study 1 to screen time on cable news |
 | `figs/` | Rendered figures |
-| `tabs/` | Generated LaTeX table fragments (`table_1.tex` to `table_5.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`, `table_si_congress.tex`, `table_si_gender.tex`, `table_si_ideology.tex`, `table_si_media_no_obama.tex`, `table_si_media_observed.tex`) |
+| `tabs/` | Generated LaTeX table fragments (`table_1.tex` to `table_5.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`, `table_si_congress.tex`, `table_si_gender.tex`, `table_si_ideology.tex`, `table_si_media_no_obama.tex`, `table_si_media_observed.tex`, `table_si_score_choice.tex`) |
 | `tests/testthat/` | Regression tests for coding and scaling invariants |
 | `ms/` | Manuscript (`ms/recall.pdf`) |
 | `admin/` | IRB protocols |
