@@ -118,7 +118,7 @@ test_that("Healey, Youngkin and Hutchinson are not linked to other candidates", 
   expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Asa Hutchinson"]), "cand5364")
 })
 
-test_that("Study 2 scores come from races with at least 25 donors, not PACs", {
+test_that("Study 2 scores come from cycles with at least 25 donors, not PACs", {
   source(here::here("R", "dime.R"), local = TRUE)
   score <- function(donors, cfscore, type = "cand", cycle = 2010) {
     tibble::tibble(bonica.rid = "x", cycle = cycle, seat = "state:governor", recipient.type = type,
@@ -134,6 +134,7 @@ test_that("Study 2 scores come from races with at least 25 donors, not PACs", {
   expect_equal(unname(scores["Barack Obama"]), -1.384)
   expect_equal(unname(scores["Sarah Palin"]), 1.191)
   expect_equal(unname(scores["Eric Schmitt"]), 1.062)
+  expect_equal(unname(scores["Gavin Newsom"]), -0.568)
   expect_equal(max(abs(scores)), unname(scores["Donald Trump"]))
 })
 
