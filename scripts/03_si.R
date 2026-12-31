@@ -101,6 +101,30 @@ tab_si_1_1 |>
   writeLines(here::here("tabs", "table_si_1_1.tex"))
 print(tab_si_1_1)
 
+# People asked about their state who named no one, under a narrow and a wide rule
+state_recall <- df_er_state_open |>
+  summarize(
+    state_local = any(office %in% "state_local"),
+    state_local_or_congress = any(office %in% c("state_local", "congress")),
+    .by = ResponseId
+  )
+state_recall |>
+  summarize(
+    asked = n(),
+    named_no_state_local = sum(!state_local),
+    named_no_state_local_or_congress = sum(!state_local_or_congress)
+  ) |>
+  print()
+
+figures <- list(
+  recalled_open_proportion = fig_si_1_2,
+  number_recalled_state_proportion = fig_si_1_3,
+  number_politicians_closed_proportion = fig_si_1_4
+)
+purrr::iwalk(figures, \(figure, name) {
+  ggsave(here::here("figs", paste0(name, ".pdf")), figure, width = 7.5, height = 5)
+})
+
 # 3. SI 2: Who is recalled and scaled ideology summary ---
 
 # Table SI 2.2: Summary statistics of scaled ideology of recalled politicians

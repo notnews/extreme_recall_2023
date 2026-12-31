@@ -55,3 +55,42 @@ test_that("Study 2 issue and state-politician party labels match Qualtrics block
   expect_true(all(state$party[stringr::str_starts(state$question_open, "Q12")] == "dem"))
   expect_setequal(unique(state$party), c("dem", "rep"))
 })
+
+test_that("State questions count only the respondents who were asked", {
+  state <- s2$df_er_state_open
+  expect_equal(dplyr::n_distinct(state$ResponseId), 362)
+  expect_equal(dplyr::n_distinct(s2$df_er_issues_open$ResponseId), 371)
+  expect_length(intersect(state$ResponseId, s2$df_er_issues_open$ResponseId), 0)
+})
+
+test_that("Junk and out-of-state answers earn no credit for state recall", {
+  answers <- dplyr::filter(s2$df_er_state_open, !is.na(entry))
+  expect_setequal(
+    unique(answers$office),
+    c("state_local", "congress", "other_state", "national", "unidentified", "non_answer")
+  )
+  junk <- dplyr::filter(answers, entry %in% c("none", "idk", "peter griffin", "baphomet", "donald trump"))
+  expect_gt(nrow(junk), 0L)
+  expect_false(any(junk$office %in% c("state_local", "congress")))
+
+  # Every answer from this respondent is about Indiana, but they live in Maryland.
+  mover <- answers$ResponseId[answers$entry == "suzanne crouch" & answers$state == "MD"]
+  counts <- s2$df_er_state_open$politicians_state_open_count
+  expect_true(all(counts[s2$df_er_state_open$ResponseId %in% mover] == 0))
+  expect_equal(as.vector(table(counts) / 3), c(356, 226, 88, 54))
+
+  named <- dplyr::summarize(
+    s2$df_er_state_open,
+    state_local = any(office %in% "state_local"),
+    with_congress = any(office %in% c("state_local", "congress")),
+    .by = ResponseId
+  )
+  expect_equal(sum(!named$state_local), 108)
+  expect_equal(sum(!named$with_congress), 88)
+})
+
+test_that("Closed-ended choices carry the party of their question", {
+  closed <- s2$df_er_closed
+  expect_true(all(closed$party[stringr::str_starts(closed$question_closed, "Q5")] == "dem"))
+  expect_true(all(closed$party[stringr::str_starts(closed$question_closed, "Q6")] == "rep"))
+})
