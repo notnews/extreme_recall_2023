@@ -14,6 +14,7 @@ study,politician,office,recent
 1,Bob Dole,senator,no
 1,Bobby Jindal,governor,yes
 1,Chris Christie,governor,yes
+1,Chuck Hagel,other cabinet secretary,yes
 1,Chuck Schumer,senator,yes
 1,Condoleezza Rice,secretary of state,yes
 1,Cory Booker,senator,yes
@@ -40,7 +41,7 @@ study,politician,office,recent
 1,Harry Truman,president,no
 1,Heidi Heitkamp,senator,yes
 1,Hillary Clinton,secretary of state,yes
-1,Jack Dorgan,state party leader,yes
+1,Jack Dorgan,local office,yes
 1,Jeanne Shaheen,senator,yes
 1,Jeb Bush,governor,yes
 1,Jerry Brown,governor,yes
@@ -80,6 +81,7 @@ study,politician,office,recent
 1,Nancy Pelosi,representative,yes
 1,Newt Gingrich,representative,yes
 1,Nikki Haley,governor,yes
+1,Orrin Hatch,senator,yes
 1,Pat Buchanan,none,yes
 1,Patrick Leahy,senator,yes
 1,Paul Ryan,representative,yes
@@ -116,12 +118,12 @@ study,politician,office,recent
 2,Alex Padilla,senator,
 2,Alexandria Ocasio Cortez,representative,yes
 2,Amy Klobuchar,senator,
-2,Andrew Johnson,president,
+2,Andrew Johnson,senator,
 2,Arnold Schwarzenegger,governor,
 2,Asa Hutchinson,governor,
 2,Barack Obama,president,no
 2,Ben Carson,other cabinet secretary,
-2,Benjamin Franklin,none,
+2,Benjamin Franklin,other state office,
 2,Benjamin Harrison,president,
 2,Bernie Sanders,senator,yes
 2,Bill Clinton,president,no
@@ -172,7 +174,7 @@ study,politician,office,recent
 2,Joe Biden,president,yes
 2,Joe Manchin,senator,yes
 2,John Barrasso,senator,
-2,John Curran,local office,
+2,John Curran,state legislator,
 2,John F Robert,,
 2,John F. Kennedy,president,
 2,John Fetterman,senator,
@@ -217,7 +219,7 @@ study,politician,office,recent
 2,Mitt Romney,senator,yes
 2,Nancy Pelosi,representative,yes
 2,Newt Gingrich,representative,no
-2,Nicole Beus Harris,none,
+2,Nicole Beus Harris,state party leader,
 2,Nikki Haley,governor,yes
 2,Pete Aguilar,representative,
 2,Pete Buttigieg,other cabinet secretary,

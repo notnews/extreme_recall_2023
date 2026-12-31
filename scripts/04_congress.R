@@ -2,7 +2,8 @@
 # Compare the extremity of recalled politicians with their party in Congress.
 # Writes figs/extremity_w1.pdf (Figure 2), figs/extremity_w2.pdf (Figure 5) and
 # tabs/table_si_congress.tex. Also writes tabs/table_si_score_choice.tex, which
-# repeats column 1 of Table 1 with the scores collected in 2013.
+# repeats column 1 of Table 1 with the scores collected in 2013, and
+# tabs/table_si_filled_scores.tex, which adds politicians without a CFscore.
 # Reads data/build/ files from scripts 00, 01 and 02.
 
 library(tidyverse)
@@ -96,3 +97,89 @@ fixest::etable(
   file = here::here("tabs", "table_si_score_choice.tex")
 )
 print(fixest::etable(score_choices))
+
+# 5. Recall order with DW-NOMINATE filling in the missing CFscores ---
+
+# DIME starts in 1979, so earlier presidents such as Kennedy have no CFscore. Where
+# they have a DW-NOMINATE score, predict their CFscore from it, using the recalled
+# politicians of the same party and study who have both.
+all_mentions <- list(
+  read_build("study1_clean.rds") |>
+    transmute(study = 1, ResponseId, party = party_name, name = name_prop, number_inverse),
+  read_build("study2_analysis.rds")$df_er_open_w2 |>
+    transmute(study = 2, ResponseId, party = party_open_q, name = politican_clean_prop, number_inverse)
+) |>
+  map(\(data) {
+    data <- data |>
+      drop_na(name) |>
+      left_join(
+        select(read_build("politicians.rds"), study, name, politician, office, cfscore, dwnom1),
+        by = c("study", "name"),
+        relationship = "many-to-one"
+      )
+    prediction <- lm(cfscore ~ dwnom1 * party, distinct(data, politician, .keep_all = TRUE))
+    mutate(data, filled = coalesce(cfscore, predict(prediction, data)))
+  })
+
+all_mentions |>
+  list_rbind() |>
+  filter(is.na(cfscore), !is.na(filled)) |>
+  count(study, politician, filled, sort = TRUE) |>
+  mutate(total = sum(n), .by = study) |>
+  print(n = Inf)
+
+fill_models <- map(all_mentions, \(data) {
+  map(c("cfscore", "filled"), \(score) {
+    fixest::feols(
+      extremity ~ number_inverse,
+      data = mutate(data, extremity = scale_extremity(.data[[score]], party)),
+      cluster = ~ResponseId
+    )
+  })
+}) |>
+  list_flatten()
+
+fixest::etable(
+  fill_models,
+  tex = TRUE,
+  replace = TRUE,
+  headers = c("Study 1", "Study 1, filled in", "Study 2", "Study 2, filled in"),
+  dict = c(extremity = "Ideological extremity", number_inverse = "Recall order (first = 1, third = 0)"),
+  digits = 3,
+  file = here::here("tabs", "table_si_filled_scores.tex")
+)
+print(fixest::etable(fill_models))
+
+# 6. Recall order with DW-NOMINATE instead of the CFscore (cited in the text) ---
+
+estimate_gap <- function(data, score, keep) {
+  model <- data |>
+    mutate(extremity = scale_extremity(.data[[score]], party)) |>
+    filter({{ keep }}) |>
+    fixest::feols(extremity ~ number_inverse, data = _, cluster = ~ ResponseId + politician)
+  tibble(
+    gap = coef(model)[["number_inverse"]],
+    se = fixest::se(model)[["number_inverse"]],
+    n = nobs(model)
+  )
+}
+
+compare_measures <- function(data) {
+  map(c(cf = "cfscore", dw = "dwnom1"), \(score) {
+    list(
+      "All politicians" = estimate_gap(data, score, TRUE),
+      "Without presidents or VPs" = estimate_gap(
+        data, score, !office %in% c("president", "vice president")
+      )
+    ) |>
+      list_rbind(names_to = "politicians")
+  }) |>
+    list_rbind(names_to = "measure") |>
+    mutate(gap = sprintf("%.2f (%.2f)", gap, se), .keep = "unused") |>
+    pivot_wider(names_from = measure, values_from = c(gap, n), names_vary = "slowest")
+}
+
+measures <- map(all_mentions, compare_measures) |>
+  set_names("Study 1", "Study 2") |>
+  list_rbind(names_to = "study")
+print(measures)
