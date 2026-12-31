@@ -36,10 +36,13 @@ list_bonica_open <- c("cand3335nominee", "cand221nominee", "cand100270nominee", 
                       "cand104638", "cand1635", "cand1588", "cand1592", "cand303", "cand143308", 
                       "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
                       "cand68893433", "cand68896317", "cand189537", "cand137082",
-                      "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee")
+                      "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee",
+                      "cand98958", "cand69038887", "cand168170", "cand80")
 
 df_open_ids <- read_csv("data/politicians/names_open_to_id_coded.csv", show_col_types = FALSE)
 df_open_ids_complicated <- read_csv("data/politicians/names_open_to_id.csv", show_col_types = FALSE)
+
+name_corrections <- read_csv("data/politicians/name_corrections.csv", show_col_types = FALSE)
 
 ## Load the politicians data 
 df_politicians <- read_excel("data/politicians/politicians_attributes.xlsx") |> 
@@ -221,6 +224,11 @@ df_er_open_w2 <-
          politican_clean = ifelse(str_detect(politicians_open_lower, "cristie|chirsty|christi|christie|cristy|kristie|christy"), "Chris Christie", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "raegan|ragan|ragen|raygun|reagan|reagen|regan"), "Ronald Reagan",  politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "vivik|vivek|vivak|ramaswami|ramishwami|rama swamy|ramaswamy"), "Vivek Ramaswamy", politican_clean)) |> 
+  # The patterns above also match parts of other people's names, such as "dole" in
+  # "condoleezza"
+  left_join(name_corrections, by = "politicians_open_lower") |>
+  mutate(politican_clean = coalesce(corrected_name, politican_clean)) |>
+  dplyr::select(-corrected_name) |>
   left_join(df_open_ids_complicated) |> 
   left_join(df_open_ids) |> 
   mutate(politican_clean = coalesce(politican_clean, politican_clean2),

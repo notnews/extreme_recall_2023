@@ -215,3 +215,25 @@ test_that("Tables 2 and 4 have a row for contemporaneous politicians", {
     expect_true(any(grepl("^Contemporaneous", readLines(here::here("tabs", file)))))
   }
 })
+
+test_that("Answers go to the person named, not to someone whose name they contain", {
+  coded <- dplyr::distinct(s2$df_er_open_w2, politicians_open_lower, politican_clean) |> tibble::deframe()
+  expect_equal(coded[["ron desantos"]], "Ron DeSantis")
+  expect_equal(coded[["george santos"]], "George Santos")
+  expect_equal(coded[["condoleezza rice"]], "Condoleezza Rice")
+  expect_equal(coded[["herman cain"]], "Herman Cain")
+  jeb <- dplyr::filter(w1, politician_as_entered == "jeb bush")
+  expect_true(all(jeb$name_prop == "jeb bush"))
+})
+
+test_that("The shares in the paper match the data", {
+  shares <- s2$df_er_open_w2 |>
+    dplyr::filter(!is.na(politican_clean_count)) |>
+    dplyr::count(party_name, politican_clean) |>
+    dplyr::mutate(share = sprintf("(%.1f\\%%)", 100 * n / sum(n)), .by = party_name)
+  text <- paste(readLines(here::here("ms", "main.tex")), collapse = " ")
+  cited <- c("Joseph Biden", "Barack Obama", "Kamala Harris", "Donald Trump", "Ron DeSantis", "Nikki Haley")
+  for (name in cited) {
+    expect_match(text, paste(name, shares$share[shares$politican_clean == name]), fixed = TRUE)
+  }
+})

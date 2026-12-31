@@ -266,7 +266,7 @@ saveRDS(df_w1_complete, here::here("data", "build", "study1_clean.rds"), compres
 
 # Clean up
 rm(df_w1, df_w1_politician, df_w1_survey,df_missing_cf,
-   df_matched_names, df_missing_names, df_names_scores, df_clean_names, w1_state_politicians,
+   df_matched_names, df_missing_names, df_names_scores, df_clean_names,
    bill, hillary, clinton, jeb, bush, ghwb, gwb)
 
 
@@ -341,68 +341,34 @@ df_w1_complete |>
 
 
 
-## Figure 1 in text
-fig_1a_wave1 <-
-  df_w1_complete |> 
-  ungroup() |> 
-  dplyr::select(name_prop, recall_party) |> 
-  drop_na(name_prop) |> 
-  add_count(name_prop) |> 
-  distinct() |> 
-  filter(recall_party == "dem") |> 
-  mutate(proportion = n/sum(n),
-         name_prop = str_to_title(name_prop),
-         recall_party = ifelse(recall_party == "dem", "Democrat", 
-                               ifelse(recall_party == "rep", "Republican", NA))) |> 
-  arrange(-n) |> 
-  slice_head(n = 20) |> 
-  #ggplot(aes(x = reorder(politican_clean, n),fill = party_name)) +
-  ggplot(aes(x = reorder(name_prop, proportion),y = proportion, color = recall_party)) +
-  #geom_bar(aes(y = stat(count / sum(count)))) +
-  geom_point() +
-  coord_flip() +
-  labs(title = "Democratic Party",
-       x = "",
-       y = "Proportion",
-       #caption = "Question: When you think about the Democratic/Republican Party, which political leader(s) first come to mind? Name up to three ..."
-  ) + scale_color_manual(name="Party", 
-                         labels = c("Democrat", "Republican"), 
-                         values = c("Democrat"="blue", "Republican"="#f8766d")) +
-  theme_bw() + 
-  theme(legend.position = "none") +
-  ylim(0,0.4)
+## Who is recalled
+mention_shares <- df_w1_complete |>
+  filter(!is.na(name_prop)) |>
+  transmute(
+    party = party_name,
+    # Title case, except for "McCain" and other names already capitalized
+    politician = if_else(str_detect(name_prop, "[A-Z]"), name_prop, str_to_title(name_prop)) |>
+      str_replace("Mc(\\w)", \(x) paste0("Mc", str_to_upper(str_sub(x, 3)))) |>
+      str_replace("Delano", "D.")
+  ) |>
+  count(party, politician, sort = TRUE) |>
+  mutate(share = n / sum(n), .by = party)
+print(mention_shares, n = 20)
+mention_shares |>
+  slice_max(n, n = 3, by = party) |>
+  summarize(top_three = sum(share), .by = party) |>
+  print()
 
-fig_1b_wave1 <-
-  df_w1_complete |> 
-  ungroup() |> 
-  dplyr::select(name_prop, recall_party) |> 
-  drop_na(name_prop) |> 
-  add_count(name_prop) |>
-  distinct() |> 
-  filter(recall_party == "rep") |> 
-  mutate(proportion = n/sum(n),
-         name_prop = str_to_title(name_prop),
-         recall_party = ifelse(recall_party == "dem", "Democrat", 
-                               ifelse(recall_party == "rep", "Republican", NA))) |> 
-  arrange(-n) |> 
-  slice_head(n = 20) |> 
-  #ggplot(aes(x = reorder(politican_clean, n),fill = party_name)) +
-  ggplot(aes(x = reorder(name_prop, proportion),y = proportion, color = recall_party)) +
-  #geom_bar(aes(y = stat(count / sum(count)))) +
-  geom_point() +
-  coord_flip() +
-  labs(title = "Republican Party",
-       x = "",
-       y = "Proportion") + 
-  scale_color_manual(name="Party", 
-                     labels = c("Democrat", "Republican"), 
-                     values = c("Democrat"="blue", "Republican"="#f8766d")) +
-  theme_bw() + 
-  theme(legend.position = "none") +
-  ylim(0,0.4)
+# State and local politicians
+mention_shares |>
+  filter(str_to_lower(politician) %in% str_to_lower(w1_state_politicians)) |>
+  mutate(share = n / sum(mention_shares$n), politicians = n(), total = sum(n), total_share = sum(share)) |>
+  print(n = 20)
 
-fig_1_wave1 <- fig_1a_wave1 + fig_1b_wave1 + plot_annotation(tag_levels = "A")
-# saved as wave1_politicians_dotplot_byparty 1815 x 921 pixels
+# Figure 1 and the full version in the SI
+top_mentions <- slice_max(mention_shares, n, n = 20, by = party, with_ties = FALSE)
+ggsave(here::here("figs", "recalled_politicians_w1.pdf"), plot_mentions(top_mentions), width = 9, height = 4.5)
+ggsave(here::here("figs", "recalled_politicians_all_w1.pdf"), plot_mentions(mention_shares), width = 9, height = 11)
 
 ## Table 1
 lm_1_1 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = df_w1_complete, se = "cluster", cluster = "ResponseId")
