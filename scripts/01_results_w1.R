@@ -3,12 +3,14 @@
 # Libraries
 library("tidyverse")
 library("rio")
-library("ggpubr")
+library("patchwork")
 library("scales")
 library("fixest")
-library("sjPlot")
-library("texreg")
-source("scripts/recall_order.R")
+library("lme4")
+library("broom.mixed")
+
+set.seed(20230101L)
+dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
 
 # Loading the data
 w1_state_politicians <- c("chris christie","jeb bush", "jerry brown", "jon huntsman", 
@@ -130,37 +132,131 @@ df_w1_complete <-
          dwnom1 = coalesce(dwnom1, dwnom1_new),
          dwnom2 = coalesce(dwnom2, dwnom2_new),
          recipient.cfscore.dyn = coalesce(recipient.cfscore.dyn, recipient.cfscore.dyn_new),
-         number_inverse = inverse_order(recall_order)) |>
+         number_inverse = ((recall_order -4)*-1)/3) |> 
   dplyr::select(-c(ends_with("_new"), drop)) |> 
   left_join(df_w1_survey) |> 
-  group_by(ResponseId, recall_party) |> 
+  group_by(ResponseId, recall_party) |>
   mutate(politicians_open_count = sum(!is.na(name)),
-         state_politician = name %in% w1_state_politicians) |> 
+         state_politician = name %in% w1_state_politicians) |>
   ungroup() |>
   mutate(
-    name_prop = case_when(
+    name = ifelse(name %in% jeb, "jeb bush", name),
+    cfscore = ifelse(name %in% jeb, 0.919, cfscore),
+    recipient.cfscore.dyn = ifelse(name %in% jeb, 0.948, recipient.cfscore.dyn),
+    clinton_assign = ifelse(
+      politician_as_entered %in% clinton,
+      sample(c("bill", "hillary"), size = n(), replace = TRUE, prob = c(0.485, 0.515)),
+      NA_character_
+    ),
+    bush_assign = ifelse(
+      politician_as_entered %in% bush,
+      sample(c("w", "hw"), size = n(), replace = TRUE, prob = c(0.758, 0.242)),
+      NA_character_
+    ),
+    # `name` is missing when the politician belongs to the other party. Keep it
+    # missing, or the raw text below would score a Clinton as a Republican.
+    name_extreme = case_when(
       is.na(name) ~ NA_character_,
-      politician_as_entered %in% clinton ~ "Clinton",
+      politician_as_entered %in% clinton ~ "hillary clinton",
       politician_as_entered %in% bill ~ "bill clinton",
       politician_as_entered %in% hillary ~ "hillary clinton",
-      politician_as_entered %in% bush ~ "Bush",
+      politician_as_entered %in% bush ~ "george w bush",
       politician_as_entered %in% ghwb ~ "george h. w. bush",
       politician_as_entered %in% gwb ~ "george w bush",
-      name %in% jeb ~ "jeb bush",
       .default = name
     ),
-    recipient.cfscore.dyn = if_else(name_prop %in% "jeb bush", 0.948, recipient.cfscore.dyn),
-    # Two Republican senators appear only on Democratic prompts. The
-    # supplemental score merge otherwise assigns them the prompt's party.
-    score_label = replace(name_prop, recall_party == "dem" &
-                            name %in% c("chuck hagel", "orin hatch"), NA_character_),
-    recall_extremity(
-      score_label, recipient.cfscore.dyn, party_name,
-      bush = c("george h. w. bush" = 0.8344688, "george w bush" = 1.302),
-      clinton = c("bill clinton" = -0.6689523, "hillary clinton" = -0.943565)
+    name_moderate = case_when(
+      is.na(name) ~ NA_character_,
+      politician_as_entered %in% clinton ~ "bill clinton",
+      politician_as_entered %in% bill ~ "bill clinton",
+      politician_as_entered %in% hillary ~ "hillary clinton",
+      politician_as_entered %in% bush ~ "george h. w. bush",
+      politician_as_entered %in% ghwb ~ "george h. w. bush",
+      politician_as_entered %in% gwb ~ "george w bush",
+      .default = name
+    ),
+    name_prop = case_when(
+      is.na(name) ~ NA_character_,
+      clinton_assign == "bill" ~ "bill clinton",
+      clinton_assign == "hillary" ~ "hillary clinton",
+      politician_as_entered %in% bill ~ "bill clinton",
+      politician_as_entered %in% hillary ~ "hillary clinton",
+      bush_assign == "w" ~ "george w bush",
+      bush_assign == "hw" ~ "george h. w. bush",
+      politician_as_entered %in% ghwb ~ "george h. w. bush",
+      politician_as_entered %in% gwb ~ "george w bush",
+      .default = name
+    ),
+    cfscore_prob = case_when(
+      name_prop == "bill clinton" ~ -0.8249882,
+      name_prop == "hillary clinton" ~ -1.1018933,
+      name_prop == "george w bush" ~ 0.9920000,
+      name_prop == "george h. w. bush" ~ 0.9224605,
+      .default = cfscore
+    ),
+    cfscore_moderate = case_when(
+      name_moderate == "bill clinton" ~ -0.8249882,
+      name_moderate == "hillary clinton" ~ -1.1018933,
+      name_moderate == "george w bush" ~ 0.9920000,
+      name_moderate == "george h. w. bush" ~ 0.9224605,
+      .default = cfscore
+    ),
+    cfscore_extreme = case_when(
+      name_extreme == "bill clinton" ~ -0.8249882,
+      name_extreme == "hillary clinton" ~ -1.1018933,
+      name_extreme == "george w bush" ~ 0.9920000,
+      name_extreme == "george h. w. bush" ~ 0.9224605,
+      .default = cfscore
+    ),
+    recipient.cfscore.dyn_prob = case_when(
+      name_prop == "bill clinton" ~ -0.6689523,
+      name_prop == "hillary clinton" ~ -0.9435650,
+      name_prop == "george w bush" ~ 1.3020000,
+      name_prop == "george h. w. bush" ~ 0.8344688,
+      .default = recipient.cfscore.dyn
+    ),
+    recipient.cfscore.dyn_moderate = case_when(
+      name_moderate == "bill clinton" ~ -0.6689523,
+      name_moderate == "hillary clinton" ~ -0.9435650,
+      name_moderate == "george w bush" ~ 1.3020000,
+      name_moderate == "george h. w. bush" ~ 0.8344688,
+      .default = recipient.cfscore.dyn
+    ),
+    recipient.cfscore.dyn_extreme = case_when(
+      name_extreme == "bill clinton" ~ -0.6689523,
+      name_extreme == "hillary clinton" ~ -0.9435650,
+      name_extreme == "george w bush" ~ 1.3020000,
+      name_extreme == "george h. w. bush" ~ 0.8344688,
+      .default = recipient.cfscore.dyn
     )
   ) |>
+  mutate(recipient.cfscore.dyn_scaled1 = ifelse(party_name == "Democrat", recipient.cfscore.dyn, NA),
+         recipient.cfscore.dyn_scaled2 = ifelse(party_name == "Republican", recipient.cfscore.dyn, NA),
+         recipient.cfscore.dyn_scaled_comb = coalesce(abs(recipient.cfscore.dyn_scaled1), recipient.cfscore.dyn_scaled2),
+         recipient.cfscore.dyn_scaled_comb = rescale(recipient.cfscore.dyn_scaled_comb),
+         recipient.cfscore.dyn_scaled1 = rescale(abs(recipient.cfscore.dyn_scaled1)),
+         recipient.cfscore.dyn_scaled2 = rescale(recipient.cfscore.dyn_scaled2),
+         recipient.cfscore.dyn_scaled = coalesce(recipient.cfscore.dyn_scaled1, recipient.cfscore.dyn_scaled2),
+         recipient.cfscore.dyn_scaled_prop_1 = ifelse(party_name == "Democrat", recipient.cfscore.dyn_prob, NA),
+         recipient.cfscore.dyn_scaled_prop_2 = ifelse(party_name == "Republican", recipient.cfscore.dyn_prob, NA),
+         recipient.cfscore.dyn_scaled_moderate_1 = ifelse(party_name == "Democrat", recipient.cfscore.dyn_moderate, NA),
+         recipient.cfscore.dyn_scaled_moderate_2 = ifelse(party_name == "Republican", recipient.cfscore.dyn_moderate, NA),
+         recipient.cfscore.dyn_scaled_extreme_1 = ifelse(party_name == "Democrat", recipient.cfscore.dyn_extreme, NA),
+         recipient.cfscore.dyn_scaled_extreme_2 = ifelse(party_name == "Republican", recipient.cfscore.dyn_extreme, NA),
+         recipient.cfscore.dyn_scaled_prop_comb = coalesce(abs(recipient.cfscore.dyn_scaled_prop_1), recipient.cfscore.dyn_scaled_prop_2),
+         recipient.cfscore.dyn_scaled_prop_comb = rescale(recipient.cfscore.dyn_scaled_prop_comb),
+         recipient.cfscore.dyn_scaled_extreme_comb = coalesce(abs(recipient.cfscore.dyn_scaled_extreme_1), recipient.cfscore.dyn_scaled_extreme_2),
+         recipient.cfscore.dyn_scaled_extreme_comb = rescale(recipient.cfscore.dyn_scaled_extreme_comb),
+         recipient.cfscore.dyn_scaled_moderate_comb = coalesce(abs(recipient.cfscore.dyn_scaled_moderate_1), recipient.cfscore.dyn_scaled_moderate_2),
+         recipient.cfscore.dyn_scaled_moderate_comb = rescale(recipient.cfscore.dyn_scaled_moderate_comb)) |>
+  dplyr::select(-c(recipient.cfscore.dyn_scaled1,recipient.cfscore.dyn_scaled2, 
+                   recipient.cfscore.dyn_scaled_prop_1,recipient.cfscore.dyn_scaled_prop_2,
+                   recipient.cfscore.dyn_scaled_moderate_1, recipient.cfscore.dyn_scaled_moderate_2,
+                   recipient.cfscore.dyn_scaled_extreme_1, recipient.cfscore.dyn_scaled_extreme_2,
+                   bush_assign, clinton_assign)) |> 
   left_join(df_w1_seats)
+
+saveRDS(df_w1_complete, here::here("data", "build", "study1_clean.rds"), compress = FALSE)
 
 # Clean up
 rm(df_w1, df_w1_politician, df_w1_survey,df_missing_cf,
@@ -299,33 +395,68 @@ fig_1b_wave1 <-
   theme(legend.position = "none") +
   ylim(0,0.4)
 
-ggarrange(fig_1a_wave1, fig_1b_wave1, labels = c("A", "B"), ncol = 2, nrow = 1, widths = c(0.5, 0.5))
-# saved as wave1_politicians_dotplot_byparty 1815 × 921 pixels
+fig_1_wave1 <- fig_1a_wave1 + fig_1b_wave1 + plot_annotation(tag_levels = "A")
+# saved as wave1_politicians_dotplot_byparty 1815 x 921 pixels
 
 ## Figure 2
-means_w1 <- df_w1_complete |>
-  summarize(extremity = mean(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),
-            .by = party_name)
+## Calculating the ideology mean of the survey
+mean(df_w1_complete$recipient.cfscore.dyn_scaled_prop_comb[df_w1_complete$party_name == 'Democrat'], na.rm = TRUE)
+mean(df_w1_complete$recipient.cfscore.dyn_scaled_prop_comb[df_w1_complete$party_name == 'Republican'], na.rm = TRUE)
 
-fig_2 <- with(df_w1_complete, plot_recall_scores(recipient.cfscore.dyn_scaled_prop_comb, party_name))
-print(fig_2)
+
+ggplot(df_w1_complete, aes(x = recipient.cfscore.dyn_scaled_prop_comb)) +
+  #geom_histogram(aes(x = recipient.cfscore.dyn_scaled_comb, fill = party_open_q, alpha = 0.8)) + 
+  geom_histogram(data=subset(df_w1_complete, party_name == 'Democrat'),fill = "blue", alpha = 0.5) +
+  geom_histogram(data=subset(df_w1_complete, party_name == 'Republican'),fill = "red", alpha = 0.5) +
+  geom_vline(xintercept = 0.49, linetype = "dashed", color = "blue") +
+  geom_vline(xintercept = 0.53, linetype = "dashed", color = "red") +
+  # geom_histogram(aes(x = dwnom2), fill = "blue") + 
+  theme_bw() +
+  labs(#title = "CF Score Distribution",
+    # subtitle = "Political parties are scaled on party-specific min and max",
+    x = "Extremity", y = "Count", fill = "Party")  +
+  theme(legend.position = "none")
+# w1_scaled_extremity_distribution 2994 × 1869 pixels
+
+## Figure 2
+## Calculating the ideology mean of Congress for 2013
+mean(df_w1_complete$recipient.cfscore.dyn_scaled_prop_comb[df_w1_complete$party_name == 'Democrat'], na.rm = TRUE)
+mean(df_w1_complete$recipient.cfscore.dyn_scaled_prop_comb[df_w1_complete$party_name == 'Republican'], na.rm = TRUE)
+
+check <- 
+  df_w1_complete |> 
+  dplyr::select(name, name_prop,party_name, recipient.cfscore.dyn, recipient.cfscore.dyn_scaled_comb)
+
+ggplot(df_w1_complete, aes(x = recipient.cfscore.dyn_scaled_prop_comb)) +
+  #geom_histogram(aes(x = recipient.cfscore.dyn_scaled_comb, fill = party_open_q, alpha = 0.8)) + 
+  geom_histogram(data=subset(df_w1_complete, party_name == 'Democrat'),fill = "blue", alpha = 0.5) +
+  geom_histogram(data=subset(df_w1_complete, party_name == 'Republican'),fill = "red", alpha = 0.5) +
+  geom_vline(xintercept = 0.47, linetype = "dashed", color = "blue") +
+  geom_vline(xintercept = 0.67, linetype = "solid", color = "gray50") +
+  geom_vline(xintercept = 0.67, linetype = "solid", color = "gray50") +
+  geom_vline(xintercept = 0.7, linetype = "dashed", color = "red") +
+  # geom_histogram(aes(x = dwnom2), fill = "blue") + 
+  theme_bw() +
+  labs(#title = "CF Score Distribution",
+    # subtitle = "Political parties are scaled on party-specific min and max",
+    x = "Extremity", y = "Count", fill = "Party")  +
+  theme(legend.position = "none")
+
 
 ## Table 1
 lm_1_1 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = df_w1_complete, se = "cluster", cluster = "ResponseId")
 lm_1_2 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse + party_name*number_inverse, data = df_w1_complete, se = "cluster", cluster = "ResponseId")
 
 
-screenreg(list(lm_1_1, lm_1_2))
-texreg(list(lm_1_1, lm_1_2))
-
-plot_model(lm_1_2, type = "int") + 
-  theme_bw() +
-  labs(title = "Ideological recall by partisans",
-       x = "Political Party in survey question",
-       y = "CF Score, rescaled",
-       color = 'Partisanship of respondent') +
-  scale_color_manual(values = c("blue", "red")) +
-  theme(legend.position = "bottom")
+dir.create(here::here("tabs"), recursive = TRUE, showWarnings = FALSE)
+etable(
+  lm_1_1,
+  lm_1_2,
+  tex = TRUE,
+  replace = TRUE,
+  file = here::here("tabs", "table_1.tex")
+)
+print(etable(lm_1_1, lm_1_2))
 
 
 ## Closed ended analysis
@@ -379,19 +510,19 @@ df_closed_longformat_w1 <-
 
 names(df_closed_longformat_w1)
 
-## Longform analysis 
-library(lme4)
-lm_1 <- lm(selected ~ 1, data=df_closed_longformat_w1)
-screenreg(lm_1)
+## Longform analysis
+lm_1_null <- lm(selected ~ 1, data = df_closed_longformat_w1)
+print(summary(lm_1_null))
 
-lm_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1|ResponseId), data=df_closed_longformat_w1)
-lm_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race + gender + most_recent_office_f + (1|ResponseId), data=df_closed_longformat_w1)
-lm_3 <- lmer(selected ~ recent + race + gender + most_recent_office_f + (1|ResponseId), data=df_closed_longformat_w1)
+lm_1 <- lmer(selected ~ extremity + (1 | ResponseId), data = df_closed_longformat_w1)
+lm_2 <- lmer(selected ~ extremity + race + gender + most_recent_office_f + (1 | ResponseId), data = df_closed_longformat_w1)
+lm_3 <- lmer(selected ~ recent + race + gender + most_recent_office_f + (1 | ResponseId), data = df_closed_longformat_w1)
 
-
-screenreg(list(lm_1, lm_2, lm_3),
-          custom.coef.names = c("(Intercept)", "Extremity", "Race: White", "Gender: Male",
-                                "Vice President", "House", "Governor", "Senate", "Contemporaneous"))
+print(bind_rows(
+  mutate(tidy(lm_1, effects = "fixed"), model = "Model 1"),
+  mutate(tidy(lm_2, effects = "fixed"), model = "Model 2"),
+  mutate(tidy(lm_3, effects = "fixed"), model = "Model 3")
+))
 
 
 df_int <-
@@ -402,18 +533,8 @@ df_int <-
          pship = ifelse(pship %in% c("Democrat", "Republican"), pship, NA),
          pship_f = as.factor(pship))
 
-lm_2_6 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ recall_party_f*pship_f, data = df_int, se = "cluster", cluster = "ResponseId")
-
-
-plot_model(lm_2_6, type = "int") + 
-  theme_bw() +
-  labs(title = "",
-       x = "Politcal party of the politician",
-       y = "Extremity",
-       color = 'Partisanship of the respondent') +
-  scale_color_manual(values = c("blue", "red")) +
-  theme(legend.position = "bottom")
-# interaction_party_partisanship_comb_w1 825x825 
+lm_2_6 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ recall_party_f * pship_f, data = df_int, se = "cluster", cluster = "ResponseId")
+print(etable(lm_2_6))
 
 
 ## Inline numbers

@@ -1,0 +1,267 @@
+\documentclass[12pt, letterpaper]{article}
+
+\usepackage{booktabs}
+\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\definecolor{bluish}{rgb}{0.05,0.05,0.85}
+\usepackage[margin=1in]{geometry}
+\usepackage[linkcolor=blue,
+			colorlinks=true,
+			urlcolor=blue,
+			pdfstartview={XYZ null null 1.00},
+			pdfpagemode=UseNone,
+			citecolor={bluish}]{hyperref}
+\usepackage{natbib}
+\setcitestyle{round,semicolon,aysep={},yysep={;}}
+\usepackage{graphicx}
+\usepackage{amsfonts,amssymb,amsbsy}
+\usepackage{amsxtra}
+\usepackage{setspace}
+\usepackage{xurl}
+\usepackage{fullpage}
+\setlength{\parindent}{3em}
+\usepackage[T1]{fontenc}
+\usepackage[nameinlink, capitalize, noabbrev]{cleveref}
+
+\usepackage{footmisc}
+\setlength{\footnotesep}{\baselineskip}
+\renewcommand{\footnotelayout}{\normalsize \doublespacing}
+
+\usepackage[hang, font=small,skip=0pt, labelfont={bf}]{caption}
+\renewcommand{\ttdefault}{pcr}
+
+\setcounter{page}{0}
+\renewcommand{\textfraction}{0}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\floatpagefraction}{0.40}
+\setcounter{totalnumber}{5}
+
+\title{Extreme Recall: Which Politicians Come to Mind?}
+
+\author{Gaurav Sood\thanks{Independent researcher, \href{gsood07@gmail.com}{gsood07@gmail.com}}  \and
+Daniel Weitzel\thanks{Assistant Professor, Colorado State University, and Senior Research Fellow, University of Vienna, \href{mailto:daniel.weitzel@colostate.edu}{daniel.weitzel@colostate.edu}. Institutional Review Board approval was granted under University IRB 5278.}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+How do people understand parties? Using data from two original surveys fielded nearly a decade apart, we shed light on people's mental images of the parties. In the surveys, we asked which politicians immediately come to mind when you think about Republicans (Democrats). People's mental images of parties are a narrow gallery of a few prominent national politicians. Nearly 40\% of the people struggle to list three politicians. Further, 44\% of the mentions are of the last three presidents. People are also likelier to list more extreme politicians. To shed light on the source of these biases, we analyze a decade's worth of national television news data. We find that the media coverage patterns of politicians are similar to the patterns in the survey data. A 10\% increase in media mentions is associated with a 2\% increase in the number of people recalling the politician.
+\end{abstract}
+
+\vspace{.2in}
+
+{\bf Keywords:} political parties, voters, ideology, recall
+\newpage
+
+\doublespacing
+
+People primarily understand parties in terms of ideology \citep{noel2014political, goggin2020goes}, social groups \citep{green2004partisan, ahler2018parties, ahler2023typecast}, and as part of their social identity \citep{greene1999understanding, iyengar2012affect}. But these understandings are generally mediated. For instance, people rarely learn about the party's ideology by reading the party's manifesto. Instead, they likely infer it from the positions espoused by the political leaders covered in the news media. Hence, when the leaders change, people's understanding of what the party stands for changes \citep{fernandez2019informational, bittner2011platform}. By the same token, \cite{winter2010masculine} shows a correlation between people's mental images of the party (harking back to \cite{lippmann1922public}) and what percentage of the party's politicians are female. In this paper, we extend this line of inquiry. Leveraging original survey data and a large media corpus, we shed light on the mental images of parties and the potential role of media in shaping these images.
+
+We ask two different samples, nearly a decade apart, which politicians come to mind when they think about the two major parties. A few national politicians frequently covered in the news dominate the imagination. In the January 2024 Lucid survey, for instance, 44\% of the mentions are to Donald Trump, Joseph Biden, and Barack Obama, with Donald Trump alone making up almost one-fifth of the mentions. Only one politician of each party's top ten most frequently recalled politicians is not a recent national political office holder---Gavin Newsom for the Democrats and Ron DeSantis for the Republicans; both are active in national politics. Even if you include Governor Nikki Haley and Governor Ron DeSantis, the percentage of mentions of state or local politicians is no more than 12\%. Minus them, it is less than 3\%. Worryingly, 40\% of people cannot list a single state or local politician, even when we explicitly ask them to list state or local politicians who come to mind. The data are consistent with and may even underlie the nationalization of politics \citep{hopkins2018increasingly}.
+
+To shed light on the role of media in the patterns we see, we analyze a decade's worth of television news media data that underlies \citet{kim2022measuring}. The data are strongly suggestive. The media data show the same pattern---the same few national politicians who come to people's minds dominate the news coverage. A 10\% increase in media mentions is associated with a 2\% increase in mentions in our open-ended survey.\footnote{$(1.10^{0.21}-1)*100 = 2.02$, calculation based on Column 3 of Table ~\ref{table:media}.}
+
+The findings have important implications for politics. First, the dominance of contemporary national politicians, especially presidents, in people's imagination and the media likely constrains state parties from carving out unique ideological positions optimal for their constituencies. The description of American parties as ``hundred party systems'' \citep{brinkley1997new} seems archaic (see also \citet[pg. 36,][]{rodden2019cities}), with data more consistent with dramatic nationalization \citep{hopkins2018increasingly}. Second, people may hold national politicians responsible for policies and political outcomes that are not under their control. Third, party reputations are in the hands of a few national politicians. When combined with research on how elites shape people's understanding of parties \citep{fernandez2019informational, bittner2011platform} and polarization \citep{ploger}, the data suggest enormous power in changing how people think about the parties in the hands of a few politicians. Lastly, and relatedly, the data point to the limits of the theory that presents national parties at the center of politics in the US \citep{bawn2012theory}.
+
+\section*{Which Politicians Come to Mind?}
+
+Which politicians come to mind depends primarily on relevance and availability. One criterion for relevance is importance. The more important you think a political office is, the more likely you are to seek information about the politicians vying for it or who are in that office. For instance, people may think that the governor's office is particularly important because of the power granted to the office. And this fact may underlie why 25\% of the people can correctly identify senators, 29\% House representatives, and 73\% the Governor \citep{carpini1993measuring}. The impressions about importance likely form early. As \cite{greenstein2017children} reports, most fourth-grade children think the President is the most important individual.
+
+The second criterion is instrumental relevance. A politician responsible for solving the issue people care about is relevant to them. For instance, people may take more interest in local politicians if issues like schools, parks, crime, etc., are important to them. Or they may take more interest in national politicians if national security is at the top of their minds.
+
+Third, people may pay greater attention to politicians of the same race or gender. This may be because politicians of the same race and gender are likelier to care about issues affecting their group \cite{broockman2013black}, or because the legislator is likelier to espouse the same issue positions as them, or because people derive some pleasure from seeing co-ethnics succeed. Whatever the reason, data suggest that women are more aware of women politicians than male politicians \citep{burns2009private, dolan2011women, verba1997knowing}.
+
+Availability is the fourth major factor affecting which politicians come to mind. The more you see a politician in the media, the more readily the politician comes to mind when you think about the party \citep{zaller1992simple, tversky1973availability}. The amount of coverage of a politician is, in turn, a function of politician supply and media demand. Given that all politicians are eager to be in the media, their supply is virtually unconstrained. The only constraint is media hostility. Politicians may be less inclined to appear on shows where they expect a hostile reception. It is also likely that politicians may exert extra effort to be in the media if they have a bill to pass or an election to fight.
+
+Media demand for politicians is a function of audience demand and production costs. Audience demand, in turn, depends on relevance, ideology, and entertainment value. Relevance has at least three aspects. The first is that the audience is likely more interested in news about more prominent national politicians who oversee a larger sphere of activity (similar to what we noted before).\footnote{See, for instance, \citet{snyder2010press}, who show that party leaders are covered more in local newspapers.} The second pillar is contextual relevance. The audience is likely more interested in the Secretary of State when there is a major ongoing international conflagration than when there isn't one. This point has implications for the data we present later. One of our surveys was launched in the middle of the Republican presidential primary, which likely affected the kinds of politicians covered in the media and, hence, which politicians came to people's minds. Third, and most fundamentally, as local news media outlets have declined, the only politicians in the national news media relevant to the (national) audience are national politicians. Fourthly, there may be a demand for more provocative (ideologically extreme) politicians, as the audience may find them entertaining. Fifthly, the audience likely prefers dramatic coverage with clear heroes and villains. The executive, a person in charge who can be held responsible, is likely easier to dramatize than coverage of legislature with a broader cast of characters and harder to pin down villains and heroes. Lastly, given the demand for ideologically congenial politicians by audiences of media sources with a particular ideological bent, partisan channels will likely cover more ideologically congenial politicians \citep{kim2022measuring}. More subtly, we expect conservative media to highlight more extreme Democratic politicians and liberal outlets to highlight more extreme Republican politicians. The practice is similar to issue distancing in ads---highlighting more extreme positions of the other side \citep{henderson2013issue}.
+
+Production costs may affect who is covered in subtle but important ways. It is thought that the production costs for episodic news are lower than for thematic news. The dominance of episodic news implies greater coverage of contemporary politicians. Similarly, one reason for the decline in coverage of state and local politicians is likely that production costs are higher.
+
+In all, we conjecture at least four patterns in the kinds of politicians that come to people's minds when they think about the parties: we expect people to be
+
+\begin{enumerate}
+\item likelier to recall contemporary politicians than inactive politicians,
+\item more national politicians than state or local politicians \citep[see also,][]{hopkins2018increasingly},
+\item more ideologically extreme politicians than moderate, and
+\item more politicians in the executive, e.g., the presidency and the governorship than legislators \citep{greenstein2017children}.
+\end{enumerate}
+We also investigate if there are patterns in the sex and race of the recalled politicians.
+
+\section*{Study 1}
+In November 2013, we recruited 344 survey participants through Amazon's Mechanical Turk \citep[see][]{berinsky2012evaluating}. We asked the respondents, ``When you think about the Democratic (Republican) party, which political leader(s) first come to mind? Name up to three.'' We followed the open-ended question with a multiple-choice question that presented respondents with a list of names and photos of political leaders and asked the respondents, ``Is there another political leader that you haven't mentioned already who immediately comes to mind when you think about the Democratic (Republican) party?'' For Democrats, the choices were: Joseph Biden, Barney Frank, Bill Clinton, Hillary Clinton, Harry Reid, Ted Kennedy, Franklin Roosevelt, John Kerry, John Kennedy, Nancy Pelosi, Al Gore, and Barack Obama. For Republicans, the choices were Paul Ryan, John McCain, Paul Rand, Sarah Palin, Ronald Reagan, George W. Bush, John Boehner, Jeb Bush, Michele Bachmann, Ted Cruz, Chris Christie, Marco Rubio, Eric Cantor, Mitt Romney, and Mitch McConnell. The respondents could select one politician per party.
+
+We manually reviewed the open-ended responses to normalize the names. Where the response was ambiguous, e.g., Bush than George H. W. Bush or George W. Bush, we tried two things:
+
+\begin{enumerate}
+    \item \textbf{Proportional Allocation.} Allocate ambiguous names in proportion to the observed proportion of the unambiguous names. For example, 78\% of the unambiguous mentions of Bushes are to George W. Bush, while the rest are to George H. W. Bush. (No one volunteered Jeb Bush.) Hence, we allocated 78\% of the ambiguous Bush mentions to George W. Bush and the rest to George H. W. Bush.
+
+    \item \textbf{All-to-One Allocation.} To test the robustness of our results, we simulate scenarios where we assign all the ambiguous mentions to one person. For instance, we simulate assigning all ambiguous Bush mentions to George W. Bush and George H. W. Bush.
+\end{enumerate}
+
+Proportional allocation is the default across Study 1 and 2. However, Figures \ref{fig:open_recall_wave1} and \ref{fig:open_recall_wave2} plot ambiguous and unambiguous names separately to provide the reader with a clear picture of the data. All the results are robust to how we allocate ambiguous names.
+
+If a respondent put a non-Republican leader when asked about a Republican leader, we ignored that response. We merged the responses with the Database on Ideology, Money in Politics, and Elections (DIME) dataset \citep{bonica2013}, taking the most recent dynamic ideology data for each politician in each wave. DIME quantifies the ideological position of political candidates and donors based on their contributions (creating a Campaign Finance Score or CF-Score). The rationale behind it is that people donate money based on ideological proximity. One of the advantages of DIME over roll call-based measures is that unlike roll call measures, which are limited to elected legislators, contribution-based measures are available for a wide array of political actors. We manually coded the race and gender of the politicians after consulting official sources.
+
+To understand the results, it is helpful to understand the national political context in November 2013. The survey was fielded a year after the 2012 elections. In 2012, President Barack Obama won the presidential election by beating Mitt Romney, the Republican Party retained control of the House of Representatives, with John Boehner continuing as speaker of the House and Nancy Pelosi continuing as minority leader, and the Democratic Party retained control of the Senate, with Senator Harry Reid continuing as the majority leader and Senator Mitch McConnell as the minority leader.
+
+\subsection*{Results}
+When asked to list up to three politicians who first come to mind when they think about parties, about 15\% of the respondents list fewer than three politicians (see Figure \ref{fig:recalled_number_open_w1} for details). This suggests a shallow pool of politicians, consistent with low levels of political knowledge \citep{bawn2012theory}.
+
+Of the politicians that come to mind, the same few national politicians dominate. Just three politicians constitute 57\% of the recalled politicians for the Democratic Party and 40\% for the Republican Party, with the top politician alone constituting 31\% and 16\% of the recollections, respectively (see Figure~\ref{fig:politicians_dotplot_full_wave1} for the top politicians).
+
+Six of the ten most frequently unambiguously mentioned Democratic politicians were presidents, presidential candidates, or vice presidents---Barack Obama, Bill Clinton, Joe Biden, Jimmy Carter, John F. Kennedy, and John Kerry. Hillary Clinton was also in the top ten. Presidents, presidential candidates, and vice presidents also dominate the Republican Party's top 10, with half of the top ten falling into this category---George W. Bush, Mitt Romney, Ronald Reagan, John McCain, and Sarah Palin. As Figure \ref{fig:open_recall_wave1} underscores, the American political parties are, in the minds of the voters, parties of the presidents. Figure \ref{fig:recalled_office_open_w1} provides further evidence for the predominance of the presidential office in people's minds. More than half of the mentions were of presidents and vice presidents.
+
+\begin{figure}[ht]
+    \centering
+        \caption{Top 20 most frequently recalled politicians in open-ended questions (Study 1).}
+    \includegraphics[width=1\linewidth]{../figs/old/wave1_politicians_dotplot_byparty.pdf}
+    \label{fig:open_recall_wave1}
+
+\end{figure}
+
+The second notable feature of the data can be easily gleaned from Figures~\ref{fig:open_recall_wave1} and ~\ref{fig:politicians_dotplot_full_wave1}. It is striking that no state or local Democratic politicians were volunteered by participants in numbers that would push them into double digits. State and local politicians constitute just 6.4\% of the total citations. But that is too generous a number. In total, 17 state and local politicians are mentioned, and the most frequently mentioned state and local Republican Party politicians are people with a national profile: Governors Sarah Palin (50 mentions), Chris Christie (48), and Jon Huntsman (6). In all, the data show that people think about political parties in terms of national politicians.
+
+To check whether recalled politicians are more extreme than the party caucus, we created an extremity measure. We instrumented extremity by rescaling the dynamic CF-Score such that 0 represents the most moderate member of either party (technically, the most conservative member of the Democratic Party and the most liberal member of the Republican Party), and 1 presents the most extreme member of either party. This linear transformation preserves the interval nature of the scale.
+
+As Figure~\ref{fig:scaled1} shows, the recalled politicians are substantially less extreme than the median member of the party's Congressional contingent for the Democrats (Mean 0.56, SD 0.22) as well as the Republicans (Mean 0.64, SD 0.18). While the open-ended survey responses average the lower extremity level for each party, they preserve the relative order of extremity between the two parties in Congress. The average recalled Democrat (Mean 0.49, SD 0.24) is less extreme than the average recalled Republican (Mean 0.53, SD 0.20).
+
+\begin{figure}[ht]
+    \centering
+    \caption{Ideological distribution of recalled politicians (Study 1).}
+    \includegraphics[width=1\linewidth]{../figs/old/w1_scaled_extremity_distribution_combined.pdf}
+    \caption*{\textit{Note:} Linearly scaled most recent dynamic CF-Scores with 0 representing the most moderate politician for either party and 1 representing the most extreme politician of either party. Blue represents Democratic politicians and red Republican politicians. The dashed lines mark the average extremity scores of the recalled party politicians. The averages for the Republican (Mean = 0.64, SD = 0.18) and Democratic (Mean = 0.56, SD = 0.22) parties in the 113th Congress are shown as solid red and blue lines, respectively. Congress average is calculated for all DIME entries for the House in the 2012 cycle and the Senate in the 2008, 2010, and 2012 cycles.}
+    \label{fig:scaled1}
+\end{figure}
+
+However, more extreme politicians are further to the top of people's minds. As Table~\ref{table:recall_order_w1} shows, people recall more extreme politicians earlier. The average difference between being recalled first and last is one-quarter of the extremity scale.\footnote{Replacing extremity measures with perceived extremity leaves the signs of the coefficients unchanged (see \cref{si_perceived_extremity}).} For comparison, the difference between Nancy Pelosi and John McCain is .25 on the same scale.
+
+\input{../tabs/old/wave1_ideology_by_order}
+
+Next, we checked if people are more likely to recall more extreme partisans of the main opposing party than co-partisans. As Figure~\ref{fig:recalled_interaction_wave_1} shows, contrary to our prediction, both Democrats and Republicans are somewhat likelier to recall more extreme co-partisan political leaders.
+
+\begin{figure}[!ht]
+    \centering
+        \caption{Ideological extremity of recalled politicians by the partisanship of the respondent and politician (Study 1).}
+     \includegraphics[width=0.8\linewidth]{../figs/old/interaction_party_partisanship_comb_w1.pdf}
+    \label{fig:recalled_interaction_wave_1}
+    \caption*{\textit{Note:} Dependent variable is linearly scaled most recent dynamic CF-Score with 0 representing the most moderate politician of either party and 1 representing the most extreme politician of either party. Interaction between political parties of the recalled politicians and self-declared partisanship of respondents. The Y-axis range covers 1/4th of the range of the dependent variable, the same as in \cref{fig:recalled_party_interaction_w2}.}
+\end{figure}
+
+To further explore extremity, executive, and recency biases, we exploited the closed-ended responses. We estimated a model that predicted whether or not a politician was selected given their ideological extremity, race, and political position. Since ideology estimates only exist for a few non-contemporaneous politicians, we had to estimate models for extremity and recency separately.
+
+As Table~\ref{table:closed_biases_w1} shows, there is a large executive bias, with presidents recalled most frequently. There is also a weak bias toward recalling contemporaneous politicians (see Column 3).
+
+\input{../tabs/old/longformat_closed_w1}
+
+\section*{Study 2}
+
+In January 2024, we interviewed 730 respondents recruited through Lucid \citep[see][]{coppock2019validating}. We again asked the respondents, ``When you think about the Democratic (Republican) party, which political leader(s) first come to mind? Name up to three.'' As before, we followed the open-ended question with a closed-ended one asking the respondents to pick ``any other political leaders that immediately come to mind when you think about the Democratic (Republican) party?'' from a list. Unlike Study 1, where we let respondents pick only one politician, this time, we let the respondents choose as many politicians as they wished. The list presented was a deliberate mix that varied along all the potential dimensions of bias we conjecture: recent and not so recent, male and female, white and non-white, executive and non-executive, and more and less extreme. For Democrats, the list contained Joseph Biden, Bill Clinton, Hillary Clinton, John F. Kennedy, Nancy Pelosi, Barack Obama, Kamala Harris, Elizabeth Warren, Bernie Sanders, Alexandria Ocasio-Cortez, Dianne Feinstein, John Lewis, Ilhan Omar, Joe Manchin, and Tulsi Gabbard. For Republicans, the list included John McCain, Ronald Reagan, George W. Bush, Ted Cruz, Mitch McConnell, Mitt Romney, Michele Bachmann, Lindsey Graham, Newt Gingrich, Nikki Haley, Mike Pence, Donald Trump, Richard Nixon, Lisa Murkowski, and Greg Abbott. The respondents could select as many additional politicians as they wanted from the list. Much later in the survey, after asking people some sociodemographic questions, we asked half the respondents which state or local politicians come to mind when they think about the parties.
+
+We processed the open-ended responses in the same way as we did in Study 1. And like before, we joined the politician data to the DIME dataset to get the recent most CF-Scores, DW-Nominate, office, and other sociodemographic characteristics of the politicians \citep{bonica2023database}.
+
+To aid the interpretation of the results, it helps to know the political context of when the survey was fielded. The survey was fielded in January 2024, in the middle of the Republican presidential primary. The leading contenders were Donald Trump, Ron DeSantis, and Nikki Haley. For the Democratic Party, the current president, Joseph Biden, was running for reelection.
+
+\subsection*{Results}
+
+Nearly 55\% of the people list fewer than three politicians, with roughly 10\% failing to name a single politician in response to the open-ended question (see Figure ~\ref{fig:recalled_number_open_w2}). The numbers are consistent with low levels of political knowledge \citep{bawn2012theory}. However, the numbers are substantially higher than in Study 1. We believe the reason lies in Amazon Mechanical Turk workers being less inclined to leave anything missing lest their wages be garnished. In this case, it implies listing politicians that don't immediately come to mind. Hence, we think the Lucid data provides a more accurate picture.
+
+More strikingly and consistent with Study 1, as Figure \ref{fig:open_recall_wave2} shows, people mention the same few national politicians. (Figure~\ref{fig:politicians_dotplot_full_wave2} shows the entire distribution of recalled politicians.) More precisely, the president, vice president, ex-presidents, and presidential candidates dominate people's images of the parties. Just three politicians---President Joseph Biden (35.7\%), President Barack Obama (15.7\%), and Vice President Kamala Harris (13.8\%)---make up 62.5\% of the recalled politicians for the Democratic Party. For the Republican Party, the top three politicians constitute 55.4\% of the mentions. Former president Donald Trump (37.6\%) is the most frequently recalled, followed by his top two opponents in the Republican primaries, Governor Ron DeSantis (11.4\%) and Nikki Haley (6.4\%). Looking beyond the top three, eleven of the top fifteen Democratic Party politicians are presidents, vice presidents, or prominent presidential candidates. For the Republican Party, eight out of fifteen fall into this category. As Figure \ref{fig:recalled_office_open} underscores, the American political parties are, in the minds of the voters, parties of presidents.
+
+\begin{figure}[ht]
+    \centering
+        \caption{Top 20 most frequently recalled politicians in open-ended questions (Study 2).}
+    \includegraphics[width=1\linewidth]{../figs/old/politicians_dotplot_byparty.pdf}
+    \label{fig:open_recall_wave2}
+\end{figure}
+
+Politicians not in national politics, e.g., governors, mayors, state legislators, etc., virtually never come to people's minds unprompted. Only two governors, Gavin Newsom and Gretchen Whitmer, are in the top 25 for the Democratic Party, and both are mentioned by fewer than 3\% of the respondents.\footnote{Governor Newsom debated Governor DeSantis on Fox News roughly a month before the survey, and both Governor Newsom and Governor Whitmer were frequently mentioned as potential contenders for the Democratic national ticket.} For the Republican Party, once again, only two governors, Governor Ron DeSantis (who was running in the presidential primary) and Governor Greg Abbott, make it to the top 25. But to give context, Governor Abbott was mentioned less frequently than the ousted House representative George Santos. Even when we explicitly asked people if any state or local politicians came to mind, as we did near the end of the survey, more than 40\% of the people could not list even one state or local politician (see Figure \ref{fig:recalled_number_state}).
+
+Aside from a strong bias toward the presidency, there was a strong recency bias in who came to mind. Old party stalwarts like John F. Kennedy (1.7\%), Jimmy Carter (1.1\%), Theodore Roosevelt (0.7\%), and Ronald Reagan (5\%) rarely came to mind. Only 5.9\% recalled someone named Bush, with George W. Bush and George H. W. Bush explicitly mentioned 1.5\% and 0.04\% of the time, respectively; Jeb Bush was never mentioned. At the tail end of the distribution were Abraham Lincoln (0.1\%) and Richard Nixon (0.09\%).
+
+To understand how extreme the recalled politicians were, we constructed a set of politicians that included all the members of Congress who had won a race for a House seat since 2020 and a Senate seat since 2015. We find that politicians that come to mind are, on average, more extreme than the Congressional mean (see Figure \ref{fig:ideological_dist_recalled_pol_w2}). The Congressional mean on the extremity scale (rescaled CF-Score) is around 0.61 for the Democratic Party and 0.4 for the Republican Party. Compare this to a mean of .82 for the recalled politicians, with the mean for the Democratic politicians being 0.83 and the mean for the Republican politicians being 0.84. To put these numbers in perspective, the standard deviation for the Republican and Democratic members of Congress is 0.14 and 0.16, respectively.
+
+\begin{figure}[ht]
+    \centering
+        \caption{Ideological distribution of recalled politicians (Study 2).}
+    \includegraphics[width=1\linewidth]{../figs/old/w2_scaled_extremity_distribution_combined.pdf}
+    \caption*{\textit{Note:} Linearly scaled most recent dynamic CF-Scores with 0 representing the most moderate politician for both parties and 1 representing the most extreme politician of either party. Blue represents Democratic politicians and red Republican politicians. The dashed lines mark the average extremity scores of the recalled party politicians. The averages for the Republican (mean = 0.4, SD = 0.11) and Democratic (mean =0.61, SD = 0.14) parties in the 118th Congress are shown as solid red and blue lines, respectively. Congress average is calculated for all DIME entries for the House in the 2020 cycle and the Senate in the 2016, 2018, and 2020 cycles.}
+    \label{fig:ideological_dist_recalled_pol_w2}
+\end{figure}
+
+The above analysis understates the extremity bias. Like Study 1, ideologically extreme politicians are also mentioned earlier. As Table \ref{table:recall_order} shows, the politicians mentioned earlier are more ideologically extreme. The difference between the first and the third spot is 0.11 units on the rescaled CF-Score scale. For comparison, this gap is roughly as large as the one between Mitch McConnell (1.099) and John McCain (1.205), Ted Cruz (1.528) and Donald Trump (1.633), Ilhan Omar (-1.247) and Bernie Sanders (-1.358) or Nancy Pelosi (-1.072) and Barack Obama (-1.202). However, as the second column in Table \ref{table:recall_order} shows, the tendency to recall more extreme politicians earlier is concentrated among recollections of Republican politicians.
+
+\input{../tabs/old/ideology_by_order}
+
+One of our hypotheses is that people recall more extreme politicians of the other party than those of their own party. We investigated this by interacting with the partisanship of the survey respondents with the party affiliation of the politician. As Figure~\ref{fig:recalled_party_interaction_w2} shows, consistent with Study 1, there is a faint pattern of people tending to recall more extreme politicians of the party they belong to.
+
+\begin{figure}[ht]
+    \centering
+        \caption{Ideological extremity of recalled politicians by the partisanship of the respondent and politician (Study 2).}
+    \includegraphics[width=0.8\linewidth]{../figs/old/interaction_party_partisanship_comb.pdf}
+    \label{fig:recalled_party_interaction_w2}
+    \caption*{\textit{Note:} Linearly scaled most recent dynamic CF-Scores with 0 representing the most moderate politician for both parties and 1 representing the most extreme politician of either party. Interaction between the political party of the politician and partisanship of respondents. The Y-axis range is identical to \cref{fig:recalled_interaction_wave_1} and covers 1/4th of the range of the dependent variable.}
+\end{figure}
+
+Lastly, we look at the gender and racial biases by comparing the percentage of men and white politicians recalled to their respective shares in Congress. About 80\% of the recollections are of male politicians, while just about 72\% of the 118th Congress is male. (The House has 71\% men and the Senate 75\%.) As Table ~\ref{table:gender_selection} shows, there is a gender bias in who recalls whom. Male survey participants are approximately 3\% less likely to name a female politician than female participants. Respondents are also significantly more likely to name female politicians for the Democratic Party than the Republican Party (see Figure ~\ref{fig:gender_named}). Moving to race, 79\% of the politicians who come to mind are White, compared to 75\% in Congress.
+
+Closed-ended questions provide another way to shed light on the different biases in recall. We can use the list of 15 politicians per party presented in the survey and investigate what attributes of these politicians explain selection by the respondents. Unlike Study 1, as Table~\ref{table:closed_biases} suggests, people pick more extreme politicians. As column 2 shows, when we control for some aspects of the politicians, like gender, recency, race, and most recent office of the politicians, the size of the coefficient for extremity goes down. Consistent with Study 1, more recent politicians are more likely to be selected. In line with results from the open-ended responses and Study 1, presidents are much more likely to be selected than governors, members of Congress, vice presidents, or Secretaries of State. Across all our analyses, we find a robust association between recency, executive office, and recall. However, we cannot make causal claims like people chose a particular politician because the politician was more extreme. For one, lurking variables \citep{joiner1981lurking} can explain the correlations.
+
+\input{../tabs/old/longformat_closed}
+
+\section*{Media Representation}
+We suspect the biases in people's recollections are founded in media representations. We do not have a direct test that gets at the causal mechanism, but media data can help clarify whether there are grounds for investigating this more closely. So, we end our empirical section by analyzing a decade's worth (2010--2021) of news video data from CNN, Fox News, and MSNBC \cite{kim2022measuring}. The study uses data from Stanford Cable TV News Analyzer.\footnote{For more details about the data collection methods, see \url{https://tvnews.stanford.edu/}.}
+
+The Stanford Cable TV News Analyzer only includes data on politicians ``with at least 10 hours of screen time by August 2020 (cumulative).''\footnote{The total screen time of politicians in \cite{kim2022measuring} is less than 10 hours in some cases. We believe the likely reason is that the study doesn't have the full dataset.} To help contextualize concerns about selection bias, 10 hours of screen time over ten years (or an hour a year) across all the main cable news channels is a low bar, but only 304 politicians clear the bar. Of the politicians who clear the bar, consistent with other research \citep{sood2020}, there is again a very sharp skew. In the left panel in Figure ~\ref{fig:media_density}, most of the data points are clustered around lower numbers of occurrences in the media data, with a long tail extending towards higher values: A few politicians dominate the media landscape and are mentioned disproportionately often.
+
+For instance, nearly 15\% of the references are to Donald Trump alone. And the top 20 politicians make up well over 40\% of the references. If you extrapolate this kind of power law beyond the politicians we have data for, the coverage of missing politicians is likely to amount to no more than a small percentage of the total coverage.
+
+Who are these politicians that are referred to so often? If you notice the right panel in Figure 7, as well as Figure SI 8.1, they are similar to the kinds of politicians that people tend to recall. National politicians, especially from the executive branch, but primarily presidents, vice presidents, and presidential candidates, constitute a vast majority of the politicians covered in the media. Donald Trump, Barack Obama, Bill Clinton, Hillary Clinton, and Joe Biden dominated the media coverage over the last decade. It is, therefore, not surprising that they also dominate the minds of our survey participants”.
+
+The politicians who receive the most media coverage are a familiar bunch. The right panel in Figure ~\ref{fig:media_density} as well as Figure ~\ref{fig:recall_top_media} show a similar pattern as to our open-ended survey responses. National politicians, especially from the executive branch, but primarily presidents, vice presidents, and presidential candidates, constitute a vast majority of the politicians covered in the media.\footnote{See also \url{https://www.gojiberries.io/liberal-bias-in-politician-references-in-news/} that comes to the same conclusion using a different dataset.} Donald Trump, Barack Obama, Bill Clinton, Hillary Clinton, and Joe Biden dominated the media coverage over the last decade. It is, therefore, not surprising that they also dominate the minds of our survey participants.
+
+\begin{figure}[ht]
+    \centering
+        \caption{Frequency and share of coverage of politicians across national cable news media.}
+    \includegraphics[width=0.9\linewidth]{../figs/old/media_pol_density_combined.pdf}
+    \label{fig:media_density}
+     \caption*{\textit{Note:} Coverage of politicians across Fox, CNN, and MSNBC between 2010--2021. The left panel shows the distribution of screen time in seconds per politician over the entire time period. The right panel shows the top 20 politicians with the most screen time.}
+\end{figure}
+
+We combine the media data from \cite{kim2022measuring} with the aggregated survey responses from our Study 1\footnote{The media data ends in 2021 and hence is not available for Study 2.} to examine the relationship between recall and media mentions of politicians in the months prior to the survey. In Figure ~\ref{fig:recall_time}, we plot the logged total number of times a politician was recalled against the logged screen time (in minutes) in 2013.
+
+\begin{figure}[ht]
+    \centering
+        \caption{Relationship between coverage time and recall in 2013.}
+    \includegraphics[width=0.9\linewidth]{../figs/old/fig_media_v_mention.pdf}
+    \label{fig:recall_time}
+    \caption*{\textit{Note:} Relationship between the logged total number of times a politician was recalled in Study 1 and logged total screen time (in minutes) for a politician on Fox, CNN, and MSNBC in 2013.}
+\end{figure}
+
+We further investigate the relationship between screen time and survey recall in Table ~\ref{table:media}. The outcome variable in all three models is the logged total number of mentions of a politician in the open-ended questions in Study 1. In total, 107 different politicians were mentioned. Of those, 89 were male, 18 were female, 98 were white, and nine were non-white. 45 were Democrats, 60 were Republicans, 76 were contemporaneous politicians, and 31 were not. In Model 1, we regress the logged total number of mentions of a politician in Study 1 on the logged total screen time they had in 2013. The relationship seen in Figure ~\ref{fig:recall_time} is confirmed; there is a positive and statistically significant relationship between screen time and recall. In Model 2, we control for gender, race, recent office, party, and whether a politician is contemporaneous or not. The relationship between recall and screen time remains robust to the inclusion of these controls. We can also see that there is no statistically significant difference in the recall of male and female, white and non-white politicians, and Democratic and Republican politicians. Presidents dominate recall--all other officeholders are recalled less. In Model 3, we add our extremity measure based on DIME. Ideology data is not available for all politicians mentioned in the news, hence we lose 25 politicians. The key result, more screen time associated with higher recall, however, is robust across all models. The results are also mostly robust to removing the outlier, President Obama (see \ref{table:media_appendix1}), except that female politicians are more likely to be recalled.
+
+Note that the media data we use has a minimum screen time requirement. Only politicians who were covered for more than 10 hours in total are included in the data. Not all politicians mentioned in the open-ended responses of our survey meet this threshold. In Table ~\ref{table:media}, we set the screen time for these missing politicians at ten hours. In Table ~\ref{table:media_appendix2}, we show estimates from a model without these politicians. The coefficient for screen time is larger, and there is no statistically significant difference between presidents and vice presidents anymore.
+
+\input{../tabs/old/media}
+
+\section*{Discussion}
+
+A few recent national politicians, primarily presidents, ex-presidents, and prominent presidential candidates, come immediately to mind when people think about the parties. Very few people voluntarily name a state or local politician. Even when we explicitly ask people to name a state or local politician, more than 40\% of the people cannot name one. Lastly, people recall politicians who are somewhat more extreme than the median party member in Congress. Parallelly, the same few national politicians dominate national news media. These facts suggest that the patterns in people's associations between parties and politicians are rooted in media coverage and availability biases.
+
+The implications for politics are profound. The American political system has nominally independent party organizations in each state \citep{mayhew2014placing}. This structure is useful as parties in each state can pick optimal positions for the state rather than being defined by one national position. For instance, as \cite{shor2011ideological} show, the California Democratic Party is to the left of the Texas Democratic Party. However, if a few national politicians dominate people's mental images of the parties, people may mistake the national leaders' position for that of the state party. This may, in turn, help explain (or be a consequence of) the observed trend of nationalization in gubernatorial elections \citep{sievert2019nationalization, amlani2021partisanship} and state legislative elections \citep{rogers2023vanishing}.
+
+A more dramatic potential consequence of a few politicians dominating people's images may lie in parties being vulnerable to being hijacked by a politician. One way to think about the positions held by these national political leaders is that they reflect the positions of the supporters or party elites.  In a democracy, it is reasonable to ascribe the positions of the party leaders to their supporters based on the simplistic idea that why else would people be supporting the leaders? However, as research has shown, this is a misleading heuristic. As \cite{lenz2013follow}, etc., show, people's policy positions adapt to take positions of the leaders they trust rather than constrain the positions that leaders take. Further,  personality-driven political coverage in the media has loosened many of the constraints created by party elites. In a first-past-the-post system,  parties can also elect leaders that reflect the minority. For instance, Donald Trump was the \textit{minority} winner of the 2016 Republican presidential primary. But once elected, Donald Trump likely affected not just the Republican Party positions but also how the public understood the Republican Party.
+
+Lastly, there are limitations to our data. For one, people's images of the parties are likely shaped by more than elected politicians, politically appointed government officials, and party leaders. For instance, Sean Hannity, Rush Limbaugh, David Limbaugh, etc., are neither official spokespersons for the party or elected officials nor work in the government. But people's understanding of the issues the Republican Party thinks are important and the positions it advocates may stem from what they say in the media. To get at that, rather than asking which politicians come to mind, we may want to ask which \textit{people} come to mind when you think about a party. Beyond this, we need more research to look more carefully at the antecedents of these mental images and their consequences.
+
+\newpage
+
+\clearpage
+\bibliographystyle{apsr}
+\bibliography{extreme}
+
+\input{appendix}
+
+\end{document}

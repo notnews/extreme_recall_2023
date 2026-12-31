@@ -1,0 +1,57 @@
+# Regression tests for bug fixes in 00_survey_df_clean.R, 01_results_w1.R,
+# 02_results_w2.R, and 03_si.R.
+
+w1 <- readRDS(here::here("data", "build", "study1_clean.rds"))
+s2 <- readRDS(here::here("data", "build", "study2_analysis.rds"))
+
+test_that("Study 1 Clinton and Bush ambiguous codings are preserved and ordered", {
+  clinton_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("clinton", "klinton", "clintony"))
+  expect_gt(nrow(clinton_ambig), 0L)
+  expect_true(all(clinton_ambig$name_extreme == "hillary clinton"))
+  expect_true(all(clinton_ambig$name_moderate == "bill clinton"))
+  expect_true(all(clinton_ambig$name_prop %in% c("bill clinton", "hillary clinton")))
+
+  bush_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("president bush", "george bush", "bush"))
+  expect_gt(nrow(bush_ambig), 0L)
+  expect_true(all(bush_ambig$name_extreme == "george w bush"))
+  expect_true(all(bush_ambig$name_moderate == "george h. w. bush"))
+  expect_true(all(bush_ambig$name_prop %in% c("george w bush", "george h. w. bush")))
+})
+
+test_that("Study 1 leaves politicians named for the wrong party unscored", {
+  excluded <- dplyr::filter(w1, is.na(name))
+  expect_true(all(c("bill clinton", "hillary", "bush") %in% excluded$politician_as_entered))
+  scored <- c("name_prop", "name_moderate", "name_extreme", "recipient.cfscore.dyn_scaled_prop_comb")
+  expect_contains(names(excluded), scored)
+  expect_true(all(is.na(excluded[scored])))
+})
+
+test_that("moderate <= prop <= extreme means hold in both studies and parties", {
+  for (p in c("Democrat", "Republican")) {
+    sub1 <- dplyr::filter(w1, party_name == p)
+    m_mod1 <- mean(sub1$recipient.cfscore.dyn_scaled_moderate_comb, na.rm = TRUE)
+    m_prop1 <- mean(sub1$recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE)
+    m_ext1 <- mean(sub1$recipient.cfscore.dyn_scaled_extreme_comb, na.rm = TRUE)
+    expect_lt(m_mod1, m_prop1)
+    expect_lt(m_prop1, m_ext1)
+
+    sub2 <- dplyr::filter(s2$df_er_open_w2, party_open_q == p)
+    m_mod2 <- mean(sub2$recipient.cfscore.dyn_scaled_moderate_comb, na.rm = TRUE)
+    m_prop2 <- mean(sub2$recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE)
+    m_ext2 <- mean(sub2$recipient.cfscore.dyn_scaled_extreme_comb, na.rm = TRUE)
+    expect_lte(m_mod2, m_prop2)
+    expect_lte(m_prop2, m_ext2)
+  }
+})
+
+test_that("Study 2 issue and state-politician party labels match Qualtrics blocks", {
+  issues <- s2$df_er_issues_open
+  expect_true(all(issues$party[stringr::str_starts(issues$question_open, "Q9")] == "rep"))
+  expect_true(all(issues$party[stringr::str_starts(issues$question_open, "Q10")] == "dem"))
+  expect_setequal(unique(issues$party), c("dem", "rep"))
+
+  state <- s2$df_er_state_open
+  expect_true(all(state$party[stringr::str_starts(state$question_open, "Q11")] == "rep"))
+  expect_true(all(state$party[stringr::str_starts(state$question_open, "Q12")] == "dem"))
+  expect_setequal(unique(state$party), c("dem", "rep"))
+})

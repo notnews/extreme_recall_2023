@@ -4,11 +4,12 @@
 # Email:   daniel.weitzel@colostate.edu
 # Purpose: Collect data from Qualtrics and prepare it for analysis 
 
-# Working directory
-setwd(githubdir)
-setwd("extreme_recall2")
+# Working directory and libraries
+library(tidyverse)
+library(readxl)
 
-# Libraries
+set.seed(20230101L)
+dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
 
 
 ## Bonica_ids 
@@ -35,9 +36,8 @@ list_bonica_open <- c("cand3335nominee", "cand221nominee", "cand100270nominee", 
                       "cand68893433", "cand68896317", "cand190769", "cand189537", "cand137082",
                       "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee")
 
-df_open_ids <- read_csv("data/politicians/names_open_to_id_coded.csv") |> 
-  rename()
-df_open_ids_complicated <- read_csv("data/politicians/names_open_to_id.csv")
+df_open_ids <- read_csv("data/politicians/names_open_to_id_coded.csv", show_col_types = FALSE)
+df_open_ids_complicated <- read_csv("data/politicians/names_open_to_id.csv", show_col_types = FALSE)
 
 ## Load the politicians data 
 df_politicians <- read_excel("data/politicians/politicians_attributes.xlsx") |> 
@@ -246,6 +246,7 @@ df_er_open_w2 <-
   dplyr::select(-question_stem) |> 
   group_by(politicians_open_lower) |> 
   add_count(politicians_open) |>
+  ungroup() |>
   left_join(df_er_participants) |> 
   mutate(partisan_type = ifelse(partisan == party_open_q, "Copartisan", "Outpartisan"),
          partisan_type = ifelse(is.na(partisan_type), "Independent/Other", partisan_type),
@@ -253,9 +254,69 @@ df_er_open_w2 <-
          recency_num = ifelse(recency == "recent", 1, 0),
          recall_white = ifelse(race_ethnicity == "W", 1, 0),
          pres_gov_dummy = ifelse(most_recent_office %in% c("governor", "president"), 1, 0),
-         # Use the last nonmissing George W. Bush score retained by the study.
-         recipient.cfscore.dyn = if_else(bonica.rid %in% "cand3334nominee", 1.348, recipient.cfscore.dyn)) |>
-  ungroup()
+         # fix the HW Bush issue in the DIME data
+         recipient.cfscore.dyn = ifelse(bonica.rid == "cand3334nominee", 1.348, recipient.cfscore.dyn),
+         ## proportional coding (ungrouped, seeded, replace = TRUE)
+         bush_assign = ifelse(
+           politican_clean == "George W Bush, ambiguous",
+           sample(c("Senior", "Junior"), size = n(), replace = TRUE, prob = c(0.22, 0.78)),
+           NA_character_
+         ),
+         clinton_assign = ifelse(
+           politican_clean == "Hillary Clinton, ambiguous",
+           sample(c("Bill", "Hillary"), size = n(), replace = TRUE, prob = c(0.54, 0.46)),
+           NA_character_
+         ),
+         recipient.cfscore.dyn_prop = case_when(
+           bush_assign == "Junior" ~ 1.348,
+           bush_assign == "Senior" ~ 1.282,
+           clinton_assign == "Bill" ~ -1.089,
+           clinton_assign == "Hillary" ~ -1.223,
+           .default = recipient.cfscore.dyn),
+         recipient.cfscore_prop = case_when(
+           bush_assign == "Junior" ~ 1.205,
+           bush_assign == "Senior" ~ 0.992,
+           clinton_assign == "Bill" ~ -0.960,
+           clinton_assign == "Hillary" ~ -1.055,
+           .default = recipient.cfscore),
+         politican_clean_prop = case_when(
+           bush_assign == "Junior" ~ "George W Bush, unambiguous",
+           bush_assign == "Senior" ~ "George HW Bush",
+           clinton_assign == "Bill" ~ "Bill Clinton",
+           clinton_assign == "Hillary" ~ "Hillary Clinton, unambiguous",
+           .default = politican_clean),
+         bonica.rid_prop = case_when(
+           bush_assign == "Junior" ~ "cand3334nominee",
+           bush_assign == "Senior" ~ "cand3332nominee",
+           clinton_assign == "Bill" ~ "cand3333nominee",
+           clinton_assign == "Hillary" ~ "cand1572nominee",
+           .default = bonica.rid),
+         # extreme coding
+         recipient.cfscore.dyn_extreme = recipient.cfscore.dyn,
+         recipient.cfscore_extreme = recipient.cfscore,
+         politican_clean_extreme = case_when(
+           politican_clean == "George W Bush, ambiguous" ~ "George W Bush, unambiguous",
+           politican_clean == "Hillary Clinton, ambiguous" ~ "Hillary Clinton, unambiguous",
+           .default = politican_clean),
+         bonica.rid_extreme = bonica.rid,
+         # moderate coding 
+         recipient.cfscore.dyn_moderate = case_when(
+           politican_clean == "George W Bush, ambiguous" ~ 1.282,
+           politican_clean == "Hillary Clinton, ambiguous" ~ -1.089,
+           .default = recipient.cfscore.dyn),
+         recipient.cfscore_moderate = case_when(
+           politican_clean == "George W Bush, ambiguous" ~ 0.992,
+           politican_clean == "Hillary Clinton, ambiguous" ~ -0.960,
+           .default = recipient.cfscore),
+         politican_clean_moderate = case_when(
+           politican_clean == "George W Bush, ambiguous" ~ "George HW Bush",
+           politican_clean == "Hillary Clinton, ambiguous" ~ "Bill Clinton",
+           .default = politican_clean),
+         bonica.rid_moderate = case_when(
+           politican_clean == "George W Bush, ambiguous" ~ "cand3332nominee",
+           politican_clean == "Hillary Clinton, ambiguous" ~ "cand3333nominee",
+           .default = bonica.rid)) |> 
+  dplyr::select(-c(bush_assign,clinton_assign))
 rm(df_open_ids, df_open_ids_complicated)
 
 ## Process the closed responses and merge the other data with that 
@@ -317,9 +378,10 @@ df_er_issues_open <-
   dplyr::select(ResponseId, Q9.1_1:Q9.1_3,Q10.1_1:Q10.1_3) |> 
   pivot_longer(cols = -ResponseId,
                names_to = "question_open",
-               values_to = "issues_open") |> 
-  separate(question_open, into = c("question_stem", "number"), sep = "_", remove = FALSE) |> 
-  mutate(party = ifelse(str_detect(question_open, "5"), "dem", "rep")) |> 
+               values_to = "issues_open") |>
+  separate(question_open, into = c("question_stem", "number"), sep = "_", remove = FALSE) |>
+  # Q9.1 = Republican Party issues, Q10.1 = Democratic Party issues (see extreme_recall.docx)
+  mutate(party = ifelse(str_starts(question_open, "Q10"), "dem", "rep")) |> 
   group_by(ResponseId, question_stem) |> 
   mutate(number = as.numeric(number),
          issues_open_count = sum(!is.na(issues_open))) |> 
@@ -358,9 +420,10 @@ df_er_state_open <-
   dplyr::select(ResponseId,  Q11.1_1:Q11.1_3,Q12.1_1:Q12.1_3) |> 
   pivot_longer(cols = -ResponseId,
                names_to = "question_open",
-               values_to = "politicians_state_open") |> 
-  separate(question_open, into = c("question_stem", "number"), sep = "_", remove = FALSE) |> 
-  mutate(party = ifelse(str_detect(question_open, "5"), "dem", "rep")) |> 
+               values_to = "politicians_state_open") |>
+  separate(question_open, into = c("question_stem", "number"), sep = "_", remove = FALSE) |>
+  # Q11.1 = Republican Party in state, Q12.1 = Democratic Party in state (see extreme_recall.docx)
+  mutate(party = ifelse(str_starts(question_open, "Q12"), "dem", "rep")) |> 
   left_join(state_politicians_to_drop) |> 
   mutate(politicians_state_open =  ifelse(!is.na(comment), NA, politicians_state_open)) |> 
   dplyr::select(-comment) |> 
@@ -373,6 +436,19 @@ df_er_state_open <-
   left_join(df_er_participants)
 
 
-rm(df_dime_merge, state_politicians_to_drop,
+rm(state_politicians_to_drop,
    list_bonica_closed, list_bonica_open, df_missing_party)
+
+saveRDS(
+  list(
+    df_er_clean = df_er_clean,
+    df_er_participants = df_er_participants,
+    df_er_open_w2 = df_er_open_w2,
+    df_er_closed = df_er_closed,
+    df_er_issues_open = df_er_issues_open,
+    df_er_state_open = df_er_state_open
+  ),
+  here::here("data", "build", "study2_clean.rds"),
+  compress = FALSE
+)
 
