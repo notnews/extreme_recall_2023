@@ -3,8 +3,7 @@
 # Writes figs/extremity_w1.pdf (Figure 2), figs/extremity_w2.pdf (Figure 5) and
 # tabs/table_si_congress.tex. Also writes tabs/table_si_score_choice.tex, which
 # repeats column 1 of Table 1 with the scores collected in 2013, and
-# tabs/table_si_filled_scores.tex, which adds politicians without a CFscore, and
-# tabs/table_si_dw_nominate.tex, which uses DW-NOMINATE instead of the CFscore.
+# tabs/table_si_filled_scores.tex, which adds politicians without a CFscore.
 # Reads data/build/ files from scripts 00, 01 and 02.
 
 library(tidyverse)
@@ -151,7 +150,7 @@ fixest::etable(
 )
 print(fixest::etable(fill_models))
 
-# 6. Recall order with DW-NOMINATE instead of the CFscore ---
+# 6. Recall order with DW-NOMINATE instead of the CFscore (cited in the text) ---
 
 estimate_gap <- function(data, score, keep) {
   model <- data |>
@@ -184,16 +183,3 @@ measures <- map(all_mentions, compare_measures) |>
   set_names("Study 1", "Study 2") |>
   list_rbind(names_to = "study")
 print(measures)
-
-measures |>
-  select(-study) |>
-  knitr::kable(
-    format = "latex",
-    booktabs = TRUE,
-    linesep = "",
-    align = "lrrrr",
-    format.args = list(big.mark = ","),
-    col.names = c("", "CF-Score", "N", "DW-NOMINATE", "N")
-  ) |>
-  kableExtra::pack_rows(index = table(measures$study), bold = FALSE, italic = TRUE) |>
-  writeLines(here::here("tabs", "table_si_dw_nominate.tex"))
