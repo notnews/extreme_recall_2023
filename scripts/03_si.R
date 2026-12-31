@@ -133,20 +133,20 @@ tab_si_2_2 <- bind_rows(
   df_w1_complete |>
     summarize(
       study = "Study 1 (MTurk)",
-      n = sum(!is.na(recipient.cfscore.dyn_scaled_prop_comb)),
-      mean_prop = mean(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),
-      mean_moderate = mean(recipient.cfscore.dyn_scaled_moderate_comb, na.rm = TRUE),
-      mean_extreme = mean(recipient.cfscore.dyn_scaled_extreme_comb, na.rm = TRUE),
+      n = sum(!is.na(extremity)),
+      mean_prop = mean(extremity, na.rm = TRUE),
+      mean_moderate = mean(extremity_moderate, na.rm = TRUE),
+      mean_extreme = mean(extremity_extreme, na.rm = TRUE),
       .by = party_name
     ) |>
     filter(!is.na(party_name)),
   df_er_open_w2 |>
     summarize(
       study = "Study 2 (Lucid)",
-      n = sum(!is.na(recipient.cfscore.dyn_scaled_prop_comb)),
-      mean_prop = mean(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),
-      mean_moderate = mean(recipient.cfscore.dyn_scaled_moderate_comb, na.rm = TRUE),
-      mean_extreme = mean(recipient.cfscore.dyn_scaled_extreme_comb, na.rm = TRUE),
+      n = sum(!is.na(extremity)),
+      mean_prop = mean(extremity, na.rm = TRUE),
+      mean_moderate = mean(extremity_moderate, na.rm = TRUE),
+      mean_extreme = mean(extremity_extreme, na.rm = TRUE),
       .by = party_open_q
     ) |>
     rename(party_name = party_open_q)
@@ -178,13 +178,13 @@ fig_si_2_3 <- df_w1_complete |>
 # 4. SI 3: Alternate specifications ---
 
 lm_5 <- lmer(
-  number_inverse ~ recipient.cfscore.dyn_scaled_prop_comb + party_open_q +
+  number_inverse ~ extremity + party_open_q +
     cand.gender + partisan + pol_interest_scaled + ideological_extremity_scaled +
     gender + (1 | ResponseId),
   data = df_er_open_w2
 )
 lm_6 <- lmer(
-  recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse + party_open_q +
+  extremity ~ number_inverse + party_open_q +
     cand.gender + partisan + pol_interest_scaled + ideological_extremity_scaled +
     gender + (1 | ResponseId),
   data = df_er_open_w2
@@ -201,8 +201,8 @@ ideology <- df_er_open_w2 |>
   transmute(
     ResponseId,
     party = party_open_q,
-    cfscore = recipient.cfscore.dyn_prop,
-    extremity = recipient.cfscore.dyn_scaled_prop_comb,
+    cfscore,
+    extremity,
     respondent_ideology = factor(
       ideology_self,
       levels = 0:6,

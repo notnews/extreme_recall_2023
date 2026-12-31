@@ -14,33 +14,9 @@ set.seed(20230101L)
 dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
 
 
-## Bonica_ids 
-list_bonica_closed <- c(# Republicans
-  "cand625nominee", "cand3331", "cand3334nominee", "cand105110", "cand584", "cand144919", "cand992", "cand110286", "cand1403", "cand418", "cand108459", "cand837", "cand100270nominee", "cand1573", 
-  # Democrats
-  "cand221nominee", "cand3333nominee", "cand1572nominee", "cand760", "cand3335nominee", "cand158985", "cand159005", "cand1235", "cand140679","cand1616", "cand744", "cand146299", "cand1600", "cand41775")
-list_bonica_open <- c("cand3335nominee", "cand221nominee", "cand100270nominee", "cand166080", 
-                      "cand545", "cand132239", "cand31555" ,"cand137524", "cand584", "cand158985", 
-                      "cand968", "cand41326", "cand1572nominee", "cand1607", "cand3333nominee",
-                      "cand3334nominee", "cand3331", "cand105110", "cand108459", "cand837", 
-                      "cand82171","cand625nominee", "cand1235", "cand760", "cand606", "cand1316",
-                      "cand402", "cand159005", "cand159034", "cand159337", "cand27254", "cand98927", "cand1600", "cand335", "cand68896224", "cand3330", 
-                      "cand1023", "cand23468", "cand153422","cand1583", "cand151850", "cand130816", 
-                      "cand75201", "cand141779", "cand1161", "cand110286","cand583nominee", "cand159281", 
-                      "cand1002", "cand149269", "cand140679", "cand137716", "cand1403", "cand159285",
-                      "cand141152", "cand50384", "cand144919", "cand1608", "cand61168", "cand142635",
-                      "cand180820", "cand1603", "cand418", "cand175167", "cand607", "cand909", 
-                      "cand188224", "cand69030231", "cand50421", "cand47166", "cand1119", "cand5364", "cand147768", 
-                      "cand190976", "cand142740", "cand197013", "cand43832", "cand140557", "cand100450",
-                      "cand10nominee", "cand160447", "cand616", "cand143041", "cand1312", "cand145542",
-                      "cand104638", "cand1635", "cand1588", "cand1592", "cand303", "cand143308", 
-                      "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
-                      "cand68893433", "cand68896317", "cand189537", "cand137082",
-                      "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee",
-                      "cand98958", "cand69038887", "cand168170", "cand80",
-                      "cand154478", "cand131015", "cand150625", "cand85184", "cand134890", "cand43291")
+scores <- readRDS(here::here("data", "build", "politician_scores.rds")) |>
+  filter(study == 2)
 
-df_open_ids <- read_csv("data/politicians/names_open_to_id_coded.csv", show_col_types = FALSE)
 df_open_ids_complicated <- read_csv("data/politicians/names_open_to_id.csv", show_col_types = FALSE)
 
 name_corrections <- read_csv("data/politicians/name_corrections.csv", show_col_types = FALSE)
@@ -48,34 +24,21 @@ name_corrections <- read_csv("data/politicians/name_corrections.csv", show_col_t
 ## Load the politicians data 
 df_politicians <- read_excel("data/politicians/politicians_attributes.xlsx") |> 
   drop_na(bonica.rid) |> 
-  dplyr::select(bonica.rid, race_ethnicity, recency, most_recent_office)
+  inner_join(dplyr::select(scores, name, politician), by = "name") |>
+  dplyr::select(politician, race_ethnicity, recency, most_recent_office)
 
 df_missing_party <- read_csv("data/politicians/partisanship.csv") |> 
   distinct()
 
-## Load and process DIME data
-dime <- read_dime()
-dime_columns <- c("bonica.rid", "election", "num.givers", "cycle", "fecyear", "name", "lname", "fname",
-                  "party_name", "seat", "executive")
+# Scores, office and coded attributes by the name each question uses
+df_politician_info <- scores |>
+  dplyr::select(name, politician, cfscore, seat, cand.gender, party_name = dime_party) |>
+  left_join(df_politicians, by = "politician")
 
-df_dime_closed_merge <-
-  latest_dime_scores(dime, list_bonica_closed) |>
-  dplyr::select(all_of(dime_columns), cand.gender:irt.cfscore) |>
-  left_join(df_politicians)
-
-df_dime_open_merge <-
-  latest_dime_scores(dime, list_bonica_open) |>
-  dplyr::select(all_of(setdiff(dime_columns, "num.givers")), cand.gender:irt.cfscore) |>
-  left_join(df_politicians)
-
-# Scores for the politicians an ambiguous "Bush" or "Clinton" could mean
-name_scores <- df_dime_open_merge |>
-  dplyr::select(bonica.rid, recipient.cfscore.dyn) |>
-  deframe()
-bush_senior_score <- name_scores[["cand3332nominee"]]
-bush_junior_score <- name_scores[["cand3334nominee"]]
-bill_clinton_score <- name_scores[["cand3333nominee"]]
-hillary_clinton_score <- name_scores[["cand1572nominee"]]
+cfscores <- deframe(dplyr::select(scores, name, cfscore))
+by_name <- transmute(scores, politician = name, cfscore)
+clintons <- by_extremity(by_name, c("Bill Clinton", "Hillary Clinton, unambiguous"))
+bushes <- by_extremity(by_name, c("George W Bush, unambiguous", "George HW Bush"))
 
 rm(df_politicians)
 
@@ -231,12 +194,9 @@ df_er_open_w2 <-
   mutate(politican_clean = coalesce(corrected_name, politican_clean)) |>
   dplyr::select(-corrected_name) |>
   left_join(df_open_ids_complicated) |> 
-  left_join(df_open_ids) |> 
-  mutate(politican_clean = coalesce(politican_clean, politican_clean2),
-         bonica.rid = coalesce(bonica.rid, bonica.rid2),
-         bonica.rid = ifelse(politican_clean == "George HW Bush", "cand3332nominee", bonica.rid)) |> 
+  mutate(politican_clean = coalesce(politican_clean, politican_clean2)) |> 
   dplyr::select(-ends_with("2")) |> 
-  left_join(df_dime_open_merge) |> 
+  left_join(df_politician_info, by = c(politican_clean = "name"), relationship = "many-to-one") |> 
   left_join(df_missing_party) |> 
   mutate(party_open_q = ifelse(str_detect(party_open_q,"Demo"), "Democrat",
                                ifelse(str_detect(party_open_q, "Repub"), "Republican", NA)),
@@ -270,57 +230,24 @@ df_er_open_w2 <-
            sample(c("Bill", "Hillary"), size = n(), replace = TRUE, prob = c(0.54, 0.46)),
            NA_character_
          ),
-         recipient.cfscore.dyn_prop = case_when(
-           bush_assign == "Junior" ~ bush_junior_score,
-           bush_assign == "Senior" ~ bush_senior_score,
-           clinton_assign == "Bill" ~ bill_clinton_score,
-           clinton_assign == "Hillary" ~ hillary_clinton_score,
-           .default = recipient.cfscore.dyn),
-         recipient.cfscore_prop = case_when(
-           bush_assign == "Junior" ~ 1.205,
-           bush_assign == "Senior" ~ 0.992,
-           clinton_assign == "Bill" ~ -0.960,
-           clinton_assign == "Hillary" ~ -1.055,
-           .default = recipient.cfscore),
          politican_clean_prop = case_when(
            bush_assign == "Junior" ~ "George W Bush, unambiguous",
            bush_assign == "Senior" ~ "George HW Bush",
            clinton_assign == "Bill" ~ "Bill Clinton",
            clinton_assign == "Hillary" ~ "Hillary Clinton, unambiguous",
            .default = politican_clean),
-         bonica.rid_prop = case_when(
-           bush_assign == "Junior" ~ "cand3334nominee",
-           bush_assign == "Senior" ~ "cand3332nominee",
-           clinton_assign == "Bill" ~ "cand3333nominee",
-           clinton_assign == "Hillary" ~ "cand1572nominee",
-           .default = bonica.rid),
-         # extreme coding
-         recipient.cfscore.dyn_extreme = recipient.cfscore.dyn,
-         recipient.cfscore_extreme = recipient.cfscore,
+         # Everyone ambiguous counted as the more extreme or more moderate of the two
          politican_clean_extreme = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ "George W Bush, unambiguous",
-           politican_clean == "Hillary Clinton, ambiguous" ~ "Hillary Clinton, unambiguous",
+           politican_clean == "George W Bush, ambiguous" ~ bushes[2],
+           politican_clean == "Hillary Clinton, ambiguous" ~ clintons[2],
            .default = politican_clean),
-         bonica.rid_extreme = bonica.rid,
-         # moderate coding 
-         recipient.cfscore.dyn_moderate = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ bush_senior_score,
-           politican_clean == "Hillary Clinton, ambiguous" ~ bill_clinton_score,
-           .default = recipient.cfscore.dyn),
-         recipient.cfscore_moderate = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ 0.992,
-           politican_clean == "Hillary Clinton, ambiguous" ~ -0.960,
-           .default = recipient.cfscore),
          politican_clean_moderate = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ "George HW Bush",
-           politican_clean == "Hillary Clinton, ambiguous" ~ "Bill Clinton",
-           .default = politican_clean),
-         bonica.rid_moderate = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ "cand3332nominee",
-           politican_clean == "Hillary Clinton, ambiguous" ~ "cand3333nominee",
-           .default = bonica.rid)) |> 
+           politican_clean == "George W Bush, ambiguous" ~ bushes[1],
+           politican_clean == "Hillary Clinton, ambiguous" ~ clintons[1],
+           .default = politican_clean)) |> 
   dplyr::select(-c(bush_assign,clinton_assign))
-rm(df_open_ids, df_open_ids_complicated)
+stopifnot(all(na.omit(df_er_open_w2$politican_clean) %in% scores$name))
+rm(df_open_ids_complicated)
 
 ## Process the closed responses and merge the other data with that 
 df_er_closed <-
@@ -329,38 +256,6 @@ df_er_closed <-
   pivot_longer(cols = -ResponseId,
                names_to = "question_closed",
                values_to = "politicians_closed") |> 
-  mutate(bonica.rid = case_when(# Democrats
-    politicians_closed == "Joseph Biden" ~ "cand221nominee", 
-    politicians_closed == "Bill Clinton" ~ "cand3333nominee", 
-    politicians_closed == "Hillary Clinton" ~ "cand1572nominee", 
-    politicians_closed == "John F. Kennedy" ~ "", #empty 
-    politicians_closed == "Nancy Pelosi" ~ "cand760",
-    politicians_closed == "Barack Obama" ~ "cand3335nominee", 
-    politicians_closed == "Kamala Harris" ~ "cand158985", 
-    politicians_closed == "Elizabeth Warren" ~ "cand159005", 
-    politicians_closed == "Bernie Sanders" ~ "cand1235", 
-    politicians_closed == "Alexandria Ocasio-Cortez" ~ "cand140679",
-    politicians_closed == "Dianne Feinstein" ~ "cand1616", 
-    politicians_closed == "John Lewis" ~ "cand744",  
-    politicians_closed == "Ilhan Omar" ~ "cand146299",
-    politicians_closed == "Joe Manchin" ~ "cand1600", 
-    politicians_closed == "Tulsi Gabbard" ~ "cand41775",
-    # Republicans
-    politicians_closed == "John McCain" ~ "cand625nominee", # alternative: cand625
-    politicians_closed == "Ronald Reagan" ~ "cand3331", 
-    politicians_closed == "George W. Bush" ~ "cand3334nominee", 
-    politicians_closed == "Ted Cruz" ~ "cand105110", 
-    politicians_closed == "Mitch McConnell" ~ "cand584", 
-    politicians_closed == "Mitt Romney" ~ "cand144919", # alternative: cand100440
-    politicians_closed == "Michele Bachmann" ~ "cand992", 
-    politicians_closed == "Greg Abbott" ~ "cand110286", 
-    politicians_closed == "Lindsey Graham" ~ "cand1403", 
-    politicians_closed == "Newt Gingrich" ~ "cand418", 
-    politicians_closed == "Nikki Haley" ~ "cand108459", 
-    politicians_closed == "Mike Pence" ~ "cand837", 
-    politicians_closed == "Donald Trump" ~ "cand100270nominee", 
-    politicians_closed == "Richard Nixon" ~ "", # empty
-    politicians_closed == "Lisa Murkowski" ~ "cand1573")) |> 
   separate(question_closed, into = c("question_stem", "number"), sep = "_", remove = FALSE) |> 
   mutate(party = ifelse(question_stem == "Q5.2", "dem", "rep"),
          number = as.numeric(number),
@@ -368,11 +263,10 @@ df_er_closed <-
   group_by(ResponseId, question_stem) |> 
   mutate(politicians_closed_count = sum(!is.na(politicians_closed))) |> 
   ungroup() |> 
-  mutate(bonica.rid = ifelse(bonica.rid == "", NA, bonica.rid)) |> 
   #unite("party_closed", c(party_closed, number), sep = "_", remove = FALSE) |> 
   dplyr::select(-question_stem) |>
   #drop_na(politicians_closed) |> 
-  left_join(df_dime_closed_merge) |> 
+  left_join(df_politician_info, by = c(politicians_closed = "name"), relationship = "many-to-one") |> 
   left_join(df_er_participants)
 
 ## Issues
@@ -449,7 +343,7 @@ stopifnot(!anyNA(df_er_state_open$office[!is.na(df_er_state_open$entry)]))
 
 
 rm(state_codes,
-   list_bonica_closed, list_bonica_open, df_missing_party)
+   df_politician_info, by_name, df_missing_party)
 
 saveRDS(
   list(
