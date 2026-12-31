@@ -31,8 +31,7 @@ politicians <- readRDS(here::here("data", "build", "study1_clean.rds")) |>
   mutate(name = str_remove_all(str_to_lower(name_prop), "\\.")) |>
   summarize(
     mentions = n(),
-    # A few answers carry a slightly different score for the same politician
-    extremity = median(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),
+    extremity = first(extremity),
     .by = c(name, party_name)
   ) |>
   left_join(attributes, by = "name", relationship = "one-to-one", unmatched = "error") |>

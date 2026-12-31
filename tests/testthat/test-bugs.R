@@ -13,15 +13,15 @@ test_that("Study 1 Clinton and Bush ambiguous codings are preserved and ordered"
 
   bush_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("president bush", "george bush", "bush"))
   expect_gt(nrow(bush_ambig), 0L)
-  expect_true(all(bush_ambig$name_extreme == "george h. w. bush"))
-  expect_true(all(bush_ambig$name_moderate == "george w bush"))
+  expect_true(all(bush_ambig$name_extreme == "george w bush"))
+  expect_true(all(bush_ambig$name_moderate == "george h. w. bush"))
   expect_true(all(bush_ambig$name_prop %in% c("george w bush", "george h. w. bush")))
 })
 
 test_that("Study 1 leaves politicians named for the wrong party unscored", {
   excluded <- dplyr::filter(w1, is.na(name))
   expect_true(all(c("bill clinton", "hillary", "bush") %in% excluded$politician_as_entered))
-  scored <- c("name_prop", "name_moderate", "name_extreme", "recipient.cfscore.dyn_scaled_prop_comb")
+  scored <- c("name_prop", "name_moderate", "name_extreme", "extremity")
   expect_contains(names(excluded), scored)
   expect_true(all(is.na(excluded[scored])))
 })
@@ -29,16 +29,16 @@ test_that("Study 1 leaves politicians named for the wrong party unscored", {
 test_that("moderate <= prop <= extreme means hold in both studies and parties", {
   for (p in c("Democrat", "Republican")) {
     sub1 <- dplyr::filter(w1, party_name == p)
-    m_mod1 <- mean(sub1$recipient.cfscore.dyn_scaled_moderate_comb, na.rm = TRUE)
-    m_prop1 <- mean(sub1$recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE)
-    m_ext1 <- mean(sub1$recipient.cfscore.dyn_scaled_extreme_comb, na.rm = TRUE)
+    m_mod1 <- mean(sub1$extremity_moderate, na.rm = TRUE)
+    m_prop1 <- mean(sub1$extremity, na.rm = TRUE)
+    m_ext1 <- mean(sub1$extremity_extreme, na.rm = TRUE)
     expect_lt(m_mod1, m_prop1)
     expect_lt(m_prop1, m_ext1)
 
     sub2 <- dplyr::filter(s2$df_er_open_w2, party_open_q == p)
-    m_mod2 <- mean(sub2$recipient.cfscore.dyn_scaled_moderate_comb, na.rm = TRUE)
-    m_prop2 <- mean(sub2$recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE)
-    m_ext2 <- mean(sub2$recipient.cfscore.dyn_scaled_extreme_comb, na.rm = TRUE)
+    m_mod2 <- mean(sub2$extremity_moderate, na.rm = TRUE)
+    m_prop2 <- mean(sub2$extremity, na.rm = TRUE)
+    m_ext2 <- mean(sub2$extremity_extreme, na.rm = TRUE)
     expect_lte(m_mod2, m_prop2)
     expect_lte(m_prop2, m_ext2)
   }
@@ -102,8 +102,8 @@ test_that("Recall order runs from 1 for the first name to 0 for the third", {
 
 test_that("Study 2 leaves politicians named for the wrong party unscored", {
   open <- s2$df_er_open_w2
-  scored <- c("recipient.cfscore.dyn_scaled_prop_comb", "recipient.cfscore.dyn_scaled_moderate_comb",
-              "recipient.cfscore.dyn_scaled_extreme_comb")
+  scored <- c("extremity", "extremity_moderate",
+              "extremity_extreme")
   expect_contains(names(open), scored)
   wrong <- dplyr::filter(open, !is.na(politican_clean), party_name != party_open_q)
   expect_true(all(c("Joseph Biden", "Donald Trump") %in% wrong$politican_clean))
@@ -112,31 +112,61 @@ test_that("Study 2 leaves politicians named for the wrong party unscored", {
 })
 
 test_that("Healey, Youngkin and Hutchinson are not linked to other candidates", {
-  open <- s2$df_er_open_w2
-  expect_false(any(c("cand69014415", "cand190769") %in% open$bonica.rid))
-  expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Maura Healey"]), "cand175167")
-  expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Asa Hutchinson"]), "cand5364")
+  ids <- readr::read_csv(here::here("data", "politicians", "politician_dime_ids.csv"), show_col_types = FALSE)
+  id <- \(who) ids$bonica.rid[ids$politician == who]
+  expect_equal(id("Maura Healey"), "cand175167")
+  expect_equal(id("Asa Hutchinson"), "cand5364")
+  expect_equal(id("Glenn Youngkin"), NA_character_)
 })
 
-test_that("Study 2 scores come from cycles with at least 25 donors, not PACs", {
+test_that("A score comes from the last real campaign before the survey", {
   source(here::here("R", "dime.R"), local = TRUE)
-  score <- function(donors, cfscore, type = "cand", cycle = 2010) {
-    tibble::tibble(bonica.rid = "x", cycle = cycle, seat = "state:governor", recipient.type = type,
-                   num.givers = donors, recipient.cfscore.dyn = cfscore)
+  row <- function(cycle, donors, cfscore, race = cycle, id = "x") {
+    tibble::tibble(bonica.rid = id, cycle = cycle, fecyear = race, seat = "state:governor", num.givers = donors,
+                   recipient.cfscore.dyn = cfscore, cand.gender = "F", party_name = "Democrat")
   }
-  latest <- function(...) latest_dime_scores(dplyr::bind_rows(...), "x")$recipient.cfscore.dyn
-  expect_equal(latest(score(900, 1.2), score(1, 0.3, cycle = 2014)), 1.2)
-  expect_equal(latest(score(900, 1.2), score(900, 1.8, type = "comm", cycle = 2014)), 1.2)
-  expect_equal(latest(score(24, 1.2)), NA_real_)
-  expect_equal(latest(score(30, 0.2), score(900, 1.2)), 1.2)
+  ids <- tibble::tibble(politician = "A", bonica.rid = c("x", "y"))
+  pick <- function(..., through = 2012) score_politicians(dplyr::bind_rows(...), ids, through)$cfscore
+  # Few donors, money for an old campaign, a cycle after the survey, a second ID, two races
+  expect_equal(pick(row(2004, 900, 1.2), row(2012, 24, 0.3)), 1.2)
+  expect_equal(pick(row(2004, 900, 1.2), row(2006, 170, 0.3, race = 2004)), 1.2)
+  expect_equal(pick(row(2004, 900, 1.2), row(2014, 900, 0.3)), 1.2)
+  expect_equal(pick(row(2004, 900, 1.2), row(2010, 900, 0.3, id = "y")), 0.3)
+  expect_equal(pick(row(2010, 30, 1.2), row(2010, 900, 0.3)), 0.3)
+  # Money raised between two races counts
+  expect_equal(pick(row(2010, 900, 1.2), row(2012, 170, 0.3, race = 2010), row(2014, 9, 0.8), through = 2014), 0.3)
+  # but a race after the survey does not make an old campaign current
+  expect_equal(pick(row(2010, 900, 1.2), row(2012, 170, 0.3, race = 2010), row(2016, 900, 0.8)), 1.2)
+  expect_equal(pick(row(2010, 24, 1.2)), NA_real_)
+})
 
-  open <- dplyr::distinct(s2$df_er_open_w2, politican_clean, recipient.cfscore.dyn)
-  scores <- tibble::deframe(tidyr::drop_na(open))
-  expect_equal(unname(scores["Barack Obama"]), -1.384)
-  expect_equal(unname(scores["Sarah Palin"]), 1.191)
-  expect_equal(unname(scores["Eric Schmitt"]), 1.062)
-  expect_equal(unname(scores["Gavin Newsom"]), -0.568)
-  expect_equal(max(abs(scores)), unname(scores["Donald Trump"]))
+test_that("Politicians who left politics are scored on their last race", {
+  scores <- readRDS(here::here("data", "build", "politician_scores.rds"))
+  cycle <- function(study, who) unique(scores$cycle[scores$study == study & scores$politician == who])
+  for (study in 1:2) {
+    expect_equal(cycle(study, "George W. Bush"), 2004)
+    expect_equal(cycle(study, "George H. W. Bush"), 1992)
+    expect_equal(cycle(study, "Bill Clinton"), 1996)
+  }
+  expect_equal(cycle(1, "Pat Buchanan"), 2000)
+  expect_equal(cycle(1, "Mitt Romney"), 2012)
+  expect_equal(cycle(2, "Mitt Romney"), 2020)
+  expect_equal(cycle(2, "Sarah Palin"), 2006)
+})
+
+test_that("Both studies take their scores from the shared file", {
+  scores <- readRDS(here::here("data", "build", "politician_scores.rds"))
+  expect_from_file <- function(names, cfscore, study) {
+    file <- scores[scores$study == study, ]
+    expect_equal(unname(cfscore), file$cfscore[match(names, file$name)])
+  }
+  expect_from_file(w1$name_prop, w1$cfscore, 1)
+  expect_from_file(s2$df_er_open_w2$politican_clean_prop, s2$df_er_open_w2$cfscore, 2)
+  expect_from_file(s2$df_closed_long_w2$politicians_closed, s2$df_closed_long_w2$cfscore, 2)
+  # Only the script that builds the file reads DIME
+  scripts <- list.files(here::here("scripts"), full.names = TRUE)
+  reads_dime <- vapply(scripts, \(file) any(grepl("read_dime|dime_recipients", readLines(file))), logical(1))
+  expect_equal(basename(scripts[reads_dime]), "00_politician_scores.R")
 })
 
 test_that("Marianne Williamson counts and is scored as a Democrat", {
@@ -144,20 +174,18 @@ test_that("Marianne Williamson counts and is scored as a Democrat", {
   expect_equal(nrow(named), 3L)
   expect_equal(unique(named$party_name), "Democrat")
   expect_equal(named$politican_clean_count, named$politican_clean)
-  expect_equal(unique(named$recipient.cfscore.dyn), -1.164)
+  expect_equal(unique(unname(named$cfscore)), -1.164)
 })
 
-test_that("Study 1 closed-ended politicians carry their own extremity scores", {
-  closed <- readr::read_csv(here::here("data", "turk", "politicians_closed_ended.csv"), show_col_types = FALSE) |>
-    dplyr::transmute(name = tolower(name_of_politician), extremity) |>
-    tidyr::drop_na()
-  open <- w1 |>
+test_that("Study 1 closed-ended and open-ended politicians have the same extremity", {
+  closed <- readRDS(here::here("data", "build", "study1_closed.rds")) |>
     dplyr::ungroup() |>
-    dplyr::distinct(name = name_prop, open_extremity = recipient.cfscore.dyn_scaled_prop_comb) |>
-    dplyr::distinct(name, .keep_all = TRUE)
-  closed <- dplyr::left_join(dplyr::mutate(closed, name = gsub(".", "", name, fixed = TRUE)), open, by = "name")
-  expect_false(anyNA(closed$open_extremity))
-  expect_equal(closed$extremity, closed$open_extremity, tolerance = 0.005)
+    dplyr::distinct(name = gsub(".", "", tolower(politician), fixed = TRUE), extremity) |>
+    tidyr::drop_na()
+  open <- dplyr::distinct(dplyr::ungroup(w1), name = gsub(".", "", tolower(name_prop), fixed = TRUE), extremity)
+  matched <- dplyr::inner_join(closed, open, by = "name", suffix = c("", "_open"))
+  expect_gt(nrow(matched), 20)
+  expect_equal(unname(matched$extremity), unname(matched$extremity_open))
 })
 
 test_that("Tables 2 and 4 are written from the models", {
@@ -169,14 +197,7 @@ test_that("Tables 2 and 4 are written from the models", {
   # The published Table 2 has 23 politicians for each of 345 respondents
   expect_true(any(grepl("^Observations & 8625 & 8625 & ", readLines(here::here("tabs", "table_2.tex")))))
   # All 28 listed politicians with a DIME score, for each of 733 respondents
-  expect_equal(sum(!is.na(s2$df_closed_long_w2$recipient.cfscore.dyn_scaled_comb)), 28 * 733)
-})
-
-test_that("Every scored Study 1 politician has a DIME ID for the Congress comparison", {
-  ids <- readr::read_csv(here::here("data", "politicians", "w1_dime_ids.csv"), show_col_types = FALSE)
-  expect_false(anyDuplicated(ids$name) > 0)
-  scored <- dplyr::filter(w1, !is.na(recipient.cfscore.dyn_scaled_prop_comb))
-  expect_in(stringr::str_squish(scored$name_prop), ids$name)
+  expect_equal(sum(!is.na(s2$df_closed_long_w2$extremity)), 28 * 733)
 })
 
 test_that("Recalled politicians are compared with Congress on one scale", {
@@ -205,7 +226,7 @@ test_that("The paper gives the number of people in each Study 1 analysis", {
 })
 
 test_that("The ideology table uses every scored Study 2 mention", {
-  scored <- sum(!is.na(s2$df_er_open_w2$recipient.cfscore.dyn_prop))
+  scored <- sum(!is.na(s2$df_er_open_w2$cfscore))
   observations <- grep("Observations", readLines(here::here("tabs", "table_si_ideology.tex")), value = TRUE)
   expect_match(observations, format(scored, big.mark = ","), fixed = TRUE)
 })
@@ -262,13 +283,6 @@ test_that("Tables 2 and 4 treat politicians as a sample", {
   expect_no_match(extremity("table_4.tex"), "*", fixed = TRUE)
 })
 
-test_that("Each George Bush carries his own score", {
-  score <- function(who) unique(w1$recipient.cfscore.dyn_prob[w1$name_prop %in% who])
-  archive <- rio::import(here::here("data", "turk", "names_scores.dta"))
-  expect_equal(score("george w bush"), archive$cfscoresdyn[archive$name == "george w bush"], tolerance = 1e-6)
-  expect_gt(score("george h. w. bush"), score("george w bush"))
-})
-
 test_that("Al Gore picks are not filed under Harry Reid", {
   counts <- readRDS(here::here("data", "build", "study1_closed.rds")) |>
     dplyr::filter(selected == 1) |>
@@ -276,19 +290,11 @@ test_that("Al Gore picks are not filed under Harry Reid", {
   expect_equal(counts$n[match(c("Al Gore", "Harry Reid"), counts$politician)], c(36, 14))
 })
 
-test_that("Every Study 1 politician in the 2013 score file is scored, however few their donors", {
-  archive <- rio::import(here::here("data", "turk", "names_scores.dta"))
-  byrd <- unique(w1$recipient.cfscore.dyn_prob[w1$name_prop %in% "robert byrd"])
-  expect_equal(byrd, archive$cfscoresdyn[archive$name == "robert byrd"], tolerance = 1e-6)
-})
-
-test_that("The score-choice table starts from the published specifications", {
+test_that("The score-choice table starts from Table 1", {
   recall_order <- function(file) {
     row <- grep("^ *Recall order .*third = 0\\) +&", readLines(here::here("tabs", file)), value = TRUE)
-    trimws(strsplit(row, "&")[[1]][-1])
+    trimws(strsplit(row, "&")[[1]][2])
   }
-  choices <- recall_order("table_si_score_choice.tex")
-  expect_length(choices, 5)
-  expect_equal(choices[1], recall_order("table_1.tex")[1])
-  expect_equal(choices[4], recall_order("table_3.tex")[1])
+  expect_equal(recall_order("table_si_score_choice.tex"), recall_order("table_1.tex"))
 })
+

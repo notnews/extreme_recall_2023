@@ -1,11 +1,14 @@
-.PHONY: analysis study1 study2 si congress media test
+.PHONY: analysis scores study1 study2 si congress media test
 
-analysis: study1 study2 si congress media
+analysis: scores study1 study2 si congress media
 
-study1:
+scores:
+	Rscript scripts/00_politician_scores.R
+
+study1: scores
 	Rscript scripts/01_results_w1.R
 
-study2:
+study2: scores
 	Rscript scripts/02_results_w2.R
 
 si: study1 study2

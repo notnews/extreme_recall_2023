@@ -8,6 +8,7 @@ library("scales")
 library("lmerTest")
 library("broom.mixed")
 
+source(here::here("R", "dime.R"))
 source(here::here("R", "tables.R"))
 source(here::here("R", "figures.R"))
 
@@ -15,75 +16,21 @@ source(here::here("R", "figures.R"))
 source("scripts/00_survey_df_clean.R")
 
 ## Data
-list_bonica <- c(
-  # Republicans
-  "cand625nominee", "cand3331", "cand3334nominee", "cand105110", "cand584", "cand144919", 
-  "cand992", "cand110286", "cand1403", "cand418", "cand108459", "cand837", 
-  "cand100270nominee", "cand1573",
-  # Democrats
-  "cand221nominee", "cand3333nominee", "cand1572nominee", "cand760", 
-  "cand3335nominee", "cand158985", "cand159005", "cand1235", "cand140679",
-  "cand1616", "cand744", "cand146299", "cand1600", "cand41775",
-  # open
-  "cand3335nominee", "cand221nominee", "cand100270nominee", "cand166080", 
-  "cand545", "cand132239", "cand31555" ,"cand137524", "cand584", "cand158985", 
-  "cand968", "cand41326", "cand1572nominee", "cand1607", "cand3333nominee",
-  "cand3334nominee", "cand3331", "cand105110", "cand108459", "cand837", 
-  "cand82171","cand625nominee", "cand1235", "cand760", "cand606", "cand1316",
-  "cand402", "cand159005", "cand159034", "cand159337", "cand27254", "cand98927", "cand1600", "cand335", "cand68896224", "cand3330", 
-  "cand1023", "cand23468", "cand153422","cand1583", "cand151850", "cand130816", 
-  "cand75201", "cand141779", "cand1161", "cand110286","cand583nominee", "cand159281", 
-  "cand1002", "cand149269", "cand140679", "cand137716", "cand1403", "cand159285",
-  "cand141152", "cand50384", "cand144919", "cand1608", "cand61168", "cand142635",
-  "cand180820", "cand1603", "cand418", "cand175167", "cand607", "cand909", 
-  "cand188224", "cand69030231", "cand50421", "cand47166", "cand1119", "cand5364", "cand147768", 
-  "cand190976", "cand142740", "cand197013", "cand43832", "cand140557", "cand100450",
-  "cand10nominee", "cand160447", "cand616", "cand143041", "cand1312", "cand145542",
-  "cand104638", "cand1635", "cand1588", "cand1592", "cand303", "cand143308", 
-  "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
-  "cand68893433", "cand68896317", "cand189537", "cand137082",
-  "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee",
-  "cand98958", "cand69038887", "cand168170", "cand80",
-  "cand154478", "cand131015", "cand150625", "cand85184", "cand134890", "cand43291")
-
 df_er_open_w2 <-
   df_er_open_w2 |> 
   ungroup() |> 
   # politican_clean_count is missing when the politician belongs to the other
   # party, so none of the scores should count.
-  mutate(across(c(recipient.cfscore.dyn, recipient.cfscore.dyn_prop,
-                  recipient.cfscore.dyn_moderate, recipient.cfscore.dyn_extreme),
-                \(score) if_else(is.na(politican_clean_count), NA, score)),
-         recipient.cfscore.dyn_scaled1 = ifelse(party_open_q == "Democrat", recipient.cfscore.dyn, NA),
-         recipient.cfscore.dyn_scaled2 = ifelse(party_open_q == "Republican", recipient.cfscore.dyn, NA),
-         recipient.cfscore.dyn_scaled_comb = coalesce(abs(recipient.cfscore.dyn_scaled1),recipient.cfscore.dyn_scaled2),
-         recipient.cfscore.dyn_scaled_comb = rescale(recipient.cfscore.dyn_scaled_comb),
-         recipient.cfscore.dyn_scaled1 = rescale(abs(recipient.cfscore.dyn_scaled1)),
-         recipient.cfscore.dyn_scaled2 = rescale(recipient.cfscore.dyn_scaled2),
-         recipient.cfscore.dyn_scaled = coalesce(recipient.cfscore.dyn_scaled1,recipient.cfscore.dyn_scaled2),
-         recipient.cfscore.dyn_scaled_prop_1 = ifelse(party_open_q == "Democrat", recipient.cfscore.dyn_prop, NA),
-         recipient.cfscore.dyn_scaled_prop_2 = ifelse(party_open_q == "Republican", recipient.cfscore.dyn_prop, NA),
-         recipient.cfscore.dyn_scaled_moderate_1 = ifelse(party_open_q == "Democrat", recipient.cfscore.dyn_moderate, NA),
-         recipient.cfscore.dyn_scaled_moderate_2 = ifelse(party_open_q == "Republican", recipient.cfscore.dyn_moderate, NA),
-         recipient.cfscore.dyn_scaled_extreme_1 = ifelse(party_open_q == "Democrat", recipient.cfscore.dyn_extreme, NA),
-         recipient.cfscore.dyn_scaled_extreme_2 = ifelse(party_open_q == "Republican", recipient.cfscore.dyn_extreme, NA),
-         recipient.cfscore.dyn_scaled_prop_comb = coalesce(abs(recipient.cfscore.dyn_scaled_prop_1), recipient.cfscore.dyn_scaled_prop_2),
-         recipient.cfscore.dyn_scaled_prop_comb = rescale(recipient.cfscore.dyn_scaled_prop_comb),
-         recipient.cfscore.dyn_scaled_extreme_comb = coalesce(abs(recipient.cfscore.dyn_scaled_extreme_1), recipient.cfscore.dyn_scaled_extreme_2),
-         recipient.cfscore.dyn_scaled_extreme_comb = rescale(recipient.cfscore.dyn_scaled_extreme_comb),
-         recipient.cfscore.dyn_scaled_moderate_comb = coalesce(abs(recipient.cfscore.dyn_scaled_moderate_1), recipient.cfscore.dyn_scaled_moderate_2),
-         recipient.cfscore.dyn_scaled_moderate_comb = rescale(recipient.cfscore.dyn_scaled_moderate_comb),
+  mutate(across(c(politican_clean_prop, politican_clean_moderate, politican_clean_extreme),
+                \(name) if_else(is.na(politican_clean_count), NA, name)),
+         cfscore = cfscores[politican_clean_prop],
+         extremity = scale_extremity(cfscore, party_open_q),
+         extremity_moderate = scale_extremity(cfscores[politican_clean_moderate], party_open_q),
+         extremity_extreme = scale_extremity(cfscores[politican_clean_extreme], party_open_q),
          # First named = 1, third = 0
          number_inverse = (3 - number) / 2) |>
-  dplyr::select(-c(recipient.cfscore.dyn_scaled1, recipient.cfscore.dyn_scaled2)) |>
   ungroup()
 
-
-df_polinfo <-
-  latest_dime_scores(dime, list_bonica) |>
-  dplyr::select(cycle, fecyear, bonica.rid, state, seat, cand.gender,
-                recipient.cfscore.dyn, dwdime, dwnom1, dwnom2, ICPSR, ICPSR2,
-                Cand.ID, FEC.ID, NID, party.orig, party_name)
 
 df_attributes <- read_excel("data/politicians/politicians_attributes.xlsx") |> 
   drop_na(bonica.rid) |> 
@@ -93,53 +40,32 @@ df_attributes <- read_excel("data/politicians/politicians_attributes.xlsx") |>
     # Hispanic politicians count as non-white, as in the shares for Congress
     race_ethnicity = if_else(name == "Ted Cruz", "NW", race_ethnicity)
   ) |>
-  dplyr::select(-c(party, name, executive, state, gender))
+  dplyr::select(name, race_ethnicity, recency, most_recent_office)
 
 df_selected <- 
   df_er_closed |> 
-  ungroup() |> 
-  dplyr::select(bonica.rid, ResponseId) |> 
-  drop_na(bonica.rid) |> 
-  mutate(selected = 1)
+  drop_na(politicians_closed) |> 
+  transmute(politicians_closed, ResponseId, selected = 1)
 
-
-df_id <- 
-  df_er_closed |> 
-  ungroup() |> 
-  dplyr::select(ResponseId) |> 
-  drop_na() |> 
-  distinct()
-
+# Listed politicians with a score, which leaves out Kennedy and Nixon
 df_long <-
   df_er_closed |> 
-  mutate(bonica.rid = ifelse(bonica.rid == "", NA, bonica.rid)) |> 
-  dplyr::select(politicians_closed, bonica.rid) |> 
-  drop_na() |> 
-  distinct() 
+  drop_na(cfscore) |> 
+  mutate(party_name = if_else(party == "dem", "Democrat", "Republican")) |>
+  distinct(politicians_closed, party_name, seat, cand.gender, cfscore) |>
+  mutate(extremity = scale_extremity(cfscore, party_name),
+         cand.gender = if_else(politicians_closed == "Greg Abbott", "M", cand.gender))
 
 df_closed_long_w2 <- 
-  crossing(df_long, df_id) |> 
-  left_join(df_selected) |> 
+  crossing(df_long, distinct(df_er_closed, ResponseId)) |> 
+  left_join(df_selected, by = c("politicians_closed", "ResponseId")) |> 
   mutate(selected = replace_na(selected, 0)) |> 
-  left_join(df_polinfo) |> 
-  mutate(executive = ifelse(seat %in% c("state:governor", "federal:president"), 1, 0),
-         party_name = replace_na(party_name, "Republican"),
-         recipient.cfscore.dyn_scaled1 = ifelse(party_name == "Democrat", recipient.cfscore.dyn, NA),
-         recipient.cfscore.dyn_scaled2 = ifelse(party_name == "Republican", recipient.cfscore.dyn, NA),
-         recipient.cfscore.dyn_scaled_comb = coalesce(abs(recipient.cfscore.dyn_scaled1),recipient.cfscore.dyn_scaled2),
-         recipient.cfscore.dyn_scaled_comb = rescale(recipient.cfscore.dyn_scaled_comb),
-         recipient.cfscore.dyn_scaled1 = rescale(abs(recipient.cfscore.dyn_scaled1)),
-         recipient.cfscore.dyn_scaled2 = rescale(recipient.cfscore.dyn_scaled2),
-         recipient.cfscore.dyn_scaled = coalesce(recipient.cfscore.dyn_scaled1,recipient.cfscore.dyn_scaled2),
-         cand.gender = ifelse(politicians_closed == "Greg Abbott", "M",cand.gender ))|> 
-  dplyr::select(-c(recipient.cfscore.dyn_scaled1,recipient.cfscore.dyn_scaled2)) |> 
-  ungroup() |> 
-  left_join(df_attributes) |> 
+  left_join(df_attributes, by = c(politicians_closed = "name")) |> 
   left_join(df_er_participants) |> 
   mutate(most_recent_office_f = as.factor(most_recent_office),
          most_recent_office_f = relevel(most_recent_office_f, ref = "president"))
 
-rm(df_long, df_id, df_selected, list_bonica, df_polinfo, df_attributes)
+rm(df_long, df_selected, df_attributes)
 
 saveRDS(
   list(
@@ -191,8 +117,8 @@ ggsave(here::here("figs", "recalled_politicians_w2.pdf"), plot_mentions(top_ment
 ggsave(here::here("figs", "recalled_politicians_all_w2.pdf"), plot_mentions(mention_shares), width = 9, height = 11)
 
 ## Table 3
-lm_tab3_1 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
-lm_tab3_2 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse*party_open_q, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
+lm_tab3_1 <- feols(extremity ~ number_inverse, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
+lm_tab3_2 <- feols(extremity ~ number_inverse*party_open_q, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
 
 dir.create(here::here("tabs"), recursive = TRUE, showWarnings = FALSE)
 etable(
@@ -201,7 +127,7 @@ etable(
   tex = TRUE,
   replace = TRUE,
   dict = c(
-    recipient.cfscore.dyn_scaled_prop_comb = "Ideological extremity",
+    extremity = "Ideological extremity",
     number_inverse = "Recall order (first = 1, third = 0)",
     party_open_qRepublican = "Republican"
   ),
@@ -213,7 +139,7 @@ print(etable(lm_tab3_1, lm_tab3_2))
 # The gap with uncertainty over politicians too, and without the most-named one
 print(etable(
   lm_tab3_1,
-  feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = filter(df_er_open_w2, politican_clean_prop != "Donald Trump")),
+  feols(extremity ~ number_inverse, data = filter(df_er_open_w2, politican_clean_prop != "Donald Trump")),
   cluster = ~ ResponseId + politican_clean_prop
 ))
 
@@ -221,22 +147,22 @@ print(etable(
 fig_6 <- df_er_open_w2 |>
   transmute(
     ResponseId,
-    extremity = recipient.cfscore.dyn_scaled_prop_comb,
+    extremity = extremity,
     party = party_open_q,
     partisan
   ) |>
-  plot_partisanship(center = 0.8)
+  plot_partisanship()
 ggsave(here::here("figs", "partisanship_w2.pdf"), fig_6, width = 6, height = 5)
 
 ## Table 4
-lm_tab4_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1 | ResponseId) + (1 | politicians_closed), data = df_closed_long_w2)
-lm_tab4_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race_ethnicity + recency + cand.gender + most_recent_office_f + (1 | ResponseId) + (1 | politicians_closed), data = df_closed_long_w2)
+lm_tab4_1 <- lmer(selected ~ extremity + (1 | ResponseId) + (1 | politicians_closed), data = df_closed_long_w2)
+lm_tab4_2 <- lmer(selected ~ extremity + race_ethnicity + recency + cand.gender + most_recent_office_f + (1 | ResponseId) + (1 | politicians_closed), data = df_closed_long_w2)
 
 save_closed_ended_table(
   list(lm_tab4_1, lm_tab4_2),
   c(
     "(Intercept)" = "Intercept",
-    "recipient.cfscore.dyn_scaled_comb" = "Extremity",
+    "extremity" = "Extremity",
     "recencyrecent" = "Contemporaneous",
     "most_recent_office_fvice president" = "Vice president",
     "most_recent_office_fsec. of state" = "Secretary of state (Hillary Clinton)",

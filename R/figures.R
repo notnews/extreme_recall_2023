@@ -22,8 +22,9 @@ plot_mentions <- function(shares) {
 
 # Figures 3 and 6: predicted extremity of recalled politicians, by the party of
 # the politician and of the respondent, with 95% intervals clustered by
-# respondent. `center` is the middle of a y-axis covering a quarter of the scale.
-plot_partisanship <- function(data, center) {
+# respondent. The y-axis covers a quarter of the scale in both, centered on the
+# estimates.
+plot_partisanship <- function(data) {
   model <- fixest::feols(extremity ~ party * partisan, data = data, cluster = ~ResponseId)
   cells <- tidyr::expand_grid(
     party = c("Democrat", "Republican"),
@@ -31,13 +32,15 @@ plot_partisanship <- function(data, center) {
   )
   predicted <- dplyr::bind_cols(cells, predict(model, newdata = cells, interval = "confidence"))
   print(predicted)
+  y_axis <- mean(range(predicted$ci_low, predicted$ci_high)) + c(-0.125, 0.125)
+  stopifnot(predicted$ci_low >= y_axis[1], predicted$ci_high <= y_axis[2])
 
   ggplot2::ggplot(predicted, ggplot2::aes(party, fit, color = partisan)) +
     ggplot2::geom_pointrange(
       ggplot2::aes(ymin = ci_low, ymax = ci_high),
       position = ggplot2::position_dodge(width = 0.1)
     ) +
-    ggplot2::coord_cartesian(ylim = center + c(-0.125, 0.125)) +
+    ggplot2::coord_cartesian(ylim = y_axis) +
     ggplot2::scale_color_manual(values = c(Democrat = "blue", Republican = "red")) +
     ggplot2::labs(
       x = "Political party of the politician",
