@@ -106,7 +106,7 @@ print(tab_si_1_1)
 # Table SI 2.2: Summary statistics of scaled ideology of recalled politicians
 tab_si_2_2 <- bind_rows(
   df_w1_complete |>
-    summarise(
+    summarize(
       study = "Study 1 (MTurk)",
       n = sum(!is.na(recipient.cfscore.dyn_scaled_prop_comb)),
       mean_prop = mean(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),
@@ -116,7 +116,7 @@ tab_si_2_2 <- bind_rows(
     ) |>
     filter(!is.na(party_name)),
   df_er_open_w2 |>
-    summarise(
+    summarize(
       study = "Study 2 (Lucid)",
       n = sum(!is.na(recipient.cfscore.dyn_scaled_prop_comb)),
       mean_prop = mean(recipient.cfscore.dyn_scaled_prop_comb, na.rm = TRUE),

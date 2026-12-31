@@ -153,7 +153,10 @@ df_w1_complete <-
       sample(c("w", "hw"), size = n(), replace = TRUE, prob = c(0.758, 0.242)),
       NA_character_
     ),
+    # `name` is missing when the politician belongs to the other party. Keep it
+    # missing, or the raw text below would score a Clinton as a Republican.
     name_extreme = case_when(
+      is.na(name) ~ NA_character_,
       politician_as_entered %in% clinton ~ "hillary clinton",
       politician_as_entered %in% bill ~ "bill clinton",
       politician_as_entered %in% hillary ~ "hillary clinton",
@@ -163,6 +166,7 @@ df_w1_complete <-
       .default = name
     ),
     name_moderate = case_when(
+      is.na(name) ~ NA_character_,
       politician_as_entered %in% clinton ~ "bill clinton",
       politician_as_entered %in% bill ~ "bill clinton",
       politician_as_entered %in% hillary ~ "hillary clinton",
@@ -172,6 +176,7 @@ df_w1_complete <-
       .default = name
     ),
     name_prop = case_when(
+      is.na(name) ~ NA_character_,
       clinton_assign == "bill" ~ "bill clinton",
       clinton_assign == "hillary" ~ "hillary clinton",
       politician_as_entered %in% bill ~ "bill clinton",
