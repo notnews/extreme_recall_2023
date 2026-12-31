@@ -4,7 +4,7 @@ Replication materials for Gaurav Sood and Daniel Weitzel, *Extreme Recall: Which
 
 ## Main findings
 
-When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.17 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale.
+When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.17 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale. In both studies and both parties, recalled politicians are more extreme on average than the party's members of Congress ([tabs/table_si_congress.tex](tabs/table_si_congress.tex)).
 
 In Study 1 (MTurk; 959 Democratic and 920 Republican open-ended mentions with dynamic DIME CFscores), Barack Obama accounts for 31.1% of Democratic mentions, while John Boehner (14.5%) and George W. Bush (13.6%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.493 for Democratic mentions and 0.537 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
 
@@ -27,8 +27,9 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 | `scripts/01_results_w1.R` | Study 1 main-text estimates and figures |
 | `scripts/02_results_w2.R` | Study 2 main-text estimates and figures |
 | `scripts/03_si.R` | Supporting Information figures and tables |
+| `scripts/04_congress.R` | Compare recalled politicians with their party in Congress |
 | `figs/` | Rendered figures |
-| `tabs/` | Generated LaTeX table fragments (`table_1.tex` to `table_4.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`) |
+| `tabs/` | Generated LaTeX table fragments (`table_1.tex` to `table_4.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`, `table_si_congress.tex`) |
 | `tests/testthat/` | Regression tests for coding and scaling invariants |
 | `ms/` | Manuscript (`ms/recall.pdf`) |
 | `admin/` | IRB protocols |
@@ -38,7 +39,7 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 From the repository root with R (>= 4.3) and the packages in [DESCRIPTION](DESCRIPTION):
 
 ```sh
-make analysis   # run Study 1, Study 2, and SI scripts
+make analysis   # run Study 1, Study 2, SI, and Congress scripts
 make test       # run analysis and testthat regression suite
 ```
 

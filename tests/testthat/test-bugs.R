@@ -169,3 +169,18 @@ test_that("Tables 2 and 4 are written from the models", {
   # All 28 listed politicians with a DIME score, for each of 733 respondents
   expect_equal(sum(!is.na(s2$df_closed_long_w2$recipient.cfscore.dyn_scaled_comb)), 28 * 733)
 })
+
+test_that("Every scored Study 1 politician has a DIME ID for the Congress comparison", {
+  ids <- readr::read_csv(here::here("data", "politicians", "w1_dime_ids.csv"), show_col_types = FALSE)
+  expect_false(anyDuplicated(ids$name) > 0)
+  scored <- dplyr::filter(w1, !is.na(recipient.cfscore.dyn_scaled_prop_comb))
+  expect_setequal(stringr::str_squish(scored$name_prop), ids$name)
+})
+
+test_that("Recalled politicians are compared with Congress on one scale", {
+  rows <- grep("^Study", readLines(here::here("tabs", "table_si_congress.tex")), value = TRUE)
+  cells <- do.call(rbind, strsplit(sub("\\\\\\\\$", "", rows[-1]), " & "))
+  means <- tapply(as.numeric(cells[, 5]), list(paste(cells[, 1], cells[, 2]), cells[, 3]), identity)
+  expect_equal(dim(means), c(4L, 2L))
+  expect_true(all(means[, "Recalled politicians (mentions)"] > means[, "Members of Congress"]))
+})

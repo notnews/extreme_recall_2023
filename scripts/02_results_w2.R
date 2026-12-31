@@ -256,24 +256,6 @@ figure_1_rep <-
 
 fig_4_w2 <- figure_1_dem + figure_1_rep + plot_annotation(tag_levels = "A")
 
-## Figure 5
-mean(df_er_open_w2$recipient.cfscore.dyn_scaled_prop_comb[df_er_open_w2$party_open_q == 'Democrat'], na.rm = TRUE)
-mean(df_er_open_w2$recipient.cfscore.dyn_scaled_prop_comb[df_er_open_w2$party_open_q == 'Republican'], na.rm = TRUE)
-
-ggplot(df_er_open_w2, aes(x = recipient.cfscore.dyn_scaled_prop_comb)) +
-  #geom_histogram(aes(x = recipient.cfscore.dyn_scaled_comb, fill = party_open_q, alpha = 0.8)) + 
-  geom_histogram(data=subset(df_er_open_w2,party_open_q == 'Democrat'),fill = "blue", alpha = 0.5) +
-  geom_histogram(data=subset(df_er_open_w2,party_open_q == 'Republican'),fill = "red", alpha = 0.5) +
-  # geom_histogram(aes(x = dwnom2), fill = "blue") + 
-  theme_bw()+
-  labs(#title = "CF Score Distribution",
-    #subtitle = "Political parties are scaled on shared min and max",
-    x = "Extremity", y = "Count", fill = "Party")  +
-  theme(legend.position = "none") +
-  geom_vline(xintercept = 0.80, linetype = "dashed", color = "blue") +
-  geom_vline(xintercept = 0.85, linetype = "dashed", color = "red") 
-## export as w2_scaled_extremity_distribution 1996x1246
-
 ## Table 3
 lm_tab3_1 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
 lm_tab3_2 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse*party_open_q, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
