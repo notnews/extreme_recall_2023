@@ -9,6 +9,8 @@ library("scales")
 library("lme4")
 library("broom.mixed")
 
+source(here::here("R", "tables.R"))
+
 # Source the data file
 source("scripts/00_survey_df_clean.R")
 
@@ -300,6 +302,24 @@ print(etable(lm_fig_6))
 lm_tab4_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1 | ResponseId), data = df_closed_long_w2)
 lm_tab4_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race_ethnicity + recency + cand.gender + most_recent_office_f + (1 | ResponseId), data = df_closed_long_w2)
 
+save_closed_ended_table(
+  list(lm_tab4_1, lm_tab4_2),
+  c(
+    "(Intercept)" = "Intercept",
+    "recipient.cfscore.dyn_scaled_comb" = "Extremity",
+    "recencyrecent" = "Contemporaneous",
+    "most_recent_office_fvice president" = "Vice president",
+    "most_recent_office_fsec. of state" = "Secretary of state (Hillary Clinton)",
+    "most_recent_office_fhouse" = "House",
+    "most_recent_office_fsenate" = "Senate",
+    "most_recent_office_fgovernor" = "Governor",
+    "race_ethnicityW" = "Race: White",
+    "cand.genderM" = "Gender: Male"
+  ),
+  title = "Predicting what kinds of politicians are selected in closed-ended questions (Study 2)",
+  label = "table:closed_biases",
+  file = here::here("tabs", "table_4.tex")
+)
 print(bind_rows(
   mutate(tidy(lm_tab4_1, effects = "fixed"), model = "Model 1"),
   mutate(tidy(lm_tab4_2, effects = "fixed"), model = "Model 2")

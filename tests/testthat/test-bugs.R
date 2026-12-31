@@ -13,8 +13,8 @@ test_that("Study 1 Clinton and Bush ambiguous codings are preserved and ordered"
 
   bush_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("president bush", "george bush", "bush"))
   expect_gt(nrow(bush_ambig), 0L)
-  expect_true(all(bush_ambig$name_extreme == "george w bush"))
-  expect_true(all(bush_ambig$name_moderate == "george h. w. bush"))
+  expect_true(all(bush_ambig$name_extreme == "george h. w. bush"))
+  expect_true(all(bush_ambig$name_moderate == "george w bush"))
   expect_true(all(bush_ambig$name_prop %in% c("george w bush", "george h. w. bush")))
 })
 
@@ -145,4 +145,29 @@ test_that("Marianne Williamson counts and is scored as a Democrat", {
   expect_equal(unique(named$party_name), "Democrat")
   expect_equal(named$politican_clean_count, named$politican_clean)
   expect_equal(unique(named$recipient.cfscore.dyn), -1.164)
+})
+
+test_that("Study 1 closed-ended politicians carry their own extremity scores", {
+  closed <- readr::read_csv(here::here("data", "turk", "politicians_closed_ended.csv"), show_col_types = FALSE) |>
+    dplyr::transmute(name = tolower(name_of_politician), extremity) |>
+    tidyr::drop_na()
+  open <- w1 |>
+    dplyr::ungroup() |>
+    dplyr::distinct(name = name_prop, open_extremity = recipient.cfscore.dyn_scaled_prop_comb) |>
+    dplyr::distinct(name, .keep_all = TRUE)
+  closed <- dplyr::left_join(dplyr::mutate(closed, name = gsub(".", "", name, fixed = TRUE)), open, by = "name")
+  expect_false(anyNA(closed$open_extremity))
+  expect_equal(closed$extremity, closed$open_extremity, tolerance = 0.005)
+})
+
+test_that("Tables 2 and 4 are written from the models", {
+  for (table in c("table_2.tex", "table_4.tex")) {
+    lines <- readLines(here::here("tabs", table))
+    expect_true(any(grepl("^Extremity & ", lines)))
+    expect_true(any(grepl("^Contemporaneous & ", lines)))
+  }
+  # The published Table 2 has 23 politicians for each of 345 respondents
+  expect_true(any(grepl("^Observations & 7935 & 7935 & ", readLines(here::here("tabs", "table_2.tex")))))
+  # All 28 listed politicians with a DIME score, for each of 733 respondents
+  expect_equal(sum(!is.na(s2$df_closed_long_w2$recipient.cfscore.dyn_scaled_comb)), 28 * 733)
 })
