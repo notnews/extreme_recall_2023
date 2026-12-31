@@ -195,3 +195,11 @@ test_that("Roosevelts are told apart by first name, or by the party asked about"
   expect_equal(roosevelt$politican_clean, ifelse(franklin, "Franklin D. Roosevelt", "Theodore Roosevelt"))
   expect_equal(roosevelt$party_name, ifelse(franklin, "Democrat", "Republican"))
 })
+
+test_that("The paper gives the number of people in each Study 1 analysis", {
+  completed <- rio::import(here::here("data", "turk", "clean_names.dta")) |>
+    dplyr::filter(dem_ex_mc != "", rep_ex_mc != "")
+  text <- paste(readLines(here::here("ms", "main.tex")), collapse = " ")
+  expect_match(text, paste("recruited", dplyr::n_distinct(completed$uniqid), "survey participants"), fixed = TRUE)
+  expect_match(text, paste("open-ended analysis uses", dplyr::n_distinct(w1$ResponseId)), fixed = TRUE)
+})
