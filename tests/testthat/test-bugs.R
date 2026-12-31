@@ -336,3 +336,19 @@ test_that("Ambiguous names are shared out as clear ones are", {
   expect_true(all(shared$extreme[names %in% "either"] == "a"))
   expect_equal(shared$prop[!names %in% "either"], names[!names %in% "either"])
 })
+
+test_that("DW-NOMINATE scores are for the right person and as of the survey", {
+  scores <- readRDS(here::here("data", "build", "politicians.rds"))
+  voteview <- readr::read_csv(here::here("data", "voteview", "HSall_members.csv.gz"), show_col_types = FALSE)
+  score <- \(id) unique(voteview$nominate_dim1[voteview$icpsr == id])
+  dw <- \(politician, study) unique(scores$dwnom1[scores$politician == politician & scores$study == study])
+  # President, not Franklin D. Roosevelt Jr.
+  expect_equal(dw("Franklin D. Roosevelt", 2), score(99899))
+  # A senator last in Study 1, and president by Study 2
+  expect_equal(dw("Joe Biden", 1), score(14101))
+  expect_equal(dw("Joe Biden", 2), score(99913))
+  # His son's record, not his, is in Voteview
+  expect_true(is.na(dw("Adlai Stevenson", 1)))
+  # In the Senate only after Study 1
+  expect_true(is.na(dw("Mitt Romney", 1)))
+})

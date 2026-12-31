@@ -1,6 +1,7 @@
 # 00_politicians.R
 # Gather what we know about every politician, once, for all the analyses: party,
-# gender, race and office, which we coded, and a score from one DIME release.
+# gender, race and office, which we coded, a CFscore from one DIME release, and a
+# DW-NOMINATE score from Voteview.
 # Writes to data/build/:
 #   politicians.rds         one row per study and name, as that study writes it
 #   congress_scores.rds     one row per study and member of Congress
@@ -44,6 +45,25 @@ scores_2013 <- rio::import(here::here("data", "turk", "names_scores.dta")) |>
   inner_join(names_2013, by = "name", relationship = "one-to-one") |>
   transmute(study = 1, politician, cfscore_2013)
 
+# DW-NOMINATE scores (first dimension) from each politician's latest record as of
+# the survey. Voteview gives presidents a second record, scored from their
+# positions on bills, and we use it for anyone who was president last. People who
+# never served in Congress or as president have a row with an empty ID.
+icpsr_ids <- read_politicians("politician_icpsr_ids.csv")
+stopifnot(setequal(icpsr_ids$politician, names$politician))
+last_congress <- c("1" = 113, "2" = 118)
+voteview <- read_csv(here::here("data", "voteview", "HSall_members.csv.gz"), show_col_types = FALSE) |>
+  select(icpsr, congress, chamber, dwnom1 = nominate_dim1) |>
+  inner_join(drop_na(icpsr_ids, icpsr), by = "icpsr", relationship = "many-to-one")
+dw_nominate <- map(last_congress, \(last) {
+  voteview |>
+    filter(congress <= last) |>
+    slice_max(tibble(congress, chamber == "President"), by = politician, with_ties = FALSE) |>
+    select(politician, dwnom1)
+}) |>
+  list_rbind(names_to = "study") |>
+  mutate(study = as.numeric(study))
+
 # `party` is the major party a politician last ran with. `office` is the last
 # elected office they held or had just won, or cabinet department they led.
 # `office` and `recent` are as of each survey. Race was coded for the politicians
@@ -69,6 +89,7 @@ politicians <- map(last_cycle, \(cycle) score_politicians(dime, ids, cycle)) |>
   right_join(names, by = c("study", "politician"), relationship = "one-to-many") |>
   left_join(facts, by = c("study", "politician"), relationship = "many-to-one") |>
   left_join(scores_2013, by = c("study", "politician"), relationship = "many-to-one") |>
+  left_join(dw_nominate, by = c("study", "politician"), relationship = "many-to-one") |>
   relocate(study, name)
 saveRDS(politicians, here::here("data", "build", "politicians.rds"))
 

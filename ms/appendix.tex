@@ -236,3 +236,21 @@ We further investigate this relationship in our Study 2 data with linear regress
 \input{../tabs/table_si_score_choice}
 \caption*{\textit{Note:} Column 1 repeats column 1 of Table~\ref{table:recall_order_w1}. Column 2 uses the scores we collected in 2013 from an earlier release of DIME, which are on a different scale and leave out a few politicians, such as Dick Cheney.}
 \end{table}
+
+\clearpage
+\newpage
+
+\section{Recall order with presidents from before 1979}
+
+DIME starts in 1979, so politicians whose careers ended earlier have no CF-Score, and we leave them out of the main analysis. To see if that matters, we predict their CF-Scores from their DW-NOMINATE scores \citep{voteview2026}. The prediction is a linear regression, separate for each party and study, on the recalled politicians who have both scores. This adds 72 mentions (3.7\%) in Study 1 and 103 (3.2\%) in Study 2. All but four mentions in each study are of presidents who left office before 1979, most often John F. Kennedy, Richard Nixon, and Abraham Lincoln. The difference between being recalled first and last goes from 0.160 to 0.155 in Study 1, and from 0.119 to 0.117 in Study 2.
+
+The filled-in scores are rough. DW-NOMINATE places presidents using the positions they took on bills in Congress, and the estimates depend on which positions are counted \citep{treier2010}. Scores for presidents before Eisenhower often rest on few votes. The table shows whether leaving out these politicians matters. It does not test whether the results hold with DW-NOMINATE in place of the CF-Score.
+
+\begin{table}[ht]
+\centering
+\caption{Recall order and extremity, with missing CF-Scores filled in}
+\label{table:filled_scores}
+\input{../tabs/table_si_filled_scores}
+\caption*{\textit{Note:} Columns 1 and 3 repeat column 1 of Tables~\ref{table:recall_order_w1} and~\ref{table:recall_order}. Columns 2 and 4 add politicians who have a DW-NOMINATE score but no CF-Score.}
+\end{table}
+
