@@ -205,7 +205,7 @@ df_er_open_w2 <-
          politican_clean = ifelse(str_detect(politicians_open_lower, "scalise"), "Steve Scalise", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "ronna"), "Ronna Mcdaniel", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "durbin|durban"), "Richard Durbin", politican_clean),
-         politican_clean = ifelse(str_detect(politicians_open_lower, "rudy guiliani"), "Rudy Guiliani", politican_clean),
+         politican_clean = ifelse(str_detect(politicians_open_lower, "rudy guiliani"), "Rudy Giuliani", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "tulsi gabbard"), "Tulsi Gabbard", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "benjamin franklin"), "Benjamin Franklin", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "katherine clark"), "Katherine Clark", politican_clean),
