@@ -250,3 +250,14 @@ test_that("The media table covers everyone named, and the paper cites its size",
   observations <- grep("Observations", readLines(here::here("tabs", "table_5.tex")), value = TRUE)
   expect_match(observations, as.character(length(named) - 3L), fixed = TRUE)
 })
+
+test_that("Tables 2 and 4 treat politicians as a sample", {
+  extremity <- function(file) {
+    rows <- readLines(here::here("tabs", file))
+    expect_true(any(grepl("^Politicians & ", rows)))
+    grep("^Extremity", rows, value = TRUE)
+  }
+  # With so few politicians, extremity is not distinguishable from zero
+  expect_no_match(extremity("table_2.tex"), "*", fixed = TRUE)
+  expect_no_match(extremity("table_4.tex"), "*", fixed = TRUE)
+})

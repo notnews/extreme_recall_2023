@@ -6,7 +6,7 @@ library("rio")
 library("patchwork")
 library("scales")
 library("fixest")
-library("lme4")
+library("lmerTest")
 library("broom.mixed")
 
 source(here::here("R", "tables.R"))
@@ -392,6 +392,13 @@ etable(
 )
 print(etable(lm_1_1, lm_1_2))
 
+# The gap with uncertainty over politicians too, and without the most-named one
+print(etable(
+  lm_1_1,
+  feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = filter(df_w1_complete, name_prop != "barack obama")),
+  cluster = ~ ResponseId + name_prop
+))
+
 
 # Politicians clearly named under the wrong party. The entries were read by hand,
 # because a cleared name can also be a non-answer or a non-politician.
@@ -462,10 +469,10 @@ names(df_closed_longformat_w1)
 lm_1_null <- lm(selected ~ 1, data = df_closed_longformat_w1)
 print(summary(lm_1_null))
 
-lm_1 <- lmer(selected ~ extremity + (1 | ResponseId), data = df_closed_longformat_w1)
-lm_2 <- lmer(selected ~ extremity + recent + race + gender + most_recent_office_f + (1 | ResponseId), data = df_closed_longformat_w1)
+lm_1 <- lmer(selected ~ extremity + (1 | ResponseId) + (1 | politician), data = df_closed_longformat_w1)
+lm_2 <- lmer(selected ~ extremity + recent + race + gender + most_recent_office_f + (1 | ResponseId) + (1 | politician), data = df_closed_longformat_w1)
 # Kennedy and Roosevelt have no extremity score, so estimate recency without it too
-lm_3 <- lmer(selected ~ recent + race + gender + most_recent_office_f + (1 | ResponseId), data = df_closed_longformat_w1)
+lm_3 <- lmer(selected ~ recent + race + gender + most_recent_office_f + (1 | ResponseId) + (1 | politician), data = df_closed_longformat_w1)
 
 save_closed_ended_table(
   list(lm_1, lm_2, lm_3),

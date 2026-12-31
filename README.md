@@ -4,7 +4,7 @@ Replication materials for Gaurav Sood and Daniel Weitzel, *Extreme Recall: Which
 
 ## Main findings
 
-When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.18 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale. In both studies and both parties, recalled politicians are more extreme on average than the party's members of Congress ([tabs/table_si_congress.tex](tabs/table_si_congress.tex)).
+When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.18 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale. Much of the Study 2 gap is Donald Trump; without him it is 0.02. In both studies and both parties, recalled politicians are more extreme on average than the party's members of Congress ([tabs/table_si_congress.tex](tabs/table_si_congress.tex)).
 
 In Study 1 (MTurk; 957 Democratic and 922 Republican open-ended mentions with dynamic DIME CFscores), Barack Obama accounts for 32.0% of Democratic mentions, while John Boehner (15.4%) and George W. Bush (14.1%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.493 for Democratic mentions and 0.536 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
 
