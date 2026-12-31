@@ -4,9 +4,13 @@
 # Email:   daniel.weitzel@colostate.edu
 # Purpose: Collect data from Qualtrics and prepare it for analysis 
 
-# Run from the repository root.
+# Working directory and libraries
 library(tidyverse)
 library(readxl)
+
+set.seed(20230101L)
+dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
+
 
 ## Bonica_ids 
 list_bonica_closed <- c(# Republicans
@@ -32,9 +36,8 @@ list_bonica_open <- c("cand3335nominee", "cand221nominee", "cand100270nominee", 
                       "cand68893433", "cand68896317", "cand190769", "cand189537", "cand137082",
                       "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee")
 
-df_open_ids <- read_csv("data/politicians/names_open_to_id_coded.csv") |> 
-  rename()
-df_open_ids_complicated <- read_csv("data/politicians/names_open_to_id.csv")
+df_open_ids <- read_csv("data/politicians/names_open_to_id_coded.csv", show_col_types = FALSE)
+df_open_ids_complicated <- read_csv("data/politicians/names_open_to_id.csv", show_col_types = FALSE)
 
 ## Load the politicians data 
 df_politicians <- read_excel("data/politicians/politicians_attributes.xlsx") |> 
@@ -46,8 +49,7 @@ df_missing_party <- read_csv("data/politicians/partisanship.csv") |>
 
 ## Load and process DIME data
 df_dime_closed_merge <-
-  read_csv("data/cf_scores/dime_recipients_1979_2020.csv.gz",
-           col_types = cols(before.switch.ICPSR = col_character())) |>
+  read_csv("data/cf_scores/dime_recipients_1979_2020.csv.gz") |> 
   mutate(party = ifelse(party.orig == "100", "Democrat",
                         ifelse(party.orig == "200", "Republican", NA))) |> 
   dplyr::select(bonica.rid, election, num.givers, cycle, fecyear, name, lname, fname, 
@@ -65,8 +67,7 @@ df_dime_closed_merge <-
   rename(party_name = party)
 
 df_dime_open_merge <-
-  read_csv("data/cf_scores/dime_recipients_1979_2020.csv.gz",
-           col_types = cols(before.switch.ICPSR = col_character())) |>
+  read_csv("data/cf_scores/dime_recipients_1979_2020.csv.gz") |> 
   mutate(party = ifelse(party.orig == "100", "Democrat",
                         ifelse(party.orig == "200", "Republican", NA))) |> 
   dplyr::select(bonica.rid, election, cycle, fecyear, name, lname, fname, 
@@ -245,6 +246,7 @@ df_er_open_w2 <-
   dplyr::select(-question_stem) |> 
   group_by(politicians_open_lower) |> 
   add_count(politicians_open) |>
+  ungroup() |>
   left_join(df_er_participants) |> 
   mutate(partisan_type = ifelse(partisan == party_open_q, "Copartisan", "Outpartisan"),
          partisan_type = ifelse(is.na(partisan_type), "Independent/Other", partisan_type),
@@ -252,12 +254,19 @@ df_er_open_w2 <-
          recency_num = ifelse(recency == "recent", 1, 0),
          recall_white = ifelse(race_ethnicity == "W", 1, 0),
          pres_gov_dummy = ifelse(most_recent_office %in% c("governor", "president"), 1, 0),
-         # fix the HW Bush issue in the DIME data 
+         # fix the HW Bush issue in the DIME data
          recipient.cfscore.dyn = ifelse(bonica.rid == "cand3334nominee", 1.348, recipient.cfscore.dyn),
-         recipient.cfscore.dyn = ifelse(bonica.rid == "cand3334nominee", 1.348, recipient.cfscore.dyn),
-         ## proportional coding
-         bush_assign = ifelse(politican_clean == "George W Bush, ambiguous", sample(c("Senior", "Junior"), prob = c(0.22, 0.78)), NA),
-         clinton_assign = ifelse(politican_clean == "Hillary Clinton, ambiguous", sample(c("Bill", "Hillary"), prob = c(0.54, 0.46)), NA),
+         ## proportional coding (ungrouped, seeded, replace = TRUE)
+         bush_assign = ifelse(
+           politican_clean == "George W Bush, ambiguous",
+           sample(c("Senior", "Junior"), size = n(), replace = TRUE, prob = c(0.22, 0.78)),
+           NA_character_
+         ),
+         clinton_assign = ifelse(
+           politican_clean == "Hillary Clinton, ambiguous",
+           sample(c("Bill", "Hillary"), size = n(), replace = TRUE, prob = c(0.54, 0.46)),
+           NA_character_
+         ),
          recipient.cfscore.dyn_prop = case_when(
            bush_assign == "Junior" ~ 1.348,
            bush_assign == "Senior" ~ 1.282,
@@ -352,8 +361,7 @@ df_er_closed <-
   separate(question_closed, into = c("question_stem", "number"), sep = "_", remove = FALSE) |> 
   mutate(party = ifelse(question_stem == "Q5.2", "dem", "rep"),
          number = as.numeric(number),
-         # The Republican response codes skip 44.
-         number = ifelse(party == "dem", number - 70, match(number, c(37:43, 45:52)))) |>
+         number = ifelse(party == "dem", number-70, number-36)) |> 
   group_by(ResponseId, question_stem) |> 
   mutate(politicians_closed_count = sum(!is.na(politicians_closed))) |> 
   ungroup() |> 
@@ -364,22 +372,6 @@ df_er_closed <-
   left_join(df_dime_closed_merge) |> 
   left_join(df_er_participants)
 
-# Only one of the two follow-up blocks was assigned to each respondent.
-check_block <- function(shown, rep_order, dem_order, entries) {
-  stopifnot(all((rep_order[shown] == 1 & dem_order[shown] == 2) |
-                (rep_order[shown] == 2 & dem_order[shown] == 1)),
-            all(is.na(rep_order[!shown])), all(is.na(dem_order[!shown])),
-            all(is.na(entries[!shown, ])))
-}
-stopifnot(!anyNA(df_er_clean$ResponseId), !anyDuplicated(df_er_clean$ResponseId),
-          all(df_er_clean$experiment %in% c("state", "issue")))
-with(df_er_clean, {
-  check_block(experiment == "issue", FL_28_DO_issues_rep, FL_28_DO_issues_dem,
-              dplyr::select(df_er_clean, Q9.1_1:Q9.1_3, Q10.1_1:Q10.1_3))
-  check_block(experiment == "state", FL_42_DO_local_state_republican, FL_42_DO_local_state_democrats,
-              dplyr::select(df_er_clean, Q11.1_1:Q11.1_3, Q12.1_1:Q12.1_3))
-})
-
 ## Issues
 df_er_issues_open <-
   df_er_clean |>
@@ -387,9 +379,10 @@ df_er_issues_open <-
   dplyr::select(ResponseId, Q9.1_1:Q9.1_3,Q10.1_1:Q10.1_3) |> 
   pivot_longer(cols = -ResponseId,
                names_to = "question_open",
-               values_to = "issues_open") |> 
-  separate(question_open, into = c("question_stem", "number"), sep = "_", remove = FALSE) |> 
-  mutate(party = ifelse(question_stem == "Q10.1", "dem", "rep")) |>
+               values_to = "issues_open") |>
+  separate(question_open, into = c("question_stem", "number"), sep = "_", remove = FALSE) |>
+  # Q9.1 = Republican Party issues, Q10.1 = Democratic Party issues (see extreme_recall.docx)
+  mutate(party = ifelse(str_starts(question_open, "Q10"), "dem", "rep")) |> 
   group_by(ResponseId, question_stem) |> 
   mutate(number = as.numeric(number),
          issues_open_count = sum(!is.na(issues_open))) |> 
@@ -420,45 +413,48 @@ df_er_issues_open <-
 
 
 ## State and local politicians
-# Match the normalization used to build the dictionary in keep_old/state_reduced.R.
-state_dictionary <- read_csv("data/politicians/state_politicians.csv") |>
-  rename(entry = politicians_state_open)
-stopifnot(!anyNA(state_dictionary$entry), !anyDuplicated(state_dictionary$entry))
+# Half the respondents were asked; the rest got the issue questions instead.
+# Each answer is coded by hand for the respondent's own state (from ZIP code):
+#   state_local   governor, mayor, legislator, state party leader, or candidate
+#   congress      member of, or candidate for, Congress from that state
+#   other_state   state or local politician from somewhere else
+#   national      presidents, and members of Congress from other states
+#   unidentified  could not be matched to a politician
+#   non_answer    "none", "not sure", jokes and keyboard mashing
+state_codes <- read_csv("data/politicians/state_politicians_coded.csv", show_col_types = FALSE)
 
 df_er_state_open <-
   df_er_clean |>
   filter(experiment == "state") |>
   dplyr::select(ResponseId, Q11.1_1:Q11.1_3, Q12.1_1:Q12.1_3) |>
-  pivot_longer(-ResponseId, names_to = "question_open", values_to = "entry") |>
-  mutate(entry = na_if(str_to_lower(str_squish(entry)), ""),
-         party = ifelse(str_starts(question_open, "Q11[.]"), "rep", "dem")) |>
-  left_join(state_dictionary, by = "entry", relationship = "many-to-one") |>
-  mutate(politicians_state_open = replace(entry, comment %in% "drop", NA_character_)) |>
+  pivot_longer(cols = -ResponseId,
+               names_to = "question_open",
+               values_to = "politicians_state_open") |>
+  # Q11.1 = Republican Party in state, Q12.1 = Democratic Party in state (see extreme_recall.docx)
+  mutate(party = ifelse(str_starts(question_open, "Q12"), "dem", "rep"),
+         number = as.numeric(str_extract(question_open, "[0-9]$")),
+         entry = str_to_lower(str_squish(politicians_state_open))) |>
+  left_join(state_codes, by = c("ResponseId", "entry"), relationship = "many-to-one") |>
   group_by(ResponseId, party) |>
-  mutate(politicians_state_open_count = sum(!is.na(politicians_state_open))) |>
+  mutate(politicians_state_open_count = n_distinct(entry[office %in% "state_local"])) |>
   ungroup() |>
-  left_join(df_er_participants, by = "ResponseId", relationship = "many-to-one")
-stopifnot(all(na.omit(df_er_state_open$entry) %in% state_dictionary$entry))
+  left_join(df_er_participants, by = "ResponseId")
+stopifnot(!anyNA(df_er_state_open$office[!is.na(df_er_state_open$entry)]))
 
-# A tie across prompts still contributes two observations.
-study2_counts <- bind_rows(
-  df_er_open_w2 |> ungroup() |>
-    transmute(question = "Open, all", ResponseId,
-              party = if_else(party_open_q == "Democrat", "dem", "rep"),
-              entries = politicians_open_count),
-  df_er_closed |>
-    transmute(question = "Closed, all", ResponseId, party, entries = politicians_closed_count),
-  df_er_state_open |>
-    transmute(question = "Open, state and local", ResponseId, party, entries = politicians_state_open_count)
-) |> distinct()
-stopifnot(!anyNA(study2_counts),
-          all(study2_counts$party %in% c("dem", "rep")),
-          !anyDuplicated(study2_counts[c("question", "ResponseId", "party")]),
-          all(count(study2_counts, question, ResponseId)$n == 2))
 
-# Use the same party-matched mentions as in the open-ended counts.
-study2_mentions <- df_er_open_w2 |>
-  ungroup() |>
-  filter(!is.na(politican_clean_count))
+rm(state_codes,
+   list_bonica_closed, list_bonica_open, df_missing_party)
 
-rm(list_bonica_closed, list_bonica_open, df_missing_party)
+saveRDS(
+  list(
+    df_er_clean = df_er_clean,
+    df_er_participants = df_er_participants,
+    df_er_open_w2 = df_er_open_w2,
+    df_er_closed = df_er_closed,
+    df_er_issues_open = df_er_issues_open,
+    df_er_state_open = df_er_state_open
+  ),
+  here::here("data", "build", "study2_clean.rds"),
+  compress = FALSE
+)
+

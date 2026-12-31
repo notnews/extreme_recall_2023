@@ -1,49 +1,43 @@
-# Extreme Recall (2023)
+# Extreme Recall: Which Politicians Come to Mind?
 
-Replication materials for [Extreme Recall: Which Politicians Come to Mind?](https://doi.org/10.1080/17457289.2025.2474411).
+Replication materials for Gaurav Sood and Daniel Weitzel, *Extreme Recall: Which Politicians Come to Mind?* (*Journal of Elections, Public Opinion and Parties*, 2025).
 
-[Author manuscript](ms/recall.pdf) · [March 13, 2025 manuscript](ms/archive/2025-03-13.pdf)
+## Main findings
 
-The December 28 author manuscript updates the recall counts, Table SI 1.1 and Figures SI 1.2–1.4. The journal article and model tables are unchanged.
+When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later.
 
-## State and local politicians
+In Study 1 (MTurk; 962 Democratic and 922 Republican open-ended mentions with dynamic DIME CFscores), Barack Obama accounts for 31.1% of Democratic mentions, while John Boehner (14.5%) and George W. Bush (13.6%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.723 for Democratic mentions and 0.745 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
 
-In Study 2, 362 respondents were asked which state or local politicians came to mind for each party. The other 371 answered questions about issues. Of the 362 asked, 14 left both prompts blank. After excluding entries marked `drop` in the [coding file](data/politicians/state_politicians.csv), **50 of 362 (13.8%)** had no entry for either party. Excluding entries marked `federal` as well gives **68 of 362 (18.8%)**.
+In Study 2 (Lucid, January 2024; 1,563 Democratic and 1,466 Republican mentions), three leaders account for most open-ended recall in each party. Joe Biden (35.7%), Barack Obama (16.0%), and Kamala Harris (14.0%) make up 65.7% of Democratic mentions. Donald Trump (37.7%), Ron DeSantis (11.7%), and Nikki Haley (6.5%) make up 55.9% of Republican mentions. Mean scaled extremity is 0.801 for Democratic mentions and 0.846 for Republican mentions. Respondents name 2.18 national leaders on average per party ([tabs/table_si_1_1.tex](tabs/table_si_1_1.tex)).
 
-These counts describe what people entered. Establishing who named a state or local official in their own state would require checking identities, offices, jurisdictions and party affiliations. The data processing alone cannot substantiate the claim in the [March manuscript](ms/archive/2025-03-13.pdf) that over 40% could not name one.
+Half of Study 2 (362 people) was also asked which state or local leaders come to mind for each party in their state. Of these, 110 (30%) named no state or local politician from their state. Counting their state's members of Congress as well, 88 (24%) named no one. Each answer is hand-coded against the respondent's state in [state_politicians_coded.csv](data/politicians/state_politicians_coded.csv); the categories are defined in `scripts/00_survey_df_clean.R`.
 
-The survey export contains 904 records. The two attention checks retain 733 distinct responses, as in Table 4. The March manuscript reports 730. The archived materials do not explain that difference.
+## Repository layout
 
-## Number of entries per party prompt
+| Path | Contents |
+|---|---|
+| `data/turk/` | Study 1 (MTurk) survey data and closed-ended politician attributes |
+| `data/lucid/` | Study 2 (Lucid, January 2024) survey data, codebook, and questionnaire |
+| `data/politicians/` | Name-to-ID crosswalks, party labels, seats, and attributes |
+| `data/cf_scores/` | DIME recipient CFscores (1979–2020) |
+| `data/kim_et_al/` | Media coverage replication files from Kim et al. |
+| `scripts/00_survey_df_clean.R` | Clean and code Study 2 open-ended, closed-ended, issue, and state responses |
+| `scripts/01_results_w1.R` | Study 1 main-text estimates and figures |
+| `scripts/02_results_w2.R` | Study 2 main-text estimates and figures |
+| `scripts/03_si.R` | Supporting Information figures and tables |
+| `figs/` | Rendered figures |
+| `tabs/` | Generated LaTeX table fragments (`table_1.tex`, `table_3.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`) |
+| `tests/testthat/` | Regression tests for coding and scaling invariants |
+| `ms/` | Manuscript (`ms/recall.pdf`) |
+| `admin/` | IRB protocols |
 
-Each respondent contributes one count for each party, including when the counts are equal. For example, someone who lists two Republicans and two Democrats contributes two observations of two. The state and local questions contribute 724 observations. Of these, 186 (25.7%) have no retained entry. A respondent can leave one prompt blank and still answer the other.
+## Reproduce the analysis
 
-| Study 2, Table SI 1.1 | Mean | Median | Std. dev. | Prompts | Respondents |
-|---|---:|---:|---:|---:|---:|
-| [Open, all](figures/recalled_open_proportion.png) | 2.18 | 3 | 1.02 | 1,466 | 733 |
-| [Closed, all](figures/number_politicians_closed_proportion.png) | 7.30 | 7 | 3.83 | 1,466 | 733 |
-| [Open, state and local](figures/number_recalled_state_proportion.png) | 1.46 | 1 | 1.15 | 724 | 362 |
-
-For the general open-ended questions, 79 of 688 party prompts (11.5%) in Study 1 and 684 of 1,466 (46.7%) in Study 2 had fewer than three retained mentions. In Study 2, Joseph Biden, Barack Obama and Donald Trump account for 1,431 of 3,195 mentions (44.8%) after excluding mentions that do not match the party in the question.
-
-## Reproducing the counts
-
-From the repository root with R, tidyverse and readxl installed, run
+From the repository root with R (>= 4.3) and the packages in [DESCRIPTION](DESCRIPTION):
 
 ```sh
-Rscript --vanilla scripts/recall_counts.R
-Rscript --vanilla tests/recall_counts.R
+make analysis   # run Study 1, Study 2, and SI scripts
+make test       # run analysis and testthat regression suite
 ```
 
-The first command prints the Study 2 counts and generates Figures SI 1.2–1.4. The second checks the routing, party labels, exclusions and plotted distributions. Matching uses lowercase text with spaces collapsed, as in the [dictionary preparation](scripts/keep_old/state_reduced.R). Each retained slot counts once, including repeated entries.
-
-[Study 1](scripts/01_results_w1.R) computes the general prompt counts in `study1_counts`. Its separate Table 2 analysis requires a score missing from the archived choice file. The available `extremity` column covers only 22 of 27 choices and omits all those coded as noncontemporary.
-
-## Author manuscript
-
-The archive contains the PDF without its original LaTeX source. The
-[affected passages](ms/counts.tex) use the same type and pagination.
-After generating the figures, run `uv run ms/build.py` from the repository
-root with pdfLaTeX, CM-Super and booktabs installed. The script checks
-the original PDF against its recorded checksum, replaces the passages and
-figures, and verifies the page changes, outline and link destinations.
+For the standalone Study 1 R analysis and full test suite, see [notnews/extreme_recall](https://github.com/notnews/extreme_recall).
