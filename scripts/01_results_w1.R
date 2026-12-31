@@ -9,6 +9,8 @@ library("fixest")
 library("lme4")
 library("broom.mixed")
 
+source(here::here("R", "tables.R"))
+
 set.seed(20230101L)
 dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
 
@@ -538,9 +540,27 @@ lm_1_null <- lm(selected ~ 1, data = df_closed_longformat_w1)
 print(summary(lm_1_null))
 
 lm_1 <- lmer(selected ~ extremity + (1 | ResponseId), data = df_closed_longformat_w1)
-lm_2 <- lmer(selected ~ extremity + race + gender + most_recent_office_f + (1 | ResponseId), data = df_closed_longformat_w1)
+lm_2 <- lmer(selected ~ extremity + recent + race + gender + most_recent_office_f + (1 | ResponseId), data = df_closed_longformat_w1)
+# Kennedy and Roosevelt have no extremity score, so estimate recency without it too
 lm_3 <- lmer(selected ~ recent + race + gender + most_recent_office_f + (1 | ResponseId), data = df_closed_longformat_w1)
 
+save_closed_ended_table(
+  list(lm_1, lm_2, lm_3),
+  c(
+    "(Intercept)" = "Intercept",
+    "extremity" = "Extremity",
+    "recentrecent" = "Contemporaneous",
+    "most_recent_office_fVice President" = "Vice president",
+    "most_recent_office_fRepresentative" = "House",
+    "most_recent_office_fSenator" = "Senate",
+    "most_recent_office_fGovernor" = "Governor",
+    "racew" = "Race: White",
+    "genderm" = "Gender: Male"
+  ),
+  title = "Predicting what kinds of politicians are selected in closed-ended questions (Study 1)",
+  label = "table:closed_biases_w1",
+  file = here::here("tabs", "table_2.tex")
+)
 print(bind_rows(
   mutate(tidy(lm_1, effects = "fixed"), model = "Model 1"),
   mutate(tidy(lm_2, effects = "fixed"), model = "Model 2"),

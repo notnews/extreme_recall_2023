@@ -9,7 +9,7 @@ Chris Christie,,Governor,0,0,0,Republican,w,m,0.18883032,recent
 Elizabeth Warren,,Senator,0,0,0,Democratic,w,f,1,recent
 Eric Cantor,0.552,Representative,0,0,0,Republican,w,m,0.23451421,recent
 Franklin D. Roosevelt,-0.377,President,1,1,0,Democratic,w,m,,not_recent
-George W. Bush,0.724,President,1,1,0,Republican,w,m,0.44401928,recent
+George W. Bush,0.724,President,1,1,0,Republican,w,m,0.77859346,recent
 Harry Reid,-0.304,Senator,0,0,0,Democratic,w,m,0.0416676,recent
 Hillary Clinton,-0.401,Senator,0,1,0,Democratic,w,f,0.52209057,recent
 Jeb Bush,,Governor,0,0,0,Republican,w,m,0.52526438,recent
@@ -27,7 +27,7 @@ Mitt Romney,,Governor,1,1,0,Republican,w,m,0.70190229,recent
 Nancy Pelosi,-0.53,Representative,0,0,0,Democratic,w,f,0.48362299,recent
 Paul Ryan,0.574,Representative,0,0,1,Republican,w,m,0.57512892,recent
 Rand Paul,0.983,Senator,0,0,0,Republican,w,m,0.85950579,recent
-Ronald Reagan,0.693,President,1,1,0,Republican,w,m,,not_recent
+Ronald Reagan,0.693,President,1,1,0,Republican,w,m,0.56601378,not_recent
 Sarah Palin,,Governor,0,0,1,Republican,w,f,0.38237037,recent
 Susan Collins,0.101,Senator,0,0,0,Republican,w,f,,recent
 Ted Cruz,,Senator,0,0,0,Republican,w,m,0.77829284,recent

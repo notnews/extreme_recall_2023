@@ -1,0 +1,40 @@
+# Shared layout for the two tables on the closed-ended lists (Tables 2 and 4)
+
+options(
+  modelsummary_factory_latex = "kableExtra",
+  modelsummary_format_numeric_latex = "plain"
+)
+
+save_closed_ended_table <- function(models, coef_names, title, label, file) {
+  names(models) <- paste0("(", seq_along(models), ")")
+  respondents <- lapply(models, \(m) as.character(lme4::ngrps(m)[["ResponseId"]]))
+
+  modelsummary::modelsummary(
+    models,
+    output = "latex",
+    booktabs = TRUE,
+    linesep = "",
+    title = paste0(title, "\\label{", label, "}"),
+    effects = "fixed",
+    coef_map = coef_names,
+    estimate = "{estimate}{stars}",
+    stars = c("*" = .05, "**" = .01, "***" = .001),
+    gof_map = data.frame(raw = "nobs", clean = "Observations", fmt = 0),
+    add_rows = data.frame(term = "Respondents", respondents),
+    fmt = 2,
+    escape = FALSE
+  ) |>
+    kableExtra::footnote(
+      general_title = "Note:",
+      general = paste(
+        "Hierarchical linear probability models with random intercepts for respondents.",
+        "The outcome is whether a respondent selected a politician from a given list.",
+        "The reference category for most recent office is president.",
+        "Standard errors in parentheses. *** p < 0.001, ** p < 0.01, * p < 0.05."
+      ),
+      footnote_as_chunk = TRUE,
+      threeparttable = TRUE
+    ) |>
+    as.character() |>
+    writeLines(file)
+}
