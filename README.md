@@ -21,12 +21,8 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 | `data/politicians/` | Name-to-ID crosswalks, party labels, seats, and attributes |
 | `data/cf_scores/` | DIME recipient CFscores (1979–2020) |
 | `data/kim_et_al/` | Media coverage replication files from Kim et al. |
-<<<<<<< HEAD
-| `R/dime.R` | Pick each politician's DIME score: latest race with at least 25 donors, PACs excluded |
-| `R/tables.R` | Shared layout for Tables 2 and 4 |
-=======
 | `R/dime.R` | Pick each politician's DIME score: latest election cycle with at least 25 donors, PACs excluded |
->>>>>>> fix/williamson-party
+| `R/tables.R` | Shared layout for Tables 2 and 4 |
 | `scripts/00_survey_df_clean.R` | Clean and code Study 2 open-ended, closed-ended, issue, and state responses |
 | `scripts/01_results_w1.R` | Study 1 main-text estimates and figures |
 | `scripts/02_results_w2.R` | Study 2 main-text estimates and figures |
