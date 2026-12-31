@@ -5,7 +5,7 @@ library("tidyverse")
 library("readxl")
 library("fixest")
 library("scales")
-library("lme4")
+library("lmerTest")
 library("broom.mixed")
 
 source(here::here("R", "tables.R"))
@@ -203,6 +203,13 @@ etable(
 )
 print(etable(lm_tab3_1, lm_tab3_2))
 
+# The gap with uncertainty over politicians too, and without the most-named one
+print(etable(
+  lm_tab3_1,
+  feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = filter(df_er_open_w2, politican_clean_prop != "Donald Trump")),
+  cluster = ~ ResponseId + politican_clean_prop
+))
+
 ## Figure 6
 fig_6 <- df_er_open_w2 |>
   transmute(
@@ -215,8 +222,8 @@ fig_6 <- df_er_open_w2 |>
 ggsave(here::here("figs", "partisanship_w2.pdf"), fig_6, width = 6, height = 5)
 
 ## Table 4
-lm_tab4_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1 | ResponseId), data = df_closed_long_w2)
-lm_tab4_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race_ethnicity + recency + cand.gender + most_recent_office_f + (1 | ResponseId), data = df_closed_long_w2)
+lm_tab4_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1 | ResponseId) + (1 | politicians_closed), data = df_closed_long_w2)
+lm_tab4_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race_ethnicity + recency + cand.gender + most_recent_office_f + (1 | ResponseId) + (1 | politicians_closed), data = df_closed_long_w2)
 
 save_closed_ended_table(
   list(lm_tab4_1, lm_tab4_2),
