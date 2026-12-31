@@ -138,3 +138,11 @@ test_that("Study 2 scores come from cycles with at least 25 donors, not PACs", {
   expect_equal(unname(scores["Gavin Newsom"]), -0.568)
   expect_equal(max(abs(scores)), unname(scores["Donald Trump"]))
 })
+
+test_that("Marianne Williamson counts and is scored as a Democrat", {
+  named <- dplyr::filter(s2$df_er_open_w2, politican_clean == "Marianne Williamson")
+  expect_equal(nrow(named), 2L)
+  expect_equal(unique(named$party_name), "Democrat")
+  expect_equal(named$politican_clean_count, named$politican_clean)
+  expect_equal(unique(named$recipient.cfscore.dyn), -1.164)
+})
