@@ -128,6 +128,7 @@ test_that("Study 2 scores come from cycles with at least 25 donors, not PACs", {
   expect_equal(latest(score(900, 1.2), score(1, 0.3, cycle = 2014)), 1.2)
   expect_equal(latest(score(900, 1.2), score(900, 1.8, type = "comm", cycle = 2014)), 1.2)
   expect_equal(latest(score(24, 1.2)), NA_real_)
+  expect_equal(latest(score(30, 0.2), score(900, 1.2)), 1.2)
 
   open <- dplyr::distinct(s2$df_er_open_w2, politican_clean, recipient.cfscore.dyn)
   scores <- tibble::deframe(tidyr::drop_na(open))

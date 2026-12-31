@@ -31,8 +31,11 @@ latest_dime_scores <- function(dime, ids, through = 2020) {
       executive = stringr::str_detect(seat, "president|governor")
     ) |>
     # Sanders and Gabbard also have a congressional record for 2020, when they
-    # ran for president
-    dplyr::arrange(dplyr::desc(scored), dplyr::desc(cycle), seat != "federal:president") |>
+    # ran for president. Others with two races in a cycle, such as a state
+    # legislator elected to Congress, take the one with more donors.
+    dplyr::arrange(
+      dplyr::desc(scored), dplyr::desc(cycle), seat != "federal:president", dplyr::desc(num.givers)
+    ) |>
     dplyr::distinct(bonica.rid, .keep_all = TRUE) |>
     dplyr::select(-scored)
 }
