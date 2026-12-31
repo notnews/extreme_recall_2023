@@ -66,7 +66,7 @@
 
 \begin{figure}[!ht]
     \centering
-    \includegraphics[width=1\linewidth]{../figs/old/politicians_dotplot_all_w2.pdf}
+    \includegraphics[width=1\linewidth]{../figs/recalled_politicians_all_w2.pdf}
     \caption{Frequency of politicians in the open-ended questions in Study 2}
     \label{fig:politicians_dotplot_full_wave2}
 \end{figure}
@@ -81,10 +81,10 @@
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.8\linewidth]{../figs/old/open_selected_office_bonica.png}
+    \includegraphics[width=0.8\linewidth]{../figs/recalled_office_w2.pdf}
     \caption{Office of politicians named in open-ended responses in Study 2}
     \label{fig:recalled_office_open}
-    \caption*{\scriptsize Office classification is based on the office listed in Bonica (2023). Offices were added for Jim Danner, Pete Aguilar, Andrew Johnson, and Ross Perot.}
+    \caption*{\scriptsize Office classification is based on the office listed in Bonica (2023). Politicians without a DIME record are left out.}
 \end{figure}
 
 \clearpage
@@ -93,12 +93,18 @@
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.8\linewidth]{../figs/old/gender_named.png}
+    \includegraphics[width=0.8\linewidth]{../figs/recalled_gender_w2.pdf}
     \caption{Gender of politicians named in open-ended responses in Study 2}
     \label{fig:gender_named}
 \end{figure}
 
-\input{../tabs/old/gender}
+\begin{table}[ht]
+\centering
+\caption{Gender effects on selection of politician}
+\label{table:gender_selection}
+\input{../tabs/table_si_gender}
+\caption*{\footnotesize Linear probability model with standard errors clustered by respondent. The outcome is 1 if the recalled politician is female and 0 if male.}
+\end{table}
 
 \clearpage
 \newpage

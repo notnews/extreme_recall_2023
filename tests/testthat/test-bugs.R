@@ -186,3 +186,12 @@ test_that("Recalled politicians are compared with Congress on one scale", {
   expect_equal(dim(means), c(4L, 2L))
   expect_true(all(means[, "Recalled politicians (mentions)"] > means[, "Members of Congress"]))
 })
+
+test_that("Roosevelts are told apart by first name, or by the party asked about", {
+  w2 <- readRDS(here::here("data", "build", "study2_analysis.rds"))$df_er_open_w2
+  roosevelt <- dplyr::filter(w2, grepl("roosevelt", politicians_open_lower))
+  franklin <- grepl("franklin", roosevelt$politicians_open_lower) |
+    (roosevelt$politicians_open_lower == "roosevelt" & roosevelt$party_open_q == "Democrat")
+  expect_equal(roosevelt$politican_clean, ifelse(franklin, "Franklin D. Roosevelt", "Theodore Roosevelt"))
+  expect_equal(roosevelt$party_name, ifelse(franklin, "Democrat", "Republican"))
+})

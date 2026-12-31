@@ -3,7 +3,6 @@
 # Libraries
 library("tidyverse")
 library("readxl")
-library("patchwork")
 library("fixest")
 library("scales")
 library("lme4")
@@ -146,115 +145,57 @@ saveRDS(
 )
 
 
-## Inline Numbers
-## Inline numbers for the manuscript
-df_er_open_w2 |> 
-  ungroup() |> 
-  dplyr::select(politican_clean) |> 
-  drop_na(politican_clean) |> 
-  add_count(politican_clean) |> 
-  distinct() |> 
-  mutate(total = sum(n)) |> 
-  arrange(-total)
+## Who is recalled
+# politican_clean_count leaves out wrong-party answers, as the paper describes
+mentions <- df_er_open_w2 |>
+  filter(!is.na(politican_clean_count)) |>
+  transmute(
+    ResponseId,
+    party = party_name,
+    politician = politican_clean,
+    seat,
+    respondent_gender = gender,
+    politician_gender = case_when(
+      politican_clean %in% c("Janet Mills", "Ronna Mcdaniel", "Maura Healey") ~ "Female",
+      cand.gender == "F" ~ "Female",
+      # DIME has no gender for the rest, all men
+      .default = "Male"
+    ),
+    race_ethnicity
+  )
 
-#(592+260+611)/3296
-# 611/3296
+mention_shares <- mentions |>
+  count(party, politician, sort = TRUE) |>
+  mutate(share = n / sum(n), .by = party)
+print(mention_shares, n = 40)
 
-df_er_open_w2 |> 
-  ungroup() |> 
-  dplyr::select(politican_clean, party_name) |> 
-  filter(party_name %in%  c("Democrat")) |> 
-  drop_na(politican_clean) |> 
-  add_count(politican_clean) |> 
-  distinct() |> 
-  mutate(proportion = n/sum(n)) |> 
-  arrange(-proportion) |> 
-  print(n = 100)
+# Share of all mentions that are of the last three presidents
+print(mean(mentions$politician %in% c("Donald Trump", "Joseph Biden", "Barack Obama")))
 
-#1 Joseph Biden                 Democrat     592     0.357 
-#2 Barack Obama                 Democrat     260     0.157 
-#3 Kamala Harris                Democrat     229     0.138 
-0.357 + 0.157 + 0.138
-# 0.652
-
-df_er_open_w2 |> 
-  ungroup() |> 
-  dplyr::select(politican_clean, party_name) |> 
-  filter(party_name %in%  c("Republican")) |> 
-  drop_na(politican_clean) |> 
-  add_count(politican_clean) |> 
-  distinct() |> 
-  mutate(proportion = n/sum(n)) |> 
-  arrange(-proportion)|> 
-  print(n = 100)
-
-#1 Donald Trump             Republican   611     0.376 
-#2 Ron DeSantis             Republican   185     0.114 
-#3 Nikki Haley              Republican   104     0.064 
-0.376 + 0.114 + 0.064
-# 0.554
-
-
-# Figure 4
-figure_1_dem <-
-  df_er_open_w2 |> 
-  ungroup() |> 
-  dplyr::select(politican_clean, party_name) |> 
-  filter(party_name %in%  c("Democrat")) |> 
-  drop_na(politican_clean) |> 
-  add_count(politican_clean) |> 
-  distinct() |> 
-  mutate(proportion = n/sum(n),
-         politican_clean = ifelse(politican_clean == "Hillary Clinton, ambiguous", "Clinton",
-                                  ifelse(politican_clean == "John F. Kennedy ambiguous", "Kennedy", 
-                                         ifelse(politican_clean == "Alexandria Ocasio Cortez",  "A. Ocasio Cortez", politican_clean))),
-         politican_clean = str_remove_all(politican_clean, ", unambiguous")) |> 
-  #top_n(15) |> 
-  #ggplot(aes(x = reorder(politican_clean, n),fill = party_name)) +
-  ggplot(aes(x = reorder(politican_clean, proportion),y = proportion, color = party_name)) +
-  #geom_bar(aes(y = stat(count / sum(count)))) +
-  geom_point() +
-  coord_flip() +
-  labs(title = "Democratic Party",
-       x = "",
-       y = "Proportion",
-       #caption = "Question: When you think about the Democratic/Republican Party, which political leader(s) first come to mind? Name up to three ..."
-  ) + scale_color_manual(name="Party", 
-                         labels = c("Democrat", "Republican"), 
-                         values = c("Democrat"="blue", "Republican"="#f8766d")) +
-  theme_bw() + 
-  theme(legend.position = "none") +
-  ylim(0,0.4)
-
-figure_1_rep <-
-  df_er_open_w2 |> 
-  ungroup() |> 
-  dplyr::select(politican_clean, party_name) |> 
-  filter(party_name %in%  c("Republican")) |> 
-  drop_na(politican_clean) |> 
-  add_count(politican_clean) |> 
-  distinct() |> 
-  mutate(proportion = n/sum(n),
-         politican_clean = ifelse(politican_clean == "George W Bush, ambiguous", "Bush", politican_clean),
-         politican_clean = str_remove_all(politican_clean, ", unambiguous")) |> 
-  #top_n(15) |> 
-  #ggplot(aes(x = reorder(politican_clean, n),fill = party_name)) +
-  ggplot(aes(x = reorder(politican_clean, proportion),y = proportion, color = party_name)) +
-  #geom_bar(aes(y = stat(count / sum(count)))) +
-  geom_point() +
-  coord_flip() +
-  labs(title = "Republican Party",
-       x = "",
-       y = "Proportion",
-       #caption = "Question: When you think about the Democratic/Republican Party, which political leader(s) first come to mind? Name up to three ..."
-  ) + scale_color_manual(name="Party", 
-                         labels = c("Democrat", "Republican"), 
-                         values = c("Democrat"="blue", "Republican"="#f8766d")) +
-  theme_bw() + 
-  theme(legend.position = "none") +
-  ylim(0,0.4)
-
-fig_4_w2 <- figure_1_dem + figure_1_rep + plot_annotation(tag_levels = "A")
+# Figure 4 and the full version in the SI
+plot_mentions <- function(shares) {
+  shares |>
+    mutate(
+      politician = politician |>
+        str_replace("Hillary Clinton, ambiguous", "Clinton") |>
+        str_replace("John F. Kennedy ambiguous", "Kennedy") |>
+        str_replace("George W Bush, ambiguous", "Bush") |>
+        str_remove(", unambiguous") |>
+        str_replace("Mc(conn|dan|comb)", \(x) paste0("Mc", str_to_title(str_sub(x, 3)))),
+      party = paste(if_else(party == "Democrat", "Democratic", "Republican"), "Party")
+    ) |>
+    ggplot(aes(share, reorder(politician, share), color = party)) +
+    geom_point() +
+    facet_wrap(~party, scales = "free_y") +
+    scale_x_continuous(labels = scales::percent, limits = c(0, 0.4)) +
+    scale_color_manual(values = c("Democratic Party" = "blue", "Republican Party" = "#f8766d")) +
+    labs(x = "Share of the party's mentions", y = NULL) +
+    theme_bw() +
+    theme(legend.position = "none")
+}
+top_mentions <- slice_max(mention_shares, n, n = 25, by = party, with_ties = FALSE)
+ggsave(here::here("figs", "recalled_politicians_w2.pdf"), plot_mentions(top_mentions), width = 9, height = 5)
+ggsave(here::here("figs", "recalled_politicians_all_w2.pdf"), plot_mentions(mention_shares), width = 9, height = 11)
 
 ## Table 3
 lm_tab3_1 <- feols(recipient.cfscore.dyn_scaled_prop_comb ~ number_inverse, data = df_er_open_w2, se = "cluster", cluster = "ResponseId")
@@ -310,7 +251,7 @@ print(bind_rows(
 
 # Politicians named under the wrong party, leaving aside historical and
 # third-party figures and "Kennedy" (which could be either party's)
-not_clearly_wrong <- c("Abraham Lincoln", "Theodore Roosevelt", "Thomas Jefferson", "Benjamin Franklin",
+not_clearly_wrong <- c("Abraham Lincoln", "Thomas Jefferson", "Benjamin Franklin",
                        "Ross Perot", "John F. Kennedy ambiguous")
 df_er_open_w2 |>
   filter(!is.na(politican_clean), party_name != party_open_q, !politican_clean %in% not_clearly_wrong) |>
@@ -318,63 +259,68 @@ df_er_open_w2 |>
   mutate(total = sum(n)) |>
   print()
 
-# Number of three politicians
-df_er_open_w2 |> 
-  dplyr::select(ResponseId, politicians_open_count) |> 
-  distinct() |> 
-  add_count(politicians_open_count) 
+# How often people name none or fewer than three
+df_er_open_w2 |>
+  distinct(ResponseId, party_open_q, politicians_open_count) |>
+  summarize(none = mean(politicians_open_count == 0), fewer_than_three = mean(politicians_open_count < 3)) |>
+  print()
 
-# Wave 2
-476/(93+186+243+476)
-#0.4769539
+## Gender
+gender_shares <- mentions |>
+  count(party, politician_gender) |>
+  mutate(share = n / sum(n))
+print(gender_shares)
+print(prop.table(table(mentions$politician_gender)))
 
-# Wave 1
-328/(328+55+9+2)
+fig_gender <- ggplot(gender_shares, aes(politician_gender, share, fill = party)) +
+  geom_col(position = "dodge") +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_manual(values = c(Democrat = "blue", Republican = "#f8766d")) +
+  labs(x = "Gender of recalled politician", y = "Share of mentions", fill = "Party") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+ggsave(here::here("figs", "recalled_gender_w2.pdf"), fig_gender, width = 7.5, height = 5)
 
-# Combined
-(476+328)/(93+186+243+476+328+55+9+2)
-
-
-## Gender numbers 
-df_gender <- 
-  df_er_open_w2 |> 
-  dplyr::select(ResponseId, politican_clean, bonica.rid, party_open_q,cand.gender, gender) |> 
-  drop_na(politican_clean) |> 
-  mutate(cand.gender = ifelse(is.na(cand.gender) & politican_clean %in% c("Janet Mills", "Marianne Williamson", 
-                                                                      "Nicole Beus Harris", "Ronna Mcdaniel", 
-                                                                      "Sarah Palin"), "F",
-                              ifelse(is.na(cand.gender) & !politican_clean %in% c("Janet Mills", "Marianne Williamson", 
-                                                                             "Nicole Beus Harris", "Ronna Mcdaniel", 
-                                                                             "Sarah Palin"), "M",cand.gender)),
-         cand.gender = ifelse(politican_clean == "Maura Healey", "F", cand.gender),
-         cand.gender_dummy = ifelse(cand.gender == "F", 1, 0))
-
-
-table(df_gender$cand.gender)
-
-table(df_gender$cand.gender, df_gender$party_open_q)
-2665/(631+2665) 
-
-df_gender |> 
-  dplyr::select(cand.gender, party_open_q) |> 
-  group_by(party_open_q,cand.gender) |> 
-  add_count() |> 
-  distinct() |> 
-  mutate(Proportion = n /3296,
-         cand.gender = ifelse(cand.gender == "F", "Female", "Male"))|> 
-  ggplot(aes(x = cand.gender, y = Proportion, fill = party_open_q)) +
-  geom_bar(position="dodge", stat="identity") +  
-  scale_fill_manual(values = c("blue", "red")) +
-  theme_bw() + theme(legend.position = "none") +
-  labs(x = "Gender of named politician")
-
-
-lm_gender <- feols(cand.gender_dummy ~ gender, data = df_gender, se = "cluster", cluster = "ResponseId")
+lm_gender <- mentions |>
+  mutate(named_woman = as.integer(politician_gender == "Female")) |>
+  feols(named_woman ~ respondent_gender, data = _, cluster = ~ResponseId)
+etable(
+  lm_gender,
+  tex = TRUE,
+  replace = TRUE,
+  dict = c(
+    named_woman = "Female politician mentioned",
+    respondent_genderMale = "Respondent: Male",
+    "respondent_genderNon-binary / third gender" = "Respondent: Non-binary"
+  ),
+  digits = 3,
+  file = here::here("tabs", "table_si_gender.tex")
+)
 print(etable(lm_gender))
 
+## Office
+fig_office <- mentions |>
+  drop_na(seat) |>
+  count(seat) |>
+  mutate(share = n / sum(n)) |>
+  ggplot(aes(share, reorder(seat, share))) +
+  geom_col() +
+  scale_x_continuous(labels = scales::percent) +
+  labs(x = "Share of mentions", y = "Office") +
+  theme_bw()
+ggsave(here::here("figs", "recalled_office_w2.pdf"), fig_office, width = 7.5, height = 4)
 
+# State and local politicians, with and without DeSantis and Haley. Mike Pence's
+# last DIME race is for governor, but he was vice president.
+mentions |>
+  mutate(state_local = str_detect(coalesce(seat, ""), "^(state|local)") & politician != "Mike Pence") |>
+  summarize(
+    state_local_share = mean(state_local),
+    without_desantis_haley = mean(state_local & !politician %in% c("Ron DeSantis", "Nikki Haley"))
+  ) |>
+  print()
 
-## Race numbers 
+## Race
 black_moc <- c("Kweisi Mfume", "Eleanor Holmes-Norton", "Maxine Waters", "Sanford Bishop", 
                "Jim Clyburn", "Eddie Bernice Johnson", "Bobby Rush", "Bobby Scott", 
                "Bennie Thompson", "Sheila Jackson Lee", "Danny Davis", "Gregory Meeks",
@@ -414,23 +360,14 @@ asian_moc <- c("Andy Kim", "Jill Tokuda", "Kai Kahele", "Marilyn Strickland", "M
                "Norman Mineta", "Patsy Mink", "Patsy Mink", "Stephanie Murphy", "Pat Saiki", 
                "Mark Takai", "Mark Takano", "David Wu", "Vivek Ramaswamy")
 
-df_race <- 
-  df_er_open_w2 |> 
-  dplyr::select(politican_clean, bonica.rid, party_open_q, race_ethnicity) |> 
-  drop_na(politican_clean) |> 
-  mutate(race_ethnicity = ifelse(is.na(race_ethnicity) & politican_clean %in% black_moc,"NW",
-                                 ifelse(is.na(race_ethnicity) & politican_clean %in% latino_moc,"NW",
-                                        ifelse(is.na(race_ethnicity) & politican_clean %in% asian_moc,"NW", race_ethnicity))),
-         race_ethnicity = ifelse(is.na(race_ethnicity), "W", race_ethnicity),
-         race_ethnicity_dummy = ifelse(race_ethnicity == "NW", 1, 0))
-
-table(df_race$race_ethnicity)
-
-print(table(df_race$race_ethnicity, df_race$party_open_q))
-
-df_race |> 
-  ggplot(aes(x = race_ethnicity,  fill = party_open_q)) +
-  geom_bar() +  scale_fill_manual(values = c("blue", "red")) +
-  theme_bw()
-
-
+mentions |>
+  mutate(
+    white = if_else(
+      is.na(race_ethnicity),
+      !politician %in% c(black_moc, latino_moc, asian_moc),
+      race_ethnicity == "W"
+    )
+  ) |>
+  count(party, white) |>
+  mutate(share = n / sum(n)) |>
+  print()

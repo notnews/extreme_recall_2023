@@ -174,27 +174,6 @@ fig_si_2_3 <- df_w1_complete |>
   labs(x = "Office", y = "Proportion") +
   coord_flip()
 
-# Figure SI 2.4: Office of politicians named in open-ended responses in Study 2
-fig_si_2_4 <- df_er_open_w2 |>
-  ungroup() |>
-  drop_na(bonica.rid) |>
-  mutate(
-    seat = case_when(
-      politican_clean == "Jim Danner" ~ "state:lower",
-      politican_clean == "Pete Aguilar" ~ "federal:house",
-      politican_clean == "Andrew Johnson" ~ "federal:president",
-      politican_clean == "Ross Perot" ~ "federal:president",
-      .default = seat
-    )
-  ) |>
-  drop_na(seat) |>
-  add_count(seat, name = "number") |>
-  ggplot(aes(x = reorder(seat, number))) +
-  geom_bar(aes(y = after_stat(count / sum(count)))) +
-  theme_bw() +
-  labs(x = "Office", y = "Proportion") +
-  coord_flip()
-
 # 4. SI 3: Alternate specifications ---
 
 lm_5 <- lmer(

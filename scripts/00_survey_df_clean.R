@@ -145,7 +145,14 @@ df_er_open_w2 <-
          politican_clean = ifelse(str_detect(politicians_open_lower, "teddy kennedy|ted kennedy"), "ted Kennedy", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "shumer|shummer|schumer"), "Chuck Schumer", politican_clean), 
          politican_clean = ifelse(str_detect(politicians_open_lower, "mitch|maconellj|mcconel|mcconell|mikconll|oconnell|connell"), "Mitch Mcconnell", politican_clean), 
-         politican_clean = ifelse(str_detect(politicians_open_lower, "roosevelt"), "Theodore Roosevelt", politican_clean),
+         # A bare "roosevelt" is Franklin for the Democrats and Theodore for the
+         # Republicans, as in Study 1
+         politican_clean = case_when(
+           str_detect(politicians_open_lower, "franklin.*roosevelt") ~ "Franklin D. Roosevelt",
+           str_detect(politicians_open_lower, "(teddy|theodore) roosevelt") ~ "Theodore Roosevelt",
+           str_detect(politicians_open_lower, "roosevelt") & party_open_q == "Democrats" ~ "Franklin D. Roosevelt",
+           str_detect(politicians_open_lower, "roosevelt") ~ "Theodore Roosevelt",
+           .default = politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "haley|hayley|haley|niki|halley|haly|haley|nikki|hailey|halley"), "Nikki Haley", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "nancy|palosey|polesi|polosi|poleski|pelo|piloski|poloci|poloski"), "Nancy Pelosi", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "romeny|rommey|romney"), "Mitt Romney", politican_clean),
@@ -165,7 +172,7 @@ df_er_open_w2 <-
          politican_clean = ifelse(str_detect(politicians_open_lower, "barrasso"), "John Barrasso", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "hassan,"), "Maggie Hassan", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "boebert"), "Lauren Boebert", politican_clean),
-         politican_clean = ifelse(str_detect(politicians_open_lower, "rubio"), "Mark Rubio", politican_clean),
+         politican_clean = ifelse(str_detect(politicians_open_lower, "rubio"), "Marco Rubio", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "santas|santos"), "George Santos", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "manchin"), "Joe Manchin", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "marjorie|majorie taylor green|taylor greene|green|mtg"), "Marjorie Taylor Greene", politican_clean),
