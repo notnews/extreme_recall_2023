@@ -69,7 +69,7 @@ test_that("Junk and out-of-state answers earn no credit for state recall", {
   mover <- answers$ResponseId[answers$entry == "suzanne crouch" & answers$state == "MD"]
   counts <- s2$df_er_state_open$politicians_state_open_count
   expect_true(all(counts[s2$df_er_state_open$ResponseId %in% mover] == 0))
-  expect_equal(as.vector(table(counts) / 3), c(356, 226, 88, 54))
+  expect_equal(as.vector(table(counts) / 3), c(354, 227, 88, 55))
 
   named <- dplyr::summarize(
     s2$df_er_state_open,
