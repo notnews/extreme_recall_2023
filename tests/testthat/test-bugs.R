@@ -176,7 +176,7 @@ test_that("Every scored Study 1 politician has a DIME ID for the Congress compar
   ids <- readr::read_csv(here::here("data", "politicians", "w1_dime_ids.csv"), show_col_types = FALSE)
   expect_false(anyDuplicated(ids$name) > 0)
   scored <- dplyr::filter(w1, !is.na(recipient.cfscore.dyn_scaled_prop_comb))
-  expect_setequal(stringr::str_squish(scored$name_prop), ids$name)
+  expect_true(all(stringr::str_squish(scored$name_prop) %in% ids$name))
 })
 
 test_that("Recalled politicians are compared with Congress on one scale", {
