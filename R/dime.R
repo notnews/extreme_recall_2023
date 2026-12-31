@@ -1,7 +1,6 @@
 # DIME scores for politicians, from the 1979-2020 recipient file.
 #
-# A politician's score is their most recent dynamic CFscore from a race they ran
-# in. Bonica (2014, "Mapping the Ideological Marketplace") estimates a score for
+# A politician's score is their most recent dynamic CFscore as a candidate. Bonica (2014, "Mapping the Ideological Marketplace") estimates a score for
 # an election cycle only when the candidate raised money from at least 25
 # distinct donors in it. DIME also reports scores for cycles below that line:
 # Barack Obama's 2016 score rests on one donor. It also files a politician's PAC
@@ -20,19 +19,20 @@ read_dime <- function() {
     ))
 }
 
-# One row per politician. Someone who never reached 25 donors in a cycle keeps
-# their latest race, with the dynamic score missing.
+# One row per ID. DIME gives a presidential nominee a second ID for that campaign
+# ("cand625nominee" is John McCain in 2008). The two are scored separately, so
+# the ID lists decide which one stands for the politician.
 latest_dime_scores <- function(dime, ids, through = 2020) {
   dime |>
     dplyr::filter(bonica.rid %in% ids, recipient.type == "cand", cycle <= through) |>
     dplyr::mutate(
       scored = !is.na(recipient.cfscore.dyn) & dplyr::coalesce(num.givers, 0) >= MIN_DONORS,
-      recipient.cfscore.dyn = dplyr::if_else(scored, recipient.cfscore.dyn, NA)
+      recipient.cfscore.dyn = dplyr::if_else(scored, recipient.cfscore.dyn, NA),
+      executive = stringr::str_detect(seat, "president|governor")
     ) |>
     # Sanders and Gabbard also have a congressional record for 2020, when they
     # ran for president
     dplyr::arrange(dplyr::desc(scored), dplyr::desc(cycle), seat != "federal:president") |>
     dplyr::distinct(bonica.rid, .keep_all = TRUE) |>
-    dplyr::mutate(executive = stringr::str_detect(seat, "president|governor")) |>
     dplyr::select(-scored)
 }

@@ -8,7 +8,7 @@ When Americans think of the Democratic or Republican Party, a small set of natio
 
 In Study 1 (MTurk; 959 Democratic and 920 Republican open-ended mentions with dynamic DIME CFscores), Barack Obama accounts for 31.1% of Democratic mentions, while John Boehner (14.5%) and George W. Bush (13.6%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.493 for Democratic mentions and 0.537 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
 
-In Study 2 (Lucid, January 2024; 1,529 Democratic and 1,512 Republican mentions with CFscores), three leaders account for most open-ended recall in each party. Joe Biden (35.7%), Barack Obama (15.7%), and Kamala Harris (13.8%) make up 65.2% of Democratic mentions. Donald Trump (37.6%), Ron DeSantis (11.4%), and Nikki Haley (6.4%) make up 55.4% of Republican mentions. Mean scaled extremity is 0.771 for Democratic mentions and 0.852 for Republican mentions. Respondents name 2.18 national leaders on average per party ([tabs/table_si_1_1.tex](tabs/table_si_1_1.tex)).
+In Study 2 (Lucid, January 2024; 1,556 Democratic and 1,513 Republican mentions with CFscores), three leaders account for most open-ended recall in each party. Joe Biden (35.7%), Barack Obama (15.7%), and Kamala Harris (13.8%) make up 65.2% of Democratic mentions. Donald Trump (37.6%), Ron DeSantis (11.4%), and Nikki Haley (6.4%) make up 55.4% of Republican mentions. Mean scaled extremity is 0.766 for Democratic mentions and 0.851 for Republican mentions. Respondents name 2.18 national leaders on average per party ([tabs/table_si_1_1.tex](tabs/table_si_1_1.tex)).
 
 Half of Study 2 (362 people) was also asked which state or local leaders come to mind for each party in their state. Of these, 108 (30%) named no state or local politician from their state. Counting members of, and candidates for, Congress from their state as well, 88 (24%) named no one. Each answer is hand-coded against the respondent's state in [state_politicians_coded.csv](data/politicians/state_politicians_coded.csv); the categories are defined in `scripts/00_survey_df_clean.R`. The original coding, by name only, is in [state_politicians.csv](data/politicians/state_politicians.csv).
 
@@ -21,7 +21,7 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 | `data/politicians/` | Name-to-ID crosswalks, party labels, seats, and attributes |
 | `data/cf_scores/` | DIME recipient CFscores (1979–2020) |
 | `data/kim_et_al/` | Media coverage replication files from Kim et al. |
-| `R/dime.R` | Pick each politician's DIME score: latest race with at least 25 donors, PACs excluded |
+| `R/dime.R` | Pick each politician's DIME score: latest election cycle with at least 25 donors, PACs excluded |
 | `scripts/00_survey_df_clean.R` | Clean and code Study 2 open-ended, closed-ended, issue, and state responses |
 | `scripts/01_results_w1.R` | Study 1 main-text estimates and figures |
 | `scripts/02_results_w2.R` | Study 2 main-text estimates and figures |
