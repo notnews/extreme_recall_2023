@@ -13,8 +13,8 @@ test_that("Study 1 Clinton and Bush ambiguous codings are preserved and ordered"
 
   bush_ambig <- dplyr::filter(w1, !is.na(name), politician_as_entered %in% c("president bush", "george bush", "bush"))
   expect_gt(nrow(bush_ambig), 0L)
-  expect_true(all(bush_ambig$name_extreme == "george w bush"))
-  expect_true(all(bush_ambig$name_moderate == "george h. w. bush"))
+  expect_true(all(bush_ambig$name_extreme == "george h. w. bush"))
+  expect_true(all(bush_ambig$name_moderate == "george w bush"))
   expect_true(all(bush_ambig$name_prop %in% c("george w bush", "george h. w. bush")))
 })
 
