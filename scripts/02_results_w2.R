@@ -168,7 +168,7 @@ mentions <- df_er_open_w2 |>
       politican_clean_prop == "Bill Clinton" ~ "Male",
       politican_clean %in% c(
         "Janet Mills", "Ronna Mcdaniel", "Maura Healey", "Condoleezza Rice", "Sarah Huckabee Sanders",
-        "Kristina Karamo", "Tony Mccombie"
+        "Kristina Karamo", "Tony Mccombie", "Nicole Beus Harris"
       ) ~ "Female",
       cand.gender == "F" ~ "Female",
       # DIME has no gender for the rest, all men
