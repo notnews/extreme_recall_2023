@@ -8,6 +8,8 @@
 library(tidyverse)
 library(readxl)
 
+source(here::here("R", "dime.R"))
+
 set.seed(20230101L)
 dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
 
@@ -22,15 +24,15 @@ list_bonica_open <- c("cand3335nominee", "cand221nominee", "cand100270nominee", 
                       "cand968", "cand41326", "cand1572nominee", "cand1607", "cand3333nominee",
                       "cand3334nominee", "cand3331", "cand105110", "cand108459", "cand837", 
                       "cand82171","cand625nominee", "cand1235", "cand760", "cand606", "cand1316",
-                      "cand402", "cand159005", "cand1600", "cand335", "cand68896224", "cand3330", 
+                      "cand402", "cand159005", "cand159337", "cand27254", "cand98927", "cand1600", "cand335", "cand68896224", "cand3330", 
                       "cand1023", "cand23468", "cand153422","cand1583", "cand151850", "cand130816", 
-                      "cand116996", "cand141779", "cand1161", "cand110286","cand583", "cand159281", 
+                      "cand75201", "cand141779", "cand1161", "cand110286","cand583nominee", "cand159281", 
                       "cand1002", "cand149269", "cand140679", "cand137716", "cand1403", "cand159285",
                       "cand141152", "cand50384", "cand144919", "cand1608", "cand61168", "cand142635",
                       "cand180820", "cand1603", "cand418", "cand175167", "cand607", "cand909", 
                       "cand188224", "cand69030231", "cand50421", "cand47166", "cand1119", "cand5364", "cand147768", 
                       "cand190976", "cand142740", "cand197013", "cand43832", "cand140557", "cand100450",
-                      "cand10", "cand160447", "cand616", "cand143041", "cand1312", "cand145542",
+                      "cand10nominee", "cand160447", "cand616", "cand143041", "cand1312", "cand145542",
                       "cand104638", "cand1635", "cand1588", "cand1592", "cand303", "cand143308", 
                       "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
                       "cand68893433", "cand68896317", "cand189537", "cand137082",
@@ -48,41 +50,28 @@ df_missing_party <- read_csv("data/politicians/partisanship.csv") |>
   distinct()
 
 ## Load and process DIME data
+dime <- read_dime()
+dime_columns <- c("bonica.rid", "election", "num.givers", "cycle", "fecyear", "name", "lname", "fname",
+                  "party_name", "seat", "executive")
+
 df_dime_closed_merge <-
-  read_csv("data/cf_scores/dime_recipients_1979_2020.csv.gz") |> 
-  mutate(party = ifelse(party.orig == "100", "Democrat",
-                        ifelse(party.orig == "200", "Republican", NA))) |> 
-  dplyr::select(bonica.rid, election, num.givers, cycle, fecyear, name, lname, fname, 
-                cand.gender:irt.cfscore, party, seat) |> 
-  mutate(name_f = as.factor(name)) |> 
-  filter(bonica.rid %in% list_bonica_closed) |> 
-  group_by(bonica.rid) |> 
-  filter(cycle == max(cycle)) |> 
-  mutate(drop = ifelse(bonica.rid == "cand1235" & seat == "federal:senate", "drop",
-                       ifelse(bonica.rid == "cand41775" & seat == "federal:house", "drop", "keep")),
-         executive = str_detect(seat, "president|governor")) |> # this classifies the last race
-  filter(drop == "keep") |> 
-  dplyr::select(-drop) |>  
-  left_join(df_politicians) |> 
-  rename(party_name = party)
+  latest_dime_scores(dime, list_bonica_closed) |>
+  dplyr::select(all_of(dime_columns), cand.gender:irt.cfscore) |>
+  left_join(df_politicians)
 
 df_dime_open_merge <-
-  read_csv("data/cf_scores/dime_recipients_1979_2020.csv.gz") |> 
-  mutate(party = ifelse(party.orig == "100", "Democrat",
-                        ifelse(party.orig == "200", "Republican", NA))) |> 
-  dplyr::select(bonica.rid, election, cycle, fecyear, name, lname, fname, 
-                cand.gender:irt.cfscore, party, seat) |> 
-  mutate(name_f = as.factor(name)) |> 
-  filter(bonica.rid %in% list_bonica_open) |> 
-  group_by(bonica.rid) |> 
-  filter(cycle == max(cycle)) |> 
-  mutate(drop = ifelse(bonica.rid == "cand1235" & seat == "federal:senate", "drop",
-                       ifelse(bonica.rid == "cand41775" & seat == "federal:house", "drop", "keep")),
-         executive = str_detect(seat, "president|governor")) |> # this classifies the last race
-  filter(drop == "keep") |> 
-  dplyr::select(-drop) |>  
-  left_join(df_politicians) |> 
-  rename(party_name = party)
+  latest_dime_scores(dime, list_bonica_open) |>
+  dplyr::select(all_of(setdiff(dime_columns, "num.givers")), cand.gender:irt.cfscore) |>
+  left_join(df_politicians)
+
+# Scores for the politicians an ambiguous "Bush" or "Clinton" could mean
+name_scores <- df_dime_open_merge |>
+  dplyr::select(bonica.rid, recipient.cfscore.dyn) |>
+  deframe()
+bush_senior_score <- name_scores[["cand3332nominee"]]
+bush_junior_score <- name_scores[["cand3334nominee"]]
+bill_clinton_score <- name_scores[["cand3333nominee"]]
+hillary_clinton_score <- name_scores[["cand1572nominee"]]
 
 rm(df_politicians)
 
@@ -216,7 +205,7 @@ df_er_open_w2 <-
          politican_clean = ifelse(str_detect(politicians_open_lower, "scalise"), "Steve Scalise", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "ronna"), "Ronna Mcdaniel", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "durbin|durban"), "Richard Durbin", politican_clean),
-         politican_clean = ifelse(str_detect(politicians_open_lower, "rudy guiliani"), "Rudy Guiliani", politican_clean),
+         politican_clean = ifelse(str_detect(politicians_open_lower, "rudy guiliani"), "Rudy Giuliani", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "tulsi gabbard"), "Tulsi Gabbard", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "benjamin franklin"), "Benjamin Franklin", politican_clean),
          politican_clean = ifelse(str_detect(politicians_open_lower, "katherine clark"), "Katherine Clark", politican_clean),
@@ -254,8 +243,6 @@ df_er_open_w2 <-
          recency_num = ifelse(recency == "recent", 1, 0),
          recall_white = ifelse(race_ethnicity == "W", 1, 0),
          pres_gov_dummy = ifelse(most_recent_office %in% c("governor", "president"), 1, 0),
-         # fix the HW Bush issue in the DIME data
-         recipient.cfscore.dyn = ifelse(bonica.rid == "cand3334nominee", 1.348, recipient.cfscore.dyn),
          ## proportional coding (ungrouped, seeded, replace = TRUE)
          bush_assign = ifelse(
            politican_clean == "George W Bush, ambiguous",
@@ -268,10 +255,10 @@ df_er_open_w2 <-
            NA_character_
          ),
          recipient.cfscore.dyn_prop = case_when(
-           bush_assign == "Junior" ~ 1.348,
-           bush_assign == "Senior" ~ 1.282,
-           clinton_assign == "Bill" ~ -1.089,
-           clinton_assign == "Hillary" ~ -1.223,
+           bush_assign == "Junior" ~ bush_junior_score,
+           bush_assign == "Senior" ~ bush_senior_score,
+           clinton_assign == "Bill" ~ bill_clinton_score,
+           clinton_assign == "Hillary" ~ hillary_clinton_score,
            .default = recipient.cfscore.dyn),
          recipient.cfscore_prop = case_when(
            bush_assign == "Junior" ~ 1.205,
@@ -301,8 +288,8 @@ df_er_open_w2 <-
          bonica.rid_extreme = bonica.rid,
          # moderate coding 
          recipient.cfscore.dyn_moderate = case_when(
-           politican_clean == "George W Bush, ambiguous" ~ 1.282,
-           politican_clean == "Hillary Clinton, ambiguous" ~ -1.089,
+           politican_clean == "George W Bush, ambiguous" ~ bush_senior_score,
+           politican_clean == "Hillary Clinton, ambiguous" ~ bill_clinton_score,
            .default = recipient.cfscore.dyn),
          recipient.cfscore_moderate = case_when(
            politican_clean == "George W Bush, ambiguous" ~ 0.992,
