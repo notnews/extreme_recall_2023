@@ -117,3 +117,22 @@ test_that("Healey, Youngkin and Hutchinson are not linked to other candidates", 
   expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Maura Healey"]), "cand175167")
   expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Asa Hutchinson"]), "cand5364")
 })
+
+test_that("Study 2 scores come from races with at least 25 donors, not PACs", {
+  source(here::here("R", "dime.R"), local = TRUE)
+  score <- function(donors, cfscore, type = "cand", cycle = 2010) {
+    tibble::tibble(bonica.rid = "x", cycle = cycle, seat = "state:governor", recipient.type = type,
+                   num.givers = donors, recipient.cfscore.dyn = cfscore)
+  }
+  latest <- function(...) latest_dime_scores(dplyr::bind_rows(...), "x")$recipient.cfscore.dyn
+  expect_equal(latest(score(900, 1.2), score(1, 0.3, cycle = 2014)), 1.2)
+  expect_equal(latest(score(900, 1.2), score(900, 1.8, type = "comm", cycle = 2014)), 1.2)
+  expect_equal(latest(score(24, 1.2)), NA_real_)
+
+  open <- dplyr::distinct(s2$df_er_open_w2, politican_clean, recipient.cfscore.dyn)
+  scores <- tibble::deframe(tidyr::drop_na(open))
+  expect_equal(unname(scores["Barack Obama"]), -1.384)
+  expect_equal(unname(scores["Sarah Palin"]), 1.191)
+  expect_equal(unname(scores["Eric Schmitt"]), 1.062)
+  expect_equal(max(abs(scores)), unname(scores["Donald Trump"]))
+})

@@ -30,7 +30,7 @@ list_bonica <- c(
   "cand82171","cand625nominee", "cand1235", "cand760", "cand606", "cand1316",
   "cand402", "cand159005", "cand1600", "cand335", "cand68896224", "cand3330", 
   "cand1023", "cand23468", "cand153422","cand1583", "cand151850", "cand130816", 
-  "cand116996", "cand141779", "cand1161", "cand110286","cand583", "cand159281", 
+  "cand75201", "cand141779", "cand1161", "cand110286","cand583", "cand159281", 
   "cand1002", "cand149269", "cand140679", "cand137716", "cand1403", "cand159285",
   "cand141152", "cand50384", "cand144919", "cand1608", "cand61168", "cand142635",
   "cand180820", "cand1603", "cand418", "cand175167", "cand607", "cand909", 
@@ -75,20 +75,11 @@ df_er_open_w2 <-
   ungroup()
 
 
-df_polinfo <-   read_csv("data/cf_scores/dime_recipients_1979_2020.csv.gz") |> 
-  dplyr::select(cycle, fecyear, bonica.rid, state, seat, cand.gender, 
-                recipient.cfscore.dyn, dwdime, dwnom1, dwnom2, ICPSR, ICPSR2, 
-                Cand.ID, FEC.ID, NID, party.orig) |> 
-  group_by(bonica.rid) |> 
-  filter(cycle == max(cycle)) |> 
-  mutate(drop = ifelse(bonica.rid == "cand1235" & seat == "federal:senate", "drop",
-                       ifelse(bonica.rid == "cand41775" & seat == "federal:house", "drop", "keep")),
-         executive = str_detect(seat, "president|governor"),
-         party_name = ifelse(party.orig == "100", "Democrat",
-                             ifelse(party.orig == "200", "Republican", NA))) |> # this classifies the last race
-  filter(drop == "keep") |> 
-  dplyr::select(-drop) |> 
-  filter(bonica.rid %in% list_bonica) 
+df_polinfo <-
+  latest_dime_scores(dime, list_bonica) |>
+  dplyr::select(cycle, fecyear, bonica.rid, state, seat, cand.gender,
+                recipient.cfscore.dyn, dwdime, dwnom1, dwnom2, ICPSR, ICPSR2,
+                Cand.ID, FEC.ID, NID, party.orig, party_name)
 
 df_attributes <- read_excel("data/politicians/politicians_attributes.xlsx") |> 
   drop_na(bonica.rid) |> 
