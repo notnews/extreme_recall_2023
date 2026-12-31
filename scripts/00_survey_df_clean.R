@@ -37,7 +37,8 @@ list_bonica_open <- c("cand3335nominee", "cand221nominee", "cand100270nominee", 
                       "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
                       "cand68893433", "cand68896317", "cand189537", "cand137082",
                       "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee",
-                      "cand98958", "cand69038887", "cand168170", "cand80")
+                      "cand98958", "cand69038887", "cand168170", "cand80",
+                      "cand154478", "cand131015", "cand150625", "cand85184", "cand134890", "cand43291")
 
 df_open_ids <- read_csv("data/politicians/names_open_to_id_coded.csv", show_col_types = FALSE)
 df_open_ids_complicated <- read_csv("data/politicians/names_open_to_id.csv", show_col_types = FALSE)

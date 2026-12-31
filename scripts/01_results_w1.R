@@ -19,7 +19,8 @@ dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
 w1_state_politicians <- c("chris christie","jeb bush", "jerry brown", "jon huntsman", 
                           "michael bloomberg", "michael steele", "mitch daniels", "jack dorgan", 
                           "sarah palin", "nikki haley","rick perry", "rick scott", "ron cuccinelli",
-                          "scott walker","Terry McAuliffe","terry wilson", "wendy davis")
+                          "scott walker","Terry McAuliffe","terry wilson", "wendy davis",
+                          "martin o'malley", "rahm emanuel", "steve sweeney")
 
 bill    <- c("bill clinton", "pres. clinton", "president clinton")
 hillary <- c("hilary clinton", "hillary clinton", "hillary", "hilliary clinton", "hillary cliton", "hiliary clinton", "hillary rodham clinton", "hillary cllinton")

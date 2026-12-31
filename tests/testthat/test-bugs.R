@@ -222,6 +222,11 @@ test_that("Answers go to the person named, not to someone whose name they contai
   expect_equal(coded[["george santos"]], "George Santos")
   expect_equal(coded[["condoleezza rice"]], "Condoleezza Rice")
   expect_equal(coded[["herman cain"]], "Herman Cain")
+  expect_equal(coded[["harry truman"]], "Harry Truman")
+  expect_equal(coded[["jeffries"]], "Hakeem Jeffries")
+  # Relatives of politicians are not politicians
+  expect_true(all(is.na(coded[c("michelle obama", "jill biden", "hunter biden")])))
+  expect_true(all(is.na(w1$name[w1$politician_as_entered %in% "michelle obama"])))
   jeb <- dplyr::filter(w1, politician_as_entered == "jeb bush")
   expect_true(all(jeb$name_prop == "jeb bush"))
 })
