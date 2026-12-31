@@ -28,7 +28,7 @@ list_bonica <- c(
   "cand968", "cand41326", "cand1572nominee", "cand1607", "cand3333nominee",
   "cand3334nominee", "cand3331", "cand105110", "cand108459", "cand837", 
   "cand82171","cand625nominee", "cand1235", "cand760", "cand606", "cand1316",
-  "cand402", "cand159005", "cand1600", "cand335", "cand68896224", "cand3330", 
+  "cand402", "cand159005", "cand159034", "cand1600", "cand335", "cand68896224", "cand3330", 
   "cand1023", "cand23468", "cand153422","cand1583", "cand151850", "cand130816", 
   "cand75201", "cand141779", "cand1161", "cand110286","cand583", "cand159281", 
   "cand1002", "cand149269", "cand140679", "cand137716", "cand1403", "cand159285",
@@ -307,10 +307,9 @@ print(bind_rows(
 
 
 # Politicians named under the wrong party, leaving aside historical and
-# third-party figures, "Kennedy" (which could be either party's) and Marianne
-# Williamson (a Democrat whose party is miscoded)
+# third-party figures and "Kennedy" (which could be either party's)
 not_clearly_wrong <- c("Abraham Lincoln", "Theodore Roosevelt", "Thomas Jefferson", "Benjamin Franklin",
-                       "Ross Perot", "John F. Kennedy ambiguous", "Marianne Williamson")
+                       "Ross Perot", "John F. Kennedy ambiguous")
 df_er_open_w2 |>
   filter(!is.na(politican_clean), party_name != party_open_q, !politican_clean %in% not_clearly_wrong) |>
   count(party_open_q, politican_clean, sort = TRUE) |>

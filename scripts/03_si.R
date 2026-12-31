@@ -184,7 +184,6 @@ fig_si_2_4 <- df_er_open_w2 |>
       politican_clean == "Pete Aguilar" ~ "federal:house",
       politican_clean == "Andrew Johnson" ~ "federal:president",
       politican_clean == "Ross Perot" ~ "federal:president",
-      politican_clean == "Marianne Williamson" ~ "federal:president",
       .default = seat
     )
   ) |>
