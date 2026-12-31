@@ -42,7 +42,8 @@ list_bonica <- c(
   "cand104638", "cand1635", "cand1588", "cand1592", "cand303", "cand143308", 
   "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
   "cand68893433", "cand68896317", "cand189537", "cand137082",
-  "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee")
+  "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee",
+  "cand98958", "cand69038887", "cand168170", "cand80")
 
 df_er_open_w2 <-
   df_er_open_w2 |> 
@@ -157,7 +158,9 @@ mentions <- df_er_open_w2 |>
     seat,
     respondent_gender = gender,
     politician_gender = case_when(
-      politican_clean %in% c("Janet Mills", "Ronna Mcdaniel", "Maura Healey") ~ "Female",
+      politican_clean %in% c(
+        "Janet Mills", "Ronna Mcdaniel", "Maura Healey", "Condoleezza Rice", "Sarah Huckabee Sanders"
+      ) ~ "Female",
       cand.gender == "F" ~ "Female",
       # DIME has no gender for the rest, all men
       .default = "Male"
@@ -174,26 +177,6 @@ print(mention_shares, n = 40)
 print(mean(mentions$politician %in% c("Donald Trump", "Joseph Biden", "Barack Obama")))
 
 # Figure 4 and the full version in the SI
-plot_mentions <- function(shares) {
-  shares |>
-    mutate(
-      politician = politician |>
-        str_replace("Hillary Clinton, ambiguous", "Clinton") |>
-        str_replace("John F. Kennedy ambiguous", "Kennedy") |>
-        str_replace("George W Bush, ambiguous", "Bush") |>
-        str_remove(", unambiguous") |>
-        str_replace("Mc(conn|dan|comb)", \(x) paste0("Mc", str_to_title(str_sub(x, 3)))),
-      party = paste(if_else(party == "Democrat", "Democratic", "Republican"), "Party")
-    ) |>
-    ggplot(aes(share, reorder(politician, share), color = party)) +
-    geom_point() +
-    facet_wrap(~party, scales = "free_y") +
-    scale_x_continuous(labels = scales::percent, limits = c(0, 0.4)) +
-    scale_color_manual(values = c("Democratic Party" = "blue", "Republican Party" = "#f8766d")) +
-    labs(x = "Share of the party's mentions", y = NULL) +
-    theme_bw() +
-    theme(legend.position = "none")
-}
 top_mentions <- slice_max(mention_shares, n, n = 25, by = party, with_ties = FALSE)
 ggsave(here::here("figs", "recalled_politicians_w2.pdf"), plot_mentions(top_mentions), width = 9, height = 5)
 ggsave(here::here("figs", "recalled_politicians_all_w2.pdf"), plot_mentions(mention_shares), width = 9, height = 11)
@@ -343,7 +326,7 @@ black_moc <- c("Kweisi Mfume", "Eleanor Holmes-Norton", "Maxine Waters", "Sanfor
                "Ilhan Omar", "Steven Horsford", "Antonio Delgado", "Colin Allred", 
                "Kweisi Mfume", "Byron Donalds", "Cori Bush", "Ritchie Torres", 
                "Jamaal Bowman", "Mondaire Jones", "Burgess Owens", "Marilyn Strickland",
-               "Nikema Williams", "Shontel Brown", "Cory Booker", "Michael Johnson", 
+               "Nikema Williams", "Shontel Brown", "Cory Booker", "Condoleezza Rice", "Herman Cain", 
                "Tim Scott", "Jaime Harrison", "Ben Carson", "Hakeem Jeffries")
 
 latino_moc <- c("Adriano Espaillat", "Alexandria Ocasio Cortez", "Andrea Salinas", "Darren Soto", 

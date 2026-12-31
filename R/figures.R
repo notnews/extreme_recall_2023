@@ -1,3 +1,25 @@
+# Figures 1 and 4: share of each party's mentions, by politician
+plot_mentions <- function(shares) {
+  shares |>
+    dplyr::mutate(
+      politician = politician |>
+        stringr::str_replace("Hillary Clinton, ambiguous", "Clinton") |>
+        stringr::str_replace("John F. Kennedy ambiguous", "Kennedy") |>
+        stringr::str_replace("George W Bush, ambiguous", "Bush") |>
+        stringr::str_remove(", unambiguous") |>
+        stringr::str_replace("Mc(conn|dan|comb)", \(x) paste0("Mc", stringr::str_to_title(stringr::str_sub(x, 3)))),
+      party = paste(dplyr::if_else(party == "Democrat", "Democratic", "Republican"), "Party")
+    ) |>
+    ggplot2::ggplot(ggplot2::aes(share, reorder(politician, share), color = party)) +
+    ggplot2::geom_point() +
+    ggplot2::facet_wrap(~party, scales = "free_y") +
+    ggplot2::scale_x_continuous(labels = scales::percent, limits = c(0, 0.4)) +
+    ggplot2::scale_color_manual(values = c("Democratic Party" = "blue", "Republican Party" = "#f8766d")) +
+    ggplot2::labs(x = "Share of the party's mentions", y = NULL) +
+    ggplot2::theme_bw() +
+    ggplot2::theme(legend.position = "none")
+}
+
 # Figures 3 and 6: predicted extremity of recalled politicians, by the party of
 # the politician and of the respondent, with 95% intervals clustered by
 # respondent. `center` is the middle of a y-axis covering a quarter of the scale.

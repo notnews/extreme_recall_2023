@@ -4,11 +4,11 @@ Replication materials for Gaurav Sood and Daniel Weitzel, *Extreme Recall: Which
 
 ## Main findings
 
-When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.17 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale. In both studies and both parties, recalled politicians are more extreme on average than the party's members of Congress ([tabs/table_si_congress.tex](tabs/table_si_congress.tex)).
+When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.18 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale. In both studies and both parties, recalled politicians are more extreme on average than the party's members of Congress ([tabs/table_si_congress.tex](tabs/table_si_congress.tex)).
 
-In Study 1 (MTurk; 959 Democratic and 920 Republican open-ended mentions with dynamic DIME CFscores), Barack Obama accounts for 31.1% of Democratic mentions, while John Boehner (14.5%) and George W. Bush (13.6%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.493 for Democratic mentions and 0.537 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
+In Study 1 (MTurk; 959 Democratic and 920 Republican open-ended mentions with dynamic DIME CFscores), Barack Obama accounts for 32.3% of Democratic mentions, while John Boehner (15.4%) and George W. Bush (14.1%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.493 for Democratic mentions and 0.536 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
 
-In Study 2 (Lucid, January 2024; 1,558 Democratic and 1,513 Republican mentions with CFscores), three leaders account for most open-ended recall in each party. Joe Biden (35.7%), Barack Obama (16.0%), and Kamala Harris (14.0%) make up 65.6% of Democratic mentions. Donald Trump (37.7%), Ron DeSantis (11.7%), and Nikki Haley (6.5%) make up 55.8% of Republican mentions. Mean scaled extremity is 0.767 for Democratic mentions and 0.851 for Republican mentions. Respondents name 2.18 national leaders on average per party ([tabs/table_si_1_1.tex](tabs/table_si_1_1.tex)).
+In Study 2 (Lucid, January 2024; 1,560 Democratic and 1,512 Republican mentions with CFscores), three leaders account for most open-ended recall in each party. Joe Biden (35.6%), Barack Obama (16.0%), and Kamala Harris (13.9%) make up 65.5% of Democratic mentions. Donald Trump (37.6%), Ron DeSantis (12.4%), and Nikki Haley (6.5%) make up 56.5% of Republican mentions. Mean scaled extremity is 0.767 for Democratic mentions and 0.851 for Republican mentions. Respondents name 2.18 national leaders on average per party ([tabs/table_si_1_1.tex](tabs/table_si_1_1.tex)).
 
 Half of Study 2 (362 people) was also asked which state or local leaders come to mind for each party in their state. Of these, 108 (30%) named no state or local politician from their state. Counting members of, and candidates for, Congress from their state as well, 88 (24%) named no one. Each answer is hand-coded against the respondent's state in [state_politicians_coded.csv](data/politicians/state_politicians_coded.csv); the categories are defined in `scripts/00_survey_df_clean.R`. The original coding, by name only, is in [state_politicians.csv](data/politicians/state_politicians.csv).
 
@@ -22,7 +22,7 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 | `data/cf_scores/` | DIME recipient CFscores (1979–2020) |
 | `data/kim_et_al/` | Media coverage replication files from Kim et al. |
 | `R/dime.R` | Pick each politician's DIME score: latest election cycle with at least 25 donors, PACs excluded |
-| `R/figures.R` | Shared layout for Figures 3 and 6 |
+| `R/figures.R` | Shared layouts for Figures 1 and 4, and for Figures 3 and 6 |
 | `R/tables.R` | Shared layout for Tables 2 and 4 |
 | `scripts/00_survey_df_clean.R` | Clean and code Study 2 open-ended, closed-ended, issue, and state responses |
 | `scripts/01_results_w1.R` | Study 1 main-text estimates and figures |
