@@ -415,8 +415,9 @@ df_er_issues_open <-
 ## State and local politicians
 # Half the respondents were asked; the rest got the issue questions instead.
 # Each answer is coded by hand for the respondent's own state (from ZIP code).
-# Politicians are classified by the elected or state party office they held in
-# January 2024, else the last elected office held, else the last one sought:
+# Politicians are classified by the office they held in January 2024 or, if none,
+# last held or ran for. Former governors always count for the state they governed,
+# so Mitt Romney is a state politician in Massachusetts but not in Utah:
 #   state_local   state, county or city office, or state party post
 #   congress      Congress, from that state
 #   other_state   state or local politician from somewhere else

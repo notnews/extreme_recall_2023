@@ -39,7 +39,7 @@ R_152NYb3W0AuRp9T,VA,ralph northam,state_local
 R_17lmTRZn4tDgbI3,MA,baker,state_local
 R_17lmTRZn4tDgbI3,MA,dukakis,state_local
 R_17lmTRZn4tDgbI3,MA,healey,state_local
-R_17lmTRZn4tDgbI3,MA,romney,national
+R_17lmTRZn4tDgbI3,MA,romney,state_local
 R_18Z09eEwiYaMGRh,ME,mills,state_local
 R_18Z09eEwiYaMGRh,ME,none,non_answer
 R_19Qd6Te4nNF9ucV,UT,kevin kiley,national
@@ -71,9 +71,9 @@ R_1Cxb7J9XwsMRy8W,CA,ronald reagan,national
 R_1G24DzT0ZQbt6Ro,MA,healy,state_local
 R_1G24DzT0ZQbt6Ro,MA,no one,non_answer
 R_1G24DzT0ZQbt6Ro,MA,warren,congress
-R_1HHqKxDG7rzv07Y,AZ,hamade,congress
+R_1HHqKxDG7rzv07Y,AZ,hamade,state_local
 R_1HHqKxDG7rzv07Y,AZ,hobbs,state_local
-R_1HHqKxDG7rzv07Y,AZ,lake,congress
+R_1HHqKxDG7rzv07Y,AZ,lake,state_local
 R_1HHqKxDG7rzv07Y,AZ,masters,congress
 R_1HHqKxDG7rzv07Y,AZ,mckane,unidentified
 R_1HHqKxDG7rzv07Y,AZ,terane,state_local
@@ -137,7 +137,7 @@ R_1WVvVCNazwWX0oB,NY,hochl,state_local
 R_1WVvVCNazwWX0oB,NY,nader,national
 R_1WVvVCNazwWX0oB,NY,schumer,congress
 R_1WVvVCNazwWX0oB,NY,slewa,state_local
-R_1WVvVCNazwWX0oB,NY,zelden,congress
+R_1WVvVCNazwWX0oB,NY,zelden,state_local
 R_1aGK9zRvLf3Fyb7,NY,carl haistie,state_local
 R_1aGK9zRvLf3Fyb7,NY,former gov pataki,state_local
 R_1aGK9zRvLf3Fyb7,NY,paul tonko,congress
@@ -169,7 +169,7 @@ R_1feAeMvmMRgsl04,NY,hochul,state_local
 R_1feAeMvmMRgsl04,NY,idk,non_answer
 R_1feAeMvmMRgsl04,NY,mcconell,national
 R_1feAeMvmMRgsl04,NY,trump,national
-R_1gOtYWH25Er6Zga,TX,beto o'rourke,congress
+R_1gOtYWH25Er6Zga,TX,beto o'rourke,state_local
 R_1gOtYWH25Er6Zga,TX,colin allred,congress
 R_1gOtYWH25Er6Zga,TX,greg abbott,state_local
 R_1gOtYWH25Er6Zga,TX,joaquin castro,congress
@@ -195,11 +195,11 @@ R_1jBNfcJ103tvTVu,VA,cameron webb,congress
 R_1jBNfcJ103tvTVu,VA,croegh deeds,state_local
 R_1jBNfcJ103tvTVu,VA,glen younkin,state_local
 R_1jBNfcJ103tvTVu,VA,rob bell,state_local
-R_1jBNfcJ103tvTVu,VA,tom periello,congress
+R_1jBNfcJ103tvTVu,VA,tom periello,state_local
 R_1jLHLedfiXhU2zf,WY,mark gordon,state_local
 R_1jLHLedfiXhU2zf,WY,not sure,non_answer
 R_1jwUN14MEIF17SJ,WV,none,non_answer
-R_1kN9iCzotN2fYpH,CO,john hickenlooper,congress
+R_1kN9iCzotN2fYpH,CO,john hickenlooper,state_local
 R_1kN9iCzotN2fYpH,CO,ken buck,congress
 R_1lsigsNUucgm4Zd,MN,amy klobuchar,congress
 R_1lsigsNUucgm4Zd,MN,arne carlson,state_local
@@ -284,7 +284,7 @@ R_3BA7EcgNkTC7xhI,CA,gavin newsom,state_local
 R_3BA7EcgNkTC7xhI,CA,nancy pelosi,congress
 R_3BA7EcgNkTC7xhI,CA,nixon,national
 R_3BA7EcgNkTC7xhI,CA,reagon,national
-R_3BpngYJxLUOh4DD,NE,bob kerry,congress
+R_3BpngYJxLUOh4DD,NE,bob kerry,state_local
 R_3BpngYJxLUOh4DD,NE,don bacon,congress
 R_3BpngYJxLUOh4DD,NE,jane kaleb,state_local
 R_3BpngYJxLUOh4DD,NE,jean stothert,state_local
@@ -309,7 +309,7 @@ R_3EiDl3OnA939Uqi,NC,regan,national
 R_3EjCi4oDH2RA7pD,CT,lamont,state_local
 R_3EjCi4oDH2RA7pD,CT,stefanowski,state_local
 R_3GiEKQBbQHefAZQ,TX,can you think of another one,non_answer
-R_3GiEKQBbQHefAZQ,TX,dental o'rourke,congress
+R_3GiEKQBbQHefAZQ,TX,dental o'rourke,state_local
 R_3GiEKQBbQHefAZQ,TX,greg abbott,state_local
 R_3GiEKQBbQHefAZQ,TX,sheila jackson lee,congress
 R_3GiEKQBbQHefAZQ,TX,ted cruz,congress
@@ -321,7 +321,7 @@ R_3IhGNq7fqDf5iCO,FL,joseph biden,national
 R_3IhGNq7fqDf5iCO,FL,kamala harris,national
 R_3IhGNq7fqDf5iCO,FL,marco rubio,congress
 R_3IhGNq7fqDf5iCO,FL,nancy pelosi,national
-R_3IhGNq7fqDf5iCO,FL,rick scott,congress
+R_3IhGNq7fqDf5iCO,FL,rick scott,state_local
 R_3IhGNq7fqDf5iCO,FL,ron desantis,state_local
 R_3J2RtHQtfQuBqqM,CA,arnold schwarzenegger,state_local
 R_3J2RtHQtfQuBqqM,CA,gavin newsom,state_local
@@ -339,10 +339,10 @@ R_3LRn5FSlYQqbtRB,CA,donald trump,national
 R_3LRn5FSlYQqbtRB,CA,gavin newsom,state_local
 R_3LbU44e0InmAGhl,VA,abigail spanberger,congress
 R_3LbU44e0InmAGhl,VA,glen youngkin,state_local
-R_3LbU44e0InmAGhl,VA,mark warner,congress
+R_3LbU44e0InmAGhl,VA,mark warner,state_local
 R_3LbU44e0InmAGhl,VA,rob whitman,congress
 R_3LbU44e0InmAGhl,VA,robert goode,congress
-R_3LbU44e0InmAGhl,VA,tim kaine,congress
+R_3LbU44e0InmAGhl,VA,tim kaine,state_local
 R_3O1yc5QT8nOCyMV,WI,evers,state_local
 R_3O1yc5QT8nOCyMV,WI,unsure,non_answer
 R_3OJCu9WJFU92OEo,CT,dannel malloy,state_local
@@ -363,7 +363,7 @@ R_3PjSRUYTobntmTL,NY,sara graham,unidentified
 R_3PjgKjPAmc9ly0h,CA,newsom,state_local
 R_3PjgKjPAmc9ly0h,CA,pelosi,congress
 R_3PjgKjPAmc9ly0h,CA,shannon grove,state_local
-R_3QRwm9LCuxRGPN0,TX,beto orourke,congress
+R_3QRwm9LCuxRGPN0,TX,beto orourke,state_local
 R_3QRwm9LCuxRGPN0,TX,carlos garza,unidentified
 R_3QRwm9LCuxRGPN0,TX,gregg abbott,state_local
 R_3QRwm9LCuxRGPN0,TX,julian castro,state_local
@@ -386,7 +386,7 @@ R_3V28zi2VeTb8LjQ,NY,adams,state_local
 R_3V28zi2VeTb8LjQ,NY,hochl,state_local
 R_3V28zi2VeTb8LjQ,NY,none,non_answer
 R_3V28zi2VeTb8LjQ,NY,williams,state_local
-R_3VeSPeR6SO6WsN5,NV,adam laxalt,state_local
+R_3VeSPeR6SO6WsN5,NV,adam laxalt,congress
 R_3VeSPeR6SO6WsN5,NV,amy vilela,congress
 R_3VeSPeR6SO6WsN5,NV,dina titus,congress
 R_3VeSPeR6SO6WsN5,NV,jacky rosen,congress
@@ -437,7 +437,7 @@ R_3hzF2K2ckofiueF,MO,jim rizzo,state_local
 R_3hzF2K2ckofiueF,MO,josh hawley,congress
 R_3hzF2K2ckofiueF,MO,mike parson,state_local
 R_3hzF2K2ckofiueF,MO,russ carnahan,state_local
-R_3j8kMlh9D01Fb2w,AZ,kari lake,congress
+R_3j8kMlh9D01Fb2w,AZ,kari lake,state_local
 R_3j8kMlh9D01Fb2w,AZ,kyrsten sinema,congress
 R_3jMZjTtSQ7ghdnz,CO,none,non_answer
 R_3l9qQTjRk1UA3UB,ME,baphomet,non_answer
@@ -457,8 +457,8 @@ R_3p6dYACCjPmyGNL,FL,casmore shaw,state_local
 R_3p6dYACCjPmyGNL,FL,mark rubio,congress
 R_3p6dYACCjPmyGNL,FL,nikki fred,state_local
 R_3p6dYACCjPmyGNL,FL,ron desantis,state_local
-R_3qxxMPNbTt3859D,VA,kaine,congress
-R_3qxxMPNbTt3859D,VA,warner,congress
+R_3qxxMPNbTt3859D,VA,kaine,state_local
+R_3qxxMPNbTt3859D,VA,warner,state_local
 R_3qxxMPNbTt3859D,VA,youngkin,state_local
 R_3r2QVhnOX8gyufU,CA,no,non_answer
 R_3rP4qAn2WDppoHi,CA,eric swalwell,congress
@@ -466,7 +466,7 @@ R_3rP4qAn2WDppoHi,CA,gavin newsom,state_local
 R_3rP4qAn2WDppoHi,CA,katie porter,congress
 R_3rP4qAn2WDppoHi,CA,kevin mccarthy,congress
 R_3rP4qAn2WDppoHi,CA,steve garvey,congress
-R_3rq9ueMcZRNB7R3,TX,beto o'rourke,congress
+R_3rq9ueMcZRNB7R3,TX,beto o'rourke,state_local
 R_3rq9ueMcZRNB7R3,TX,greg abbott,state_local
 R_3rq9ueMcZRNB7R3,TX,ted cruz,congress
 R_3rvsrNIK7h2GPMt,MI,dana nessel,state_local
@@ -525,7 +525,7 @@ R_57geeOaM8umLf8J,VA,bob good,congress
 R_57geeOaM8umLf8J,VA,glenn youngkin,state_local
 R_57geeOaM8umLf8J,VA,ralph northam,state_local
 R_57geeOaM8umLf8J,VA,terry mcauliffe,state_local
-R_57geeOaM8umLf8J,VA,tim kaine,congress
+R_57geeOaM8umLf8J,VA,tim kaine,state_local
 R_58CyvQj633qEtzG,KS,jerry moran,congress
 R_58CyvQj633qEtzG,KS,laura kelly,state_local
 R_58CyvQj633qEtzG,KS,roger marshall,congress
@@ -578,9 +578,9 @@ R_5LqIK8e0JNk7QJY,CA,gavin newsom,state_local
 R_5LqIK8e0JNk7QJY,CA,john duarte,congress
 R_5MRZpQy5hDEPAtz,VA,amanda chase,state_local
 R_5MRZpQy5hDEPAtz,VA,glenn younkin,state_local
-R_5MRZpQy5hDEPAtz,VA,mark warner,congress
+R_5MRZpQy5hDEPAtz,VA,mark warner,state_local
 R_5MRZpQy5hDEPAtz,VA,none,non_answer
-R_5MRZpQy5hDEPAtz,VA,tom kaine,congress
+R_5MRZpQy5hDEPAtz,VA,tom kaine,state_local
 R_5MseaWqVVGKPeYm,OH,na,non_answer
 R_5NvRNi4KFotosRh,CA,none,non_answer
 R_5NvRNi4KFotosRh,CA,sherman,congress
@@ -606,7 +606,7 @@ R_5QxRoY09vdw36BW,NC,tom tillis,congress
 R_5RUEHFbDtf3elz7,IN,eric holcomb,state_local
 R_5RUEHFbDtf3elz7,IN,tom henry,state_local
 R_5RnMB6lEuISoVZT,MA,kennedy,congress
-R_5RnMB6lEuISoVZT,MA,romney,national
+R_5RnMB6lEuISoVZT,MA,romney,state_local
 R_5SEP3Sz8I1rRTnH,TX,kamala harris,national
 R_5SEP3Sz8I1rRTnH,TX,ted cruz,congress
 R_5UNM13PS7rgKUE1,RI,mckey,state_local
@@ -624,7 +624,7 @@ R_5WMcMn7VNNSoyag,CA,trumph,national
 R_5WpNvMTLRe5oyuB,OK,i don't know,non_answer
 R_5Yy6zOlD7WLQWbE,TN,governor lee,state_local
 R_5Yy6zOlD7WLQWbE,TN,i dont think we have any democrats here lol,non_answer
-R_5Yy6zOlD7WLQWbE,TN,lamar alexander,congress
+R_5Yy6zOlD7WLQWbE,TN,lamar alexander,state_local
 R_5aFEADN56vGs9cm,WI,john smith,unidentified
 R_5aFEADN56vGs9cm,WI,paul ryan,congress
 R_5aFEADN56vGs9cm,WI,scott walker,state_local
@@ -676,8 +676,8 @@ R_5n7oSfxYOiLEpHa,TN,ronnie glynn,state_local
 R_5nO4DChNl4O4EVq,VA,abigail spanberger,congress
 R_5nO4DChNl4O4EVq,VA,glen youngkin,state_local
 R_5nO4DChNl4O4EVq,VA,jason miyares,state_local
-R_5nO4DChNl4O4EVq,VA,mark warner,congress
-R_5nO4DChNl4O4EVq,VA,tim kaine,congress
+R_5nO4DChNl4O4EVq,VA,mark warner,state_local
+R_5nO4DChNl4O4EVq,VA,tim kaine,state_local
 R_5nO4DChNl4O4EVq,VA,winsome sears,state_local
 R_5oQStR12b69Cj7z,WI,glenn grothman,congress
 R_5oQStR12b69Cj7z,WI,ron johnson,congress
@@ -690,7 +690,7 @@ R_5p9w5QyuICQGy3f,NC,cooper,state_local
 R_5p9w5QyuICQGy3f,NC,robinson,state_local
 R_5pMQB4X6FIBt1WJ,NY,eric adams,state_local
 R_5pMQB4X6FIBt1WJ,NY,kathy hogul,state_local
-R_5pMQB4X6FIBt1WJ,NY,lee zeldin,congress
+R_5pMQB4X6FIBt1WJ,NY,lee zeldin,state_local
 R_5pMQB4X6FIBt1WJ,NY,santos,congress
 R_5pMQB4X6FIBt1WJ,NY,vicky paladino,state_local
 R_5pzjKLPOC5GaZ1Y,PA,none,non_answer
@@ -827,12 +827,12 @@ R_6KcGaboG3BUbq8w,FL,jerad moskowitz,congress
 R_6KcGaboG3BUbq8w,FL,kathy castor,congress
 R_6KcGaboG3BUbq8w,FL,lois frankel,congress
 R_6KcGaboG3BUbq8w,FL,marco rubio,congress
-R_6KcGaboG3BUbq8w,FL,rick scott,congress
+R_6KcGaboG3BUbq8w,FL,rick scott,state_local
 R_6KcGaboG3BUbq8w,FL,ron desantis,state_local
 R_6MzZTWvWvk2bSZq,IL,j b pritzker,state_local
 R_6MzZTWvWvk2bSZq,IL,randy ramey,state_local
 R_6ObJGI5BmM61MXv,AZ,katie hobbs,state_local
-R_6ObJGI5BmM61MXv,AZ,keri lake,congress
+R_6ObJGI5BmM61MXv,AZ,keri lake,state_local
 R_6ObJGI5BmM61MXv,AZ,kirsten sinema,congress
 R_6ObJGI5BmM61MXv,AZ,mark kelly,congress
 R_6ObJGI5BmM61MXv,AZ,raul guivera,congress
@@ -916,12 +916,12 @@ R_6kp5IS04wIZao5p,CO,ken buck,congress
 R_6kp5IS04wIZao5p,CO,lori bomart,congress
 R_6kp5IS04wIZao5p,CO,mike johnson denver mayor,state_local
 R_6kp5IS04wIZao5p,CO,tom coffman,unidentified
-R_6lLJycN9mitSFmh,FL,charlie gist,congress
+R_6lLJycN9mitSFmh,FL,charlie gist,state_local
 R_6lLJycN9mitSFmh,FL,marco rubio,congress
-R_6lLJycN9mitSFmh,FL,rick scott,congress
+R_6lLJycN9mitSFmh,FL,rick scott,state_local
 R_6lLJycN9mitSFmh,FL,ron desantis,state_local
 R_6nAgEX3GKHDZiXH,NH,christopher sununu,state_local
-R_6nAgEX3GKHDZiXH,NH,maggie hassan,congress
+R_6nAgEX3GKHDZiXH,NH,maggie hassan,state_local
 R_6ozvHFwI3GQNYgi,IL,duckworth,congress
 R_6ozvHFwI3GQNYgi,IL,durbin,congress
 R_6ozvHFwI3GQNYgi,IL,none,non_answer
@@ -941,11 +941,11 @@ R_6rdlRCAeTA1kNVH,GA,brian kemp,state_local
 R_6rdlRCAeTA1kNVH,GA,stacey abrams,state_local
 R_6rvlcVf9y0H5YvN,AZ,doug ducey,state_local
 R_6rvlcVf9y0H5YvN,AZ,katie hobbs,state_local
-R_6rvlcVf9y0H5YvN,AZ,kerry lake,congress
+R_6rvlcVf9y0H5YvN,AZ,kerry lake,state_local
 R_6sSGaGioVmXg4Np,NY,mox,unidentified
 R_6sSGaGioVmXg4Np,NY,schumer,congress
 R_6sSGaGioVmXg4Np,NY,smith,unidentified
-R_6sSGaGioVmXg4Np,NY,zeldin,congress
+R_6sSGaGioVmXg4Np,NY,zeldin,state_local
 R_6tEyNTh7kI5beX7,NV,catherine cortez masto,congress
 R_6tEyNTh7kI5beX7,NV,daniel corona,state_local
 R_6tEyNTh7kI5beX7,NV,daniele monroe moreno,state_local
@@ -960,7 +960,7 @@ R_6vcrFQ8rVW1AvHH,WI,mike gallagher,congress
 R_6vcrFQ8rVW1AvHH,WI,ron johnson,congress
 R_6vcrFQ8rVW1AvHH,WI,tammy baldwin,congress
 R_6vcrFQ8rVW1AvHH,WI,tony evers,state_local
-R_6vdmnjuz8zwm3ug,TX,beto,congress
+R_6vdmnjuz8zwm3ug,TX,beto,state_local
 R_6vdmnjuz8zwm3ug,TX,greg abbott,state_local
 R_6w1aNs3m1rQi8Zb,MI,ford,national
 R_6w1aNs3m1rQi8Zb,MI,gilcrist,state_local
@@ -990,8 +990,8 @@ R_6zO85fGEuY64e6C,CA,teump,national
 R_6zO85fGEuY64e6C,CA,trump,national
 R_6zOaZFFYHHleOPv,VA,glenn youngken,state_local
 R_6zOaZFFYHHleOPv,VA,northram,state_local
-R_6zOaZFFYHHleOPv,VA,tim kaine,congress
-R_6zOaZFFYHHleOPv,VA,warner,congress
+R_6zOaZFFYHHleOPv,VA,tim kaine,state_local
+R_6zOaZFFYHHleOPv,VA,warner,state_local
 R_6zOaZFFYHHleOPv,VA,winsom sears,state_local
 R_6zWYs9ZM94zgHyF,MI,coleman young,state_local
 R_6zWYs9ZM94zgHyF,MI,gary peters,congress
@@ -1023,9 +1023,9 @@ R_75Ah6DdDDsdKxyG,WA,inslee,state_local
 R_75HHJAPNuRN9wzy,VA,ben cline,congress
 R_75HHJAPNuRN9wzy,VA,bob good,congress
 R_75HHJAPNuRN9wzy,VA,glenn youngkin,state_local
-R_75HHJAPNuRN9wzy,VA,mark warner,congress
+R_75HHJAPNuRN9wzy,VA,mark warner,state_local
 R_75HHJAPNuRN9wzy,VA,sam rasoul,state_local
-R_75HHJAPNuRN9wzy,VA,tim kaine,congress
+R_75HHJAPNuRN9wzy,VA,tim kaine,state_local
 R_7609Di93pcL6Pnz,TX,greg abbot,state_local
 R_77HINi4I7qqwCXx,AZ,none,non_answer
 R_77NBCDd8vZ1oSYx,WA,none,non_answer
@@ -1041,7 +1041,7 @@ R_7CIsRhXFd8wtPfe,UT,mazie hirano,national
 R_7CIsRhXFd8wtPfe,UT,mike crapo,national
 R_7CIsRhXFd8wtPfe,UT,mike lee,congress
 R_7CIsRhXFd8wtPfe,UT,mitt romney,congress
-R_7E4qhSFZWXGuDfp,VA,mark warner,congress
+R_7E4qhSFZWXGuDfp,VA,mark warner,state_local
 R_7E4qhSFZWXGuDfp,VA,rob wittman,congress
 R_7Ep3QDY1kIkqEjd,WA,bob ferguson,state_local
 R_7Ep3QDY1kIkqEjd,WA,dave reichert,congress
@@ -1148,7 +1148,7 @@ R_7eeqdb52VlW3C0V,CA,donald trump,national
 R_7eeqdb52VlW3C0V,CA,joe biden,national
 R_7hSCuwqcWAXatEi,FL,none,non_answer
 R_7iUaiEhT7J54W13,CA,none,non_answer
-R_7j84jORrFl2YDl0,FL,charlie crist,congress
+R_7j84jORrFl2YDl0,FL,charlie crist,state_local
 R_7j84jORrFl2YDl0,FL,rin desantis,state_local
 R_7jhmh1uRE2d85DH,MI,jo iden,national
 R_7jhmh1uRE2d85DH,MI,witmore,state_local
@@ -1186,10 +1186,10 @@ R_7oy2HUOxH198x2h,MA,elizabeth warren,congress
 R_7oy2HUOxH198x2h,MA,jane swift,state_local
 R_7oy2HUOxH198x2h,MA,maura healy,state_local
 R_7oy2HUOxH198x2h,MA,mayor wu,state_local
-R_7oy2HUOxH198x2h,MA,mitt romney,national
+R_7oy2HUOxH198x2h,MA,mitt romney,state_local
 R_7oy2HUOxH198x2h,MA,scott brown,congress
 R_7qWeMxC4M1rTVjU,SC,jim clyburn,congress
-R_7qWeMxC4M1rTVjU,SC,joe cunningham,congress
+R_7qWeMxC4M1rTVjU,SC,joe cunningham,state_local
 R_7qWeMxC4M1rTVjU,SC,lindsey graham,congress
 R_7qWeMxC4M1rTVjU,SC,tim scott,congress
 R_7s7ThJHs8AjuQCk,VA,beyer,congress

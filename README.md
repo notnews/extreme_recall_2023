@@ -10,7 +10,7 @@ In Study 1 (MTurk; 962 Democratic and 922 Republican open-ended mentions with dy
 
 In Study 2 (Lucid, January 2024; 1,563 Democratic and 1,466 Republican mentions), three leaders account for most open-ended recall in each party. Joe Biden (35.7%), Barack Obama (15.7%), and Kamala Harris (13.8%) make up 65.2% of Democratic mentions. Donald Trump (37.6%), Ron DeSantis (11.4%), and Nikki Haley (6.4%) make up 55.4% of Republican mentions. Mean scaled extremity is 0.801 for Democratic mentions and 0.846 for Republican mentions. Respondents name 2.18 national leaders on average per party ([tabs/table_si_1_1.tex](tabs/table_si_1_1.tex)).
 
-Half of Study 2 (362 people) was also asked which state or local leaders come to mind for each party in their state. Of these, 114 (31%) named no state or local politician from their state. Counting members of, and candidates for, Congress from their state as well, 88 (24%) named no one. Each answer is hand-coded against the respondent's state in [state_politicians_coded.csv](data/politicians/state_politicians_coded.csv); the categories are defined in `scripts/00_survey_df_clean.R`.
+Half of Study 2 (362 people) was also asked which state or local leaders come to mind for each party in their state. Of these, 108 (30%) named no state or local politician from their state. Counting members of, and candidates for, Congress from their state as well, 88 (24%) named no one. Each answer is hand-coded against the respondent's state in [state_politicians_coded.csv](data/politicians/state_politicians_coded.csv); the categories are defined in `scripts/00_survey_df_clean.R`. The original coding, by name only, is in [state_politicians.csv](data/politicians/state_politicians.csv).
 
 ## Repository layout
 
