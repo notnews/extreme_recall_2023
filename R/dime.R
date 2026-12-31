@@ -6,7 +6,7 @@
 #   1. Pool every candidate record that belongs to the politician. DIME gives
 #      presidential nominees a second ID ("cand625nominee" is John McCain in 2008)
 #      and sometimes splits people who change office. PACs are left out.
-#   2. Drop cycles after the politician's last race. Old campaigns keep getting
+#   2. Drop cycles after the politician's last race before the survey. Old campaigns keep getting
 #      stray money: George W. Bush has a 2010 score from two donors.
 #   3. Drop cycles with fewer than 25 donors, the minimum in Bonica (2014,
 #      "Mapping the Ideological Marketplace").
@@ -35,9 +35,9 @@ read_dime <- function() {
 score_politicians <- function(dime, ids, through) {
   dime |>
     dplyr::inner_join(ids, by = "bonica.rid", relationship = "many-to-one") |>
+    dplyr::filter(cycle <= through) |>
     # `fecyear` is the election a row's money was raised for
     dplyr::mutate(last_race = max(fecyear), .by = politician) |>
-    dplyr::filter(cycle <= through) |>
     dplyr::mutate(
       usable = !is.na(recipient.cfscore.dyn) & cycle <= last_race & dplyr::coalesce(num.givers, 0) >= MIN_DONORS,
       cfscore = dplyr::if_else(usable, recipient.cfscore.dyn, NA)

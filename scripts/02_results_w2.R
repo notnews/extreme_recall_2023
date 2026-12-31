@@ -151,7 +151,7 @@ fig_6 <- df_er_open_w2 |>
     party = party_open_q,
     partisan
   ) |>
-  plot_partisanship(center = 0.8)
+  plot_partisanship()
 ggsave(here::here("figs", "partisanship_w2.pdf"), fig_6, width = 6, height = 5)
 
 ## Table 4

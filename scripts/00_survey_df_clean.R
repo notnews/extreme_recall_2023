@@ -196,7 +196,7 @@ df_er_open_w2 <-
   left_join(df_open_ids_complicated) |> 
   mutate(politican_clean = coalesce(politican_clean, politican_clean2)) |> 
   dplyr::select(-ends_with("2")) |> 
-  left_join(df_politician_info, by = c(politican_clean = "name"), relationship = "many-to-one") |> 
+  left_join(dplyr::select(df_politician_info, -cfscore), by = c(politican_clean = "name"), relationship = "many-to-one") |> 
   left_join(df_missing_party) |> 
   mutate(party_open_q = ifelse(str_detect(party_open_q,"Demo"), "Democrat",
                                ifelse(str_detect(party_open_q, "Repub"), "Republican", NA)),

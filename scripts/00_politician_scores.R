@@ -21,20 +21,27 @@ dime <- read_dime()
 # 1. Recalled and listed politicians ---
 
 names <- read_politicians("politician_names.csv")
-# A politician with no DIME record has a row with an empty ID
+# Every DIME record of each politician, and of members of Congress with more than
+# one. A politician with no DIME record has a row with an empty ID.
 ids <- read_politicians("politician_dime_ids.csv")
 stopifnot(
-  setequal(names$politician, ids$politician),
+  all(names$politician %in% ids$politician),
   !anyDuplicated(names[c("study", "name")]),
   all(ids$bonica.rid %in% c(dime$bonica.rid, NA))
 )
 ids <- drop_na(ids, bonica.rid)
 
 # The scores collected in 2013, on that release's scale, for a robustness check
+names_2013 <- names |>
+  filter(study == 1) |>
+  pivot_longer(c(name, politician), values_to = "name", names_to = NULL, cols_vary = "slowest") |>
+  mutate(politician = rep(names$politician[names$study == 1], 2), name = str_remove_all(str_to_lower(name), "[.']")) |>
+  bind_rows(read_politicians("names_in_2013_scores.csv")) |>
+  distinct(name, politician)
 scores_2013 <- rio::import(here::here("data", "turk", "names_scores.dta")) |>
   summarize(cfscore_2013 = mean(cfscoresdyn), .by = name) |>
-  inner_join(filter(names, study == 1) |> mutate(name = str_remove_all(str_to_lower(name), "\\.")), by = "name") |>
-  distinct(study, politician, cfscore_2013)
+  inner_join(names_2013, by = "name", relationship = "one-to-one") |>
+  transmute(study = 1, politician, cfscore_2013)
 
 politician_scores <- map(last_cycle, \(cycle) score_politicians(dime, ids, cycle)) |>
   list_rbind(names_to = "study") |>
@@ -63,12 +70,17 @@ score_congress <- function(last_cycle) {
       (seat == "federal:house" & cycle == last_cycle) |
         (seat == "federal:senate" & cycle %in% (last_cycle - c(0, 2, 4)))
     ) |>
-    distinct(bonica.rid, party = party_name)
+    left_join(ids, by = "bonica.rid") |>
+    mutate(politician = coalesce(politician, bonica.rid)) |>
+    distinct(politician, party = party_name)
+  member_ids <- ids |>
+    bind_rows(tibble(politician = winners$politician, bonica.rid = winners$politician)) |>
+    filter(politician %in% winners$politician, bonica.rid %in% dime$bonica.rid)
 
   dime |>
-    score_politicians(transmute(winners, politician = bonica.rid, bonica.rid) |> distinct(), last_cycle) |>
-    select(bonica.rid = politician, cfscore) |>
-    inner_join(winners, by = "bonica.rid")
+    score_politicians(member_ids, last_cycle) |>
+    select(politician, cfscore) |>
+    inner_join(winners, by = "politician")
 }
 
 congress_scores <- map(last_cycle, score_congress) |>

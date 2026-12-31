@@ -134,7 +134,9 @@ test_that("A score comes from the last real campaign before the survey", {
   expect_equal(pick(row(2004, 900, 1.2), row(2010, 900, 0.3, id = "y")), 0.3)
   expect_equal(pick(row(2010, 30, 1.2), row(2010, 900, 0.3)), 0.3)
   # Money raised between two races counts
-  expect_equal(pick(row(2010, 900, 1.2), row(2012, 170, 0.3, race = 2010), row(2014, 900, 0.8)), 0.3)
+  expect_equal(pick(row(2010, 900, 1.2), row(2012, 170, 0.3, race = 2010), row(2014, 9, 0.8), through = 2014), 0.3)
+  # but a race after the survey does not make an old campaign current
+  expect_equal(pick(row(2010, 900, 1.2), row(2012, 170, 0.3, race = 2010), row(2016, 900, 0.8)), 1.2)
   expect_equal(pick(row(2010, 24, 1.2)), NA_real_)
 })
 

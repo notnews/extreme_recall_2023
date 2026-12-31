@@ -39,12 +39,6 @@ ghwb <- c("george hw bush", "george h.w. bush", "george h. w. bush",
           "bush senior")
 
 
-df_clean_names  <- import("data/turk/clean_names.dta") |> 
-  dplyr::select(uniqid, dem_ex_mc, rep_ex_mc) |> 
-  mutate(dem_ex_mc = ifelse(dem_ex_mc == "", NA, dem_ex_mc), 
-         rep_ex_mc = ifelse(rep_ex_mc == "", NA, rep_ex_mc)) |> 
-  filter(!is.na(dem_ex_mc) & !is.na(rep_ex_mc))
-
 
 scores <- readRDS(here::here("data", "build", "politician_scores.rds")) |>
   filter(study == 1)
@@ -203,7 +197,7 @@ saveRDS(df_w1_complete, here::here("data", "build", "study1_clean.rds"), compres
 
 # Clean up
 rm(df_w1, df_w1_politician, df_w1_survey,
-   df_matched_names, df_missing_names, df_clean_names,
+   df_matched_names, df_missing_names,
    bill, hillary, clinton, jeb, bush, ghwb, gwb)
 
 
@@ -477,7 +471,7 @@ fig_3 <- df_w1_complete |>
     party = party_name,
     partisan = if_else(pship %in% c("Democrat", "Republican"), pship, NA)
   ) |>
-  plot_partisanship(center = 0.5)
+  plot_partisanship()
 ggsave(here::here("figs", "partisanship_w1.pdf"), fig_3, width = 6, height = 5)
 
 ## Inline numbers
@@ -516,6 +510,3 @@ df_w1_complete |>
   add_count(politicians_open_count) |> 
   dplyr::select(politicians_open_count, n) |> 
   distinct()
-
-328/(328+55+9+2)
-# 0.8324873
