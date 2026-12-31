@@ -33,20 +33,23 @@ list_bonica <- c(
   "cand116996", "cand141779", "cand1161", "cand110286","cand583", "cand159281", 
   "cand1002", "cand149269", "cand140679", "cand137716", "cand1403", "cand159285",
   "cand141152", "cand50384", "cand144919", "cand1608", "cand61168", "cand142635",
-  "cand180820", "cand1603", "cand418", "cand69014415", "cand607", "cand909", 
+  "cand180820", "cand1603", "cand418", "cand175167", "cand607", "cand909", 
   "cand188224", "cand69030231", "cand50421", "cand47166", "cand1119", "cand147768", 
   "cand190976", "cand142740", "cand197013", "cand43832", "cand140557", "cand100450",
   "cand10", "cand160447", "cand616", "cand143041", "cand1312", "cand145542",
   "cand104638", "cand1635", "cand1588", "cand1592", "cand303", "cand143308", 
   "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
-  "cand68893433", "cand68896317", "cand190769", "cand189537", "cand137082",
+  "cand68893433", "cand68896317", "cand189537", "cand137082",
   "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee")
 
 df_er_open_w2 <-
   df_er_open_w2 |> 
   ungroup() |> 
-  mutate(recipient.cfscore.dyn = ifelse(is.na(politican_clean_count), NA, recipient.cfscore.dyn),
-         recipient.cfscore.dyn = ifelse(party_open_q != party_name, NA, recipient.cfscore.dyn),
+  # politican_clean_count is missing when the politician belongs to the other
+  # party, so none of the scores should count.
+  mutate(across(c(recipient.cfscore.dyn, recipient.cfscore.dyn_prop,
+                  recipient.cfscore.dyn_moderate, recipient.cfscore.dyn_extreme),
+                \(score) if_else(is.na(politican_clean_count), NA, score)),
          recipient.cfscore.dyn_scaled1 = ifelse(party_open_q == "Democrat", recipient.cfscore.dyn, NA),
          recipient.cfscore.dyn_scaled2 = ifelse(party_open_q == "Republican", recipient.cfscore.dyn, NA),
          recipient.cfscore.dyn_scaled_comb = coalesce(abs(recipient.cfscore.dyn_scaled1),recipient.cfscore.dyn_scaled2),
@@ -66,7 +69,8 @@ df_er_open_w2 <-
          recipient.cfscore.dyn_scaled_extreme_comb = rescale(recipient.cfscore.dyn_scaled_extreme_comb),
          recipient.cfscore.dyn_scaled_moderate_comb = coalesce(abs(recipient.cfscore.dyn_scaled_moderate_1), recipient.cfscore.dyn_scaled_moderate_2),
          recipient.cfscore.dyn_scaled_moderate_comb = rescale(recipient.cfscore.dyn_scaled_moderate_comb),
-         number_inverse = ((number - 4) * -1) / 3) |>
+         # First named = 1, third = 0
+         number_inverse = (3 - number) / 2) |>
   dplyr::select(-c(recipient.cfscore.dyn_scaled1, recipient.cfscore.dyn_scaled2)) |>
   ungroup()
 
@@ -287,6 +291,12 @@ etable(
   lm_tab3_2,
   tex = TRUE,
   replace = TRUE,
+  dict = c(
+    recipient.cfscore.dyn_scaled_prop_comb = "Ideological extremity",
+    number_inverse = "Recall order (first = 1, third = 0)",
+    party_open_qRepublican = "Republican"
+  ),
+  digits = 3,
   file = here::here("tabs", "table_3.tex")
 )
 print(etable(lm_tab3_1, lm_tab3_2))
@@ -297,13 +307,24 @@ print(etable(lm_fig_6))
 
 ## Table 4
 lm_tab4_1 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + (1 | ResponseId), data = df_closed_long_w2)
-lm_tab4_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race_ethnicity + recency + most_recent_office_f + (1 | ResponseId), data = df_closed_long_w2)
+lm_tab4_2 <- lmer(selected ~ recipient.cfscore.dyn_scaled_comb + race_ethnicity + recency + cand.gender + most_recent_office_f + (1 | ResponseId), data = df_closed_long_w2)
 
 print(bind_rows(
   mutate(tidy(lm_tab4_1, effects = "fixed"), model = "Model 1"),
   mutate(tidy(lm_tab4_2, effects = "fixed"), model = "Model 2")
 ))
 
+
+# Politicians named under the wrong party, leaving aside historical and
+# third-party figures, "Kennedy" (which could be either party's) and Marianne
+# Williamson (a Democrat whose party is miscoded)
+not_clearly_wrong <- c("Abraham Lincoln", "Theodore Roosevelt", "Thomas Jefferson", "Benjamin Franklin",
+                       "Ross Perot", "John F. Kennedy ambiguous", "Marianne Williamson")
+df_er_open_w2 |>
+  filter(!is.na(politican_clean), party_name != party_open_q, !politican_clean %in% not_clearly_wrong) |>
+  count(party_open_q, politican_clean, sort = TRUE) |>
+  mutate(total = sum(n)) |>
+  print()
 
 # Number of three politicians
 df_er_open_w2 |> 
@@ -333,7 +354,7 @@ df_gender <-
                               ifelse(is.na(cand.gender) & !politican_clean %in% c("Janet Mills", "Marianne Williamson", 
                                                                              "Nicole Beus Harris", "Ronna Mcdaniel", 
                                                                              "Sarah Palin"), "M",cand.gender)),
-         cand.gender = ifelse(politican_clean == "Maureen Healy", "F", cand.gender),
+         cand.gender = ifelse(politican_clean == "Maura Healey", "F", cand.gender),
          cand.gender_dummy = ifelse(cand.gender == "F", 1, 0))
 
 

@@ -27,13 +27,13 @@ list_bonica_open <- c("cand3335nominee", "cand221nominee", "cand100270nominee", 
                       "cand116996", "cand141779", "cand1161", "cand110286","cand583", "cand159281", 
                       "cand1002", "cand149269", "cand140679", "cand137716", "cand1403", "cand159285",
                       "cand141152", "cand50384", "cand144919", "cand1608", "cand61168", "cand142635",
-                      "cand180820", "cand1603", "cand418", "cand69014415", "cand607", "cand909", 
+                      "cand180820", "cand1603", "cand418", "cand175167", "cand607", "cand909", 
                       "cand188224", "cand69030231", "cand50421", "cand47166", "cand1119", "cand147768", 
                       "cand190976", "cand142740", "cand197013", "cand43832", "cand140557", "cand100450",
                       "cand10", "cand160447", "cand616", "cand143041", "cand1312", "cand145542",
                       "cand104638", "cand1635", "cand1588", "cand1592", "cand303", "cand143308", 
                       "cand28657", "cand152762", "cand161330", "cand141770", "cand153043", "cand1182", 
-                      "cand68893433", "cand68896317", "cand190769", "cand189537", "cand137082",
+                      "cand68893433", "cand68896317", "cand189537", "cand137082",
                       "cand142904","cand75384", "cand75700", "cand131167", "cand3332nominee")
 
 df_open_ids <- read_csv("data/politicians/names_open_to_id_coded.csv", show_col_types = FALSE)

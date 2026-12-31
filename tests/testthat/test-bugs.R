@@ -94,3 +94,25 @@ test_that("Closed-ended choices carry the party of their question", {
   expect_true(all(closed$party[stringr::str_starts(closed$question_closed, "Q5")] == "dem"))
   expect_true(all(closed$party[stringr::str_starts(closed$question_closed, "Q6")] == "rep"))
 })
+
+test_that("Recall order runs from 1 for the first name to 0 for the third", {
+  expect_equal(w1$number_inverse, c(1, 0.5, 0)[w1$recall_order])
+  expect_equal(s2$df_er_open_w2$number_inverse, c(1, 0.5, 0)[s2$df_er_open_w2$number])
+})
+
+test_that("Study 2 leaves politicians named for the wrong party unscored", {
+  open <- s2$df_er_open_w2
+  scored <- c("recipient.cfscore.dyn_scaled_prop_comb", "recipient.cfscore.dyn_scaled_moderate_comb",
+              "recipient.cfscore.dyn_scaled_extreme_comb")
+  expect_contains(names(open), scored)
+  wrong <- dplyr::filter(open, !is.na(politican_clean), party_name != party_open_q)
+  expect_true(all(c("Joseph Biden", "Donald Trump") %in% wrong$politican_clean))
+  expect_true(all(is.na(wrong[scored])))
+  expect_false(any(c("chuck hagel", "orin hatch") %in% w1$name))
+})
+
+test_that("Governors Healey and Youngkin are not linked to other candidates", {
+  open <- s2$df_er_open_w2
+  expect_false(any(c("cand69014415", "cand190769") %in% open$bonica.rid))
+  expect_equal(unique(open$bonica.rid[open$politican_clean %in% "Maura Healey"]), "cand175167")
+})

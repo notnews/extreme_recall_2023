@@ -119,7 +119,9 @@ df_w1_complete <-
   distinct() |> 
   add_count(name = "total") |> 
   mutate(name = ifelse(total > 1 & subtotal != max(subtotal), NA, name),
-         name = ifelse(name == "harry truman" & recall_party == "rep", NA, name)) |> 
+         name = ifelse(name == "harry truman" & recall_party == "rep", NA, name),
+         # Republican senators no one named under the Republican question
+         name = ifelse(name %in% c("chuck hagel", "orin hatch") & recall_party == "dem", NA, name)) |> 
   dplyr::select(-c(subtotal, total)) |> 
   left_join(df_missing_cf) |> 
   ungroup() |> 
@@ -132,7 +134,8 @@ df_w1_complete <-
          dwnom1 = coalesce(dwnom1, dwnom1_new),
          dwnom2 = coalesce(dwnom2, dwnom2_new),
          recipient.cfscore.dyn = coalesce(recipient.cfscore.dyn, recipient.cfscore.dyn_new),
-         number_inverse = ((recall_order -4)*-1)/3) |> 
+         # First named = 1, third = 0
+         number_inverse = (3 - recall_order) / 2) |> 
   dplyr::select(-c(ends_with("_new"), drop)) |> 
   left_join(df_w1_survey) |> 
   group_by(ResponseId, recall_party) |>
@@ -454,10 +457,30 @@ etable(
   lm_1_2,
   tex = TRUE,
   replace = TRUE,
+  dict = c(
+    recipient.cfscore.dyn_scaled_prop_comb = "Ideological extremity",
+    number_inverse = "Recall order (first = 1, third = 0)",
+    party_nameRepublican = "Republican"
+  ),
+  digits = 3,
   file = here::here("tabs", "table_1.tex")
 )
 print(etable(lm_1_1, lm_1_2))
 
+
+# Politicians clearly named under the wrong party. The entries were read by hand,
+# because a cleared name can also be a non-answer or a non-politician.
+wrong_party <- list(
+  dem = c("bush", "cantor", "chris christie", "chuck hegel", "john boehner",
+          "newt gingrich", "nixon", "orin hatch", "rand paul", "ron paul"),
+  rep = c("barrac obama", "biden", "bill clinton", "harry reid", "harry truman", "hillary",
+          "jimmy carter", "john kerry", "kerry", "nancy pelosi", "obama")
+)
+df_w1_complete |>
+  summarize(wrong_party = sum(is.na(name) & (
+    (recall_party == "dem" & politician_as_entered %in% wrong_party$dem) |
+      (recall_party == "rep" & politician_as_entered %in% wrong_party$rep)))) |>
+  print()
 
 ## Closed ended analysis
 
