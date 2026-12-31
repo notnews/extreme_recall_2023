@@ -4,7 +4,7 @@ Replication materials for Gaurav Sood and Daniel Weitzel, *Extreme Recall: Which
 
 ## Main findings
 
-When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.17 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale. Much of the Study 2 gap is Donald Trump; without him it is 0.02. In both studies and both parties, recalled politicians are more extreme on average than the party's members of Congress ([tabs/table_si_congress.tex](tabs/table_si_congress.tex)).
+When Americans think of the Democratic or Republican Party, a small set of national leaders dominates recall, and the politicians named first are more ideologically extreme than those named later: by 0.15 in Study 1 and 0.11 in Study 2, first to third, on a 0-to-1 scale. Much of the Study 2 gap is Donald Trump; without him it is 0.02. In both studies and both parties, recalled politicians are more extreme on average than the party's members of Congress ([tabs/table_si_congress.tex](tabs/table_si_congress.tex)).
 
 In Study 1 (MTurk; 997 Democratic and 976 Republican open-ended mentions, 962 and 925 of them with dynamic DIME CFscores), Barack Obama accounts for 32.0% of Democratic mentions, while John Boehner (15.4%) and George W. Bush (14.0%) lead Republican mentions. On the 0-to-1 rescaled dynamic CFscore scale, mean extremity is 0.492 for Democratic mentions and 0.505 for Republican mentions (proportional coding for ambiguous Bush and Clinton mentions; see [tabs/table_si_2_2.tex](tabs/table_si_2_2.tex) for moderate and extreme bounds).
 
@@ -28,10 +28,10 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 | `scripts/01_results_w1.R` | Study 1 main-text estimates and figures |
 | `scripts/02_results_w2.R` | Study 2 main-text estimates and figures |
 | `scripts/03_si.R` | Supporting Information figures and tables |
-| `scripts/04_congress.R` | Compare recalled politicians with their party in Congress |
+| `scripts/04_congress.R` | Compare recalled politicians with their party in Congress, and repeat the recall-order result with other scores |
 | `scripts/05_media.R` | Relate recall in Study 1 to screen time on cable news |
 | `figs/` | Rendered figures |
-| `tabs/` | Generated LaTeX table fragments (`table_1.tex` to `table_5.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`, `table_si_congress.tex`, `table_si_gender.tex`, `table_si_ideology.tex`, `table_si_media_no_obama.tex`, `table_si_media_observed.tex`) |
+| `tabs/` | Generated LaTeX table fragments (`table_1.tex` to `table_5.tex`, `table_si_1_1.tex`, `table_si_2_2.tex`, `table_si_congress.tex`, `table_si_gender.tex`, `table_si_ideology.tex`, `table_si_media_no_obama.tex`, `table_si_media_observed.tex`, `table_si_score_choice.tex`) |
 | `tests/testthat/` | Regression tests for coding and scaling invariants |
 | `ms/` | Manuscript (`ms/recall.pdf`) |
 | `admin/` | IRB protocols |

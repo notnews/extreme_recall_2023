@@ -275,3 +275,20 @@ test_that("Al Gore picks are not filed under Harry Reid", {
     dplyr::count(politician)
   expect_equal(counts$n[match(c("Al Gore", "Harry Reid"), counts$politician)], c(36, 14))
 })
+
+test_that("Every Study 1 politician in the 2013 score file is scored, however few their donors", {
+  archive <- rio::import(here::here("data", "turk", "names_scores.dta"))
+  byrd <- unique(w1$recipient.cfscore.dyn_prob[w1$name_prop %in% "robert byrd"])
+  expect_equal(byrd, archive$cfscoresdyn[archive$name == "robert byrd"], tolerance = 1e-6)
+})
+
+test_that("The score-choice table starts from the published specifications", {
+  recall_order <- function(file) {
+    row <- grep("^ *Recall order .*third = 0\\) +&", readLines(here::here("tabs", file)), value = TRUE)
+    trimws(strsplit(row, "&")[[1]][-1])
+  }
+  choices <- recall_order("table_si_score_choice.tex")
+  expect_length(choices, 5)
+  expect_equal(choices[1], recall_order("table_1.tex")[1])
+  expect_equal(choices[4], recall_order("table_3.tex")[1])
+})

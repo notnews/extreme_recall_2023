@@ -22,11 +22,11 @@ read_dime <- function() {
 # One row per ID. DIME gives a presidential nominee a second ID for that campaign
 # ("cand625nominee" is John McCain in 2008). The two are scored separately, so
 # the ID lists decide which one stands for the politician.
-latest_dime_scores <- function(dime, ids, through = 2020) {
+latest_dime_scores <- function(dime, ids, through = 2020, min_donors = MIN_DONORS) {
   dime |>
     dplyr::filter(bonica.rid %in% ids, recipient.type == "cand", cycle <= through) |>
     dplyr::mutate(
-      scored = !is.na(recipient.cfscore.dyn) & dplyr::coalesce(num.givers, 0) >= MIN_DONORS,
+      scored = !is.na(recipient.cfscore.dyn) & dplyr::coalesce(num.givers, 0) >= min_donors,
       recipient.cfscore.dyn = dplyr::if_else(scored, recipient.cfscore.dyn, NA),
       executive = stringr::str_detect(seat, "president|governor")
     ) |>

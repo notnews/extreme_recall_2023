@@ -1,7 +1,8 @@
 # 04_congress.R
 # Compare the extremity of recalled politicians with their party in Congress.
 # Writes figs/extremity_w1.pdf (Figure 2), figs/extremity_w2.pdf (Figure 5) and
-# tabs/table_si_congress.tex. Reads data/build/ files from scripts 01 and 02.
+# tabs/table_si_congress.tex. Also writes tabs/table_si_score_choice.tex, which
+# repeats column 1 of Tables 1 and 3 with other DIME scores. Reads data/build/ files from scripts 01 and 02.
 #
 # Both groups are scored from the same DIME release with the same rule
 # (R/dime.R), using cycles up to the last election before the survey. Study 1's
@@ -115,9 +116,58 @@ c("Study 1" = "extremity_w1.pdf", "Study 2" = "extremity_w2.pdf") |>
     ggsave(here::here("figs", file), plot_extremity(filter(scores, study == name)), width = 7.5, height = 5)
   })
 
-# 4. Table 1, column 1, with these scores (footnote in Study 1) ---
+# 4. Column 1 of Tables 1 and 3 with other scores ---
 
-recalled_w1 |>
-  mutate(extremity = scales::rescale(extremity)) |>
-  fixest::feols(extremity ~ number_inverse, data = _, cluster = ~ResponseId) |>
-  print()
+mentions_w1 <- readRDS(here::here("data", "build", "study1_clean.rds")) |>
+  ungroup() |>
+  mutate(name = str_squish(name_prop)) |>
+  left_join(w1_ids, by = "name", relationship = "many-to-one") |>
+  transmute(ResponseId, number_inverse, party = party_name, bonica.rid,
+            extremity = recipient.cfscore.dyn_scaled_prop_comb)
+
+# `bonica.rid` is who the answer was first coded as. An ambiguous "Bush" or
+# "Clinton" may have been allocated to the other one.
+mentions_w2 <- readRDS(here::here("data", "build", "study2_analysis.rds"))$df_er_open_w2 |>
+  filter(!is.na(politican_clean_count)) |>
+  transmute(
+    ResponseId, number_inverse, party = party_open_q,
+    bonica.rid = case_when(
+      str_starts(politican_clean_prop, "Bill Clinton") ~ "cand3333nominee",
+      str_starts(politican_clean_prop, "Hillary Clinton") ~ "cand1572nominee",
+      str_starts(politican_clean_prop, "George W Bush") ~ "cand3334nominee",
+      str_starts(politican_clean_prop, "George HW Bush") ~ "cand3332nominee",
+      .default = bonica.rid
+    )
+  )
+
+rescore <- function(mentions, through, min_donors) {
+  scores <- latest_dime_scores(dime, unique(mentions$bonica.rid), through, min_donors) |>
+    select(bonica.rid, recipient.cfscore.dyn)
+  mentions |>
+    left_join(scores, by = "bonica.rid") |>
+    mutate(extremity = scales::rescale(extremity(recipient.cfscore.dyn, party)))
+}
+
+score_choices <- list(
+  mentions_w1,
+  rescore(mentions_w1, through = 2012, min_donors = MIN_DONORS),
+  rescore(mentions_w1, through = 2012, min_donors = 0),
+  rescore(mentions_w2, through = 2020, min_donors = MIN_DONORS),
+  rescore(mentions_w2, through = 2020, min_donors = 0)
+) |>
+  map(\(data) fixest::feols(extremity ~ number_inverse, data = data, cluster = ~ResponseId))
+
+fixest::etable(
+  score_choices,
+  tex = TRUE,
+  replace = TRUE,
+  headers = list(
+    "Study" = c("Study 1", "Study 1", "Study 1", "Study 2", "Study 2"),
+    "Scores" = c("2013 file", "Current DIME", "Current DIME", "Current DIME", "Current DIME"),
+    "Minimum donors" = c("None", "25", "None", "25", "None")
+  ),
+  dict = c(extremity = "Ideological extremity", number_inverse = "Recall order (first = 1, third = 0)"),
+  digits = 3,
+  file = here::here("tabs", "table_si_score_choice.tex")
+)
+print(fixest::etable(score_choices))
