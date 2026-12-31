@@ -1,0 +1,926 @@
+study,answer,party_asked,name
+1,terry mcauliffe,,Terry McAuliffe
+1,terry mcaullife,,Terry McAuliffe
+1,abe lincoln,,abraham lincoln
+1,abraham lincoln,,abraham lincoln
+1,stevenson,,adlai stevenson
+1,al gore,,al gore
+1,gore,,al gore
+1,klobuchar,,amy klobuchar
+1,senator amy koblucher,,amy klobuchar
+1,b obama,,barack obama
+1,b. obama,,barack obama
+1,barach obama,,barack obama
+1,barack obama,,barack obama
+1,barak obama,,barack obama
+1,barrac obama,,barack obama
+1,barrack obama,,barack obama
+1,barrack oboma,,barack obama
+1,barrak obama,,barack obama
+1,barrak oboma,,barack obama
+1,brack obama,,barack obama
+1,brarack obama,,barack obama
+1,obama,,barack obama
+1,oboma,,barack obama
+1,pres. obama,,barack obama
+1,president barack obama,,barack obama
+1,president barak obama,,barack obama
+1,president barak oboma,,barack obama
+1,president obama,,barack obama
+1,barbara boxer,,barbara boxer
+1,barney frank,,barney frank
+1,barry goldwater,,barry goldwater
+1,ben cardin,,ben cardin
+1,bernie sanders,,bernie sanders
+1,bill clinton,,bill clinton
+1,pres. clinton,,bill clinton
+1,president clinton,,bill clinton
+1,bob casey,,bob casey
+1,bob dole,,bob dole
+1,dole,,bob dole
+1,bobby jindal,,bobby jindal
+1,bush,,"bush, ambiguous"
+1,george bush,,"bush, ambiguous"
+1,president bush,,"bush, ambiguous"
+1,chis christie,,chris christie
+1,chris chistie,,chris christie
+1,chris christi,,chris christie
+1,chris christie,,chris christie
+1,chris christy,,chris christie
+1,chrisiie,,chris christie
+1,christi,,chris christie
+1,christie,,chris christie
+1,chritie,,chris christie
+1,gov christie,,chris christie
+1,chuck hegel,,chuck hagel
+1,chuck schumer,,chuck schumer
+1,schumer,,chuck schumer
+1,clinton,,"clinton, ambiguous"
+1,clintony,,"clinton, ambiguous"
+1,klinton,,"clinton, ambiguous"
+1,condoleeza rice,,condoleeza rice
+1,connie rice,,condoleeza rice
+1,corey booker,,cory booker
+1,cory booker,,cory booker
+1,dan quayle,,dan quayle
+1,debbi waserman schultz,,debbie wasserman schultz
+1,debbie wasserman schultz,,debbie wasserman schultz
+1,diane feinstienbergman,,diane feinstein
+1,dianne feinstein,,diane feinstein
+1,feinstein,,diane feinstein
+1,cheney,,dick cheney
+1,dick cheney,,dick cheney
+1,dick chenney,,dick cheney
+1,dick durbin,,dick durbin
+1,durbin,,dick durbin
+1,eisenhower,,dwight eisenhower
+1,elizabeth warren,,elizabeth warren
+1,warren,,elizabeth warren
+1,cantor,,eric cantor
+1,eric antor,,eric cantor
+1,eric cantor,,eric cantor
+1,eric castor,,eric cantor
+1,representative erik paulsen,,erik paulsen
+1,f d roosevelt,,franklin delano roosevelt
+1,franklin roosevelt,,franklin delano roosevelt
+1,roosevelt,,franklin delano roosevelt
+1,fred upton,,fred upton
+1,giffords,,gabby giffords
+1,bush senior,,george h. w. bush
+1,bush sr,,george h. w. bush
+1,g hw bush,,george h. w. bush
+1,george bush sr.,,george h. w. bush
+1,"george bush, senior",,george h. w. bush
+1,"george bush, sr.",,george h. w. bush
+1,george h w bush,,george h. w. bush
+1,george h. bush,,george h. w. bush
+1,george h. w. bush,,george h. w. bush
+1,george h.w. bush,,george h. w. bush
+1,george hw bush,,george h. w. bush
+1,mcgovern,,george mcgovern
+1,bush 2,,george w bush
+1,bush jr,,george w bush
+1,bush jr.,,george w bush
+1,bush junior,,george w bush
+1,george bush ii,,george w bush
+1,george bush jr,,george w bush
+1,george bush jr.,,george w bush
+1,george w bush,,george w bush
+1,george w. bush,,george w bush
+1,george wbush,,george w bush
+1,president george bush (2nd one),,george w bush
+1,president george bush (jr),,george w bush
+1,w. bush,,george w bush
+1,george washington,,george washington
+1,ford,,gerald ford
+1,gerald ford,,gerald ford
+1,greg walden,,greg walden
+1,hal rogers,,hal rogers
+1,harry reed,,harry reid
+1,harry reid,,harry reid
+1,harry ried,,harry reid
+1,reed,,harry reid
+1,reid,,harry reid
+1,sen. reid,,harry reid
+1,harry truman,,harry truman
+1,heidi heitkamp,,heidi heitkamp
+1,hilary clinton,,hillary clinton
+1,hiliary clinton,,hillary clinton
+1,hillary,,hillary clinton
+1,hillary clinton,,hillary clinton
+1,hillary cliton,,hillary clinton
+1,hillary cllinton,,hillary clinton
+1,hillary rodham clinton,,hillary clinton
+1,hilliary clinton,,hillary clinton
+1,jack dorgan,,jack dorgan
+1,jean shaheen,,jeanne shaheen
+1,bush's brother,,jeb bush
+1,jeb bush,,jeb bush
+1,jerry brown,,jerry brown
+1,carter,,jimmy carter
+1,jimmie carter,,jimmy carter
+1,jimmy carter,,jimmy carter
+1,pres. carter,,jimmy carter
+1,president jimmy carter,,jimmy carter
+1,biden,,joe biden
+1,joe beiden,,joe biden
+1,joe biden,,joe biden
+1,joe bieden,,joe biden
+1,joe byen,,joe biden
+1,joseph biden,,joe biden
+1,vice president biden,,joe biden
+1,boehner,,john boehner
+1,boener,,john boehner
+1,boenher,,john boehner
+1,boenor,,john boehner
+1,boherer,,john boehner
+1,bohner,,john boehner
+1,bomner,,john boehner
+1,jim boehner,,john boehner
+1,joe boenher,,john boehner
+1,john baner,,john boehner
+1,john banher,,john boehner
+1,john banner,,john boehner
+1,john bayner,,john boehner
+1,john baynore,,john boehner
+1,john beoner,,john boehner
+1,john bhoener,,john boehner
+1,john boedner,,john boehner
+1,john boehneir,,john boehner
+1,john boehner,,john boehner
+1,john boener,,john boehner
+1,john boenher,,john boehner
+1,john bohenor,,john boehner
+1,john bohner,,john boehner
+1,johne boehner,,john boehner
+1,koehner,,john boehner
+1,representative boenhner,,john boehner
+1,john campbell,,john campbell
+1,john conyers,,john conyers
+1,cornyn,,john cornyn
+1,john ensign,,john ensign
+1,jf kennedy,,john f. kennedy
+1,jfk,,john f. kennedy
+1,john f kennedy,,john f. kennedy
+1,john f. kennedy,,john f. kennedy
+1,john kennedy,,john f. kennedy
+1,kennedy,,john f. kennedy
+1,president john f kennedy,,john f. kennedy
+1,john kasich,,john kasich
+1,john carey,,john kerry
+1,john kerry,,john kerry
+1,kerry,,john kerry
+1,john mccain,,john mccain
+1,mc cain,,john mccain
+1,mccain,,john mccain
+1,mccaine,,john mccain
+1,mckain,,john mccain
+1,sen. mccain,,john mccain
+1,jon huntsman,,jon huntsman
+1,karl rove,,karl rove
+1,ayotte,,kelly ayotte
+1,ken calvert,,ken calvert
+1,kevin mccarthy,,kevin mccarthy
+1,kirsten gillibrand,,kirsten gillibrand
+1,rep. terry,,lee terry
+1,lindsay graham,,lindsey graham
+1,lyndon johnson,,lyndon johnson
+1,marco rubio,,marco rubio
+1,mark rubio,,marco rubio
+1,rubio,,marco rubio
+1,mark warner,,mark warner
+1,o'malley,,martin o'malley
+1,max baucus,,max baucus
+1,michael bloomberg,,michael bloomberg
+1,michael steele,,michael steele
+1,bachman,,michele bachmann
+1,bachmann,,michele bachmann
+1,michele bachman,,michele bachmann
+1,michele bachmann,,michele bachmann
+1,michelle bachman,,michele bachmann
+1,michelle bachmann,,michele bachmann
+1,sen. johanns,,mike johanns
+1,mike lee,,mike lee
+1,mitch daniels,,mitch daniels
+1,mc conally,,mitch mcconnell
+1,mcconnel,,mitch mcconnell
+1,mcconnell,,mitch mcconnell
+1,mich mcconnel,,mitch mcconnell
+1,mitch mcconell,,mitch mcconnell
+1,mitch mcconnel,,mitch mcconnell
+1,mitch mcconnell,,mitch mcconnell
+1,mitch mconnel,,mitch mcconnell
+1,mit romni,,mitt romney
+1,mitt romey,,mitt romney
+1,mitt romney,,mitt romney
+1,romey,,mitt romney
+1,romney,,mitt romney
+1,nacy pelosi,,nancy pelosi
+1,nanci pelosi,,nancy pelosi
+1,nancy pelosi,,nancy pelosi
+1,nancy poliski,,nancy pelosi
+1,nancy polosi,,nancy pelosi
+1,palosi,,nancy pelosi
+1,peloci,,nancy pelosi
+1,pelosi,,nancy pelosi
+1,pelosi (sp),,nancy pelosi
+1,pelosie,,nancy pelosi
+1,rep. pelosi,,nancy pelosi
+1,newt gengrich,,newt gingrich
+1,newt gingrech,,newt gingrich
+1,newt gingrich,,newt gingrich
+1,nute grinwrich,,newt gingrich
+1,nickey haley,,nikki haley
+1,orin hatch,,orin hatch
+1,pat buchanan,,pat buchanan
+1,patrick leahy,,patrick leahy
+1,paul ryan,,paul ryan
+1,ryan,,paul ryan
+1,emanuel,,rahm emanuel
+1,paul rand,,rand paul
+1,rand,,rand paul
+1,rand paul,,rand paul
+1,reince priebus,,reince priebus
+1,nixon,,richard nixon
+1,richard nixon,,richard nixon
+1,tricky dick nixon,,richard nixon
+1,rick berg,,rick berg
+1,rick perry,,rick perry
+1,rick santorum,,rick santorum
+1,rick scott,,rick scott
+1,robert byrd,,robert byrd
+1,robert kenney,,robert kennedy
+1,ron cuccinelli,,ron cuccinelli
+1,ron paul,,ron paul
+1,president reagen,,ronald reagan
+1,president ronald reagen,,ronald reagan
+1,reagan,,ronald reagan
+1,reagon,,ronald reagan
+1,regan,,ronald reagan
+1,regon,,ronald reagan
+1,ronald ragan,,ronald reagan
+1,ronald reagan,,ronald reagan
+1,ronald reagen,,ronald reagan
+1,ronald regan,,ronald reagan
+1,ronald reygan,,ronald reagan
+1,russ feingold,,russ feingold
+1,palian,,sarah palin
+1,palin,,sarah palin
+1,paulin,,sarah palin
+1,sara palin,,sarah palin
+1,sarah palen,,sarah palin
+1,sarah palin,,sarah palin
+1,scott walker,,scott walker
+1,walker,,scott walker
+1,sherrod brown,,sherrod brown
+1,hoyer,,steny hoyer
+1,steve sweenie,,steve sweeney
+1,cruz,,ted cruz
+1,ted cruise,,ted cruz
+1,ted cruz,,ted cruz
+1,ted kennedy,,ted kennedy
+1,teddy roosevelt,,teddy roosevelt
+1,theodore roosevelt,,teddy roosevelt
+1,tim kaine,,tim kaine
+1,virginia foxx,,virginia foxx
+1,wendy davis,,wendy davis
+1,algo,,
+1,bill o'reilly,,
+1,can't recall,,
+1,can't recll,,
+1,chuck shaheen,,
+1,clinton (both),,
+1,dandrid,,
+1,don't know,,
+1,elizabeth mitchell,,
+1,fox news,,
+1,george clinton,,
+1,glen beck,,
+1,i cant think of any!,,
+1,joe ryan,,
+1,john,,
+1,kent,,
+1,lee,,
+1,liy,,
+1,michelle obama,,
+1,mitchell,,
+1,n/a,,
+1,na,,
+1,nancy ragin,,
+1,none,,
+1,oprah,,
+1,president,,
+1,price,,
+1,roberts,,
+1,rush limbaugh,,
+1,rush limbaugh (it's true),,
+1,rush limbaugh?,,
+1,sarah brady,,
+1,tony parker,,
+2,abraham lincoln,,Abraham Lincoln
+2,lincoln,,Abraham Lincoln
+2,adam kinzinger,,Adam Kinzinger
+2,eliot espilat,,Adriano Espaillat
+2,al franken,,Al Franken
+2,al gore,,Al Gore
+2,aleki gore,,Al Gore
+2,alex padilla,,Alex Padilla
+2,alexandra ocasio cortez,,Alexandria Ocasio Cortez
+2,alexandria ocasio cortez,,Alexandria Ocasio Cortez
+2,aoc,,Alexandria Ocasio Cortez
+2,amy klobashar,,Amy Klobuchar
+2,amy klobuchar,,Amy Klobuchar
+2,andrew johnson,,Andrew Johnson
+2,arnold shwarseeneggar,,Arnold Schwarzenegger
+2,ronald schwarzenegger,,Arnold Schwarzenegger
+2,asa hutcinson,,Asa Hutchinson
+2,bar back obama,,Barack Obama
+2,barac obama,,Barack Obama
+2,barack o'bama,,Barack Obama
+2,barack obama,,Barack Obama
+2,barak obama,,Barack Obama
+2,barbark omaba,,Barack Obama
+2,barrack obama,,Barack Obama
+2,barrak obama,,Barack Obama
+2,barrock obama,,Barack Obama
+2,barsck obama,,Barack Obama
+2,batak obama,,Barack Obama
+2,bracaka obama,,Barack Obama
+2,brarock obama,,Barack Obama
+2,brock obama,,Barack Obama
+2,obama,,Barack Obama
+2,obamaa,,Barack Obama
+2,oboma,,Barack Obama
+2,obomba,,Barack Obama
+2,president obama,,Barack Obama
+2,ben carson,,Ben Carson
+2,benjamin franklin,,Benjamin Franklin
+2,benjamin harrison,,Benjamin Harrison
+2,bernie sander,,Bernie Sanders
+2,bernie sanders,,Bernie Sanders
+2,sanders,,Bernie Sanders
+2,bill clintin,,Bill Clinton
+2,bill clinton,,Bill Clinton
+2,bill cliton,,Bill Clinton
+2,bill clonton,,Bill Clinton
+2,bill lee,,Bill Lee
+2,bob menendez,,Bob Menendez
+2,brian kemp,,Brian Kemp
+2,kemp,,Brian Kemp
+2,cheikh taylor,,Cheikh Taylor
+2,chip roy,,Chip Roy
+2,chris chirsty,,Chris Christie
+2,chris christi,,Chris Christie
+2,chris christie,,Chris Christie
+2,chris christy,,Chris Christie
+2,chris cristy,,Chris Christie
+2,chris kristie,,Chris Christie
+2,christie,,Chris Christie
+2,christy,,Chris Christie
+2,crhris christi,,Chris Christie
+2,gov christie,,Chris Christie
+2,l chris christie,,Chris Christie
+2,charles schumer,,Chuck Schumer
+2,chuck schemer,,Chuck Schumer
+2,chuck schmuer,,Chuck Schumer
+2,chuck schumer,,Chuck Schumer
+2,chuck schummer,,Chuck Schumer
+2,chuck shumer,,Chuck Schumer
+2,chuck shumir,,Chuck Schumer
+2,chuckie shumer,,Chuck Schumer
+2,schumer,,Chuck Schumer
+2,senator chuck schumer,,Chuck Schumer
+2,shumer,,Chuck Schumer
+2,shummer,,Chuck Schumer
+2,condoleezza rice,,Condoleezza Rice
+2,booker,,Cory Booker
+2,corey booker,,Cory Booker
+2,dean phillips,,Dean Phillips
+2,phillips,,Dean Phillips
+2,cheney,,Dick Cheney
+2,dick chaney,,Dick Cheney
+2,dick cheney,,Dick Cheney
+2,donald j trump,,Donald Trump
+2,donald trimp,,Donald Trump
+2,donald trump,,Donald Trump
+2,donald trumph,,Donald Trump
+2,donald trumt,,Donald Trump
+2,donald trup,,Donald Trump
+2,donasld trump,,Donald Trump
+2,fat ass donal trump,,Donald Trump
+2,idiot trump,,Donald Trump
+2,lockdown donald,,Donald Trump
+2,president trump,,Donald Trump
+2,richard trump,,Donald Trump
+2,should trump,,Donald Trump
+2,teump,,Donald Trump
+2,thrump,,Donald Trump
+2,trumo,,Donald Trump
+2,trump,,Donald Trump
+2,trump again,,Donald Trump
+2,trump eeeewse,,Donald Trump
+2,trumph,,Donald Trump
+2,trunp,,Donald Trump
+2,doug burgum,,Douglas Burgum
+2,dwight eisenhower,,Dwight Eisenhower
+2,eisenhower,,Dwight Eisenhower
+2,stefanik,,Elise Stefanik
+2,elisabeth warren,,Elizabeth Warren
+2,elizabeth warren,,Elizabeth Warren
+2,warren,,Elizabeth Warren
+2,eric schmidt,,Eric Schmitt
+2,franklin d roosevelt,,Franklin D. Roosevelt
+2,franklin delano roosevelt,,Franklin D. Roosevelt
+2,franklin roosevelt,,Franklin D. Roosevelt
+2,roosevelt,Democrat,Franklin D. Roosevelt
+2,gary palmer,,Gary Palmer
+2,gabin newsom,,Gavin Newsom
+2,gaven newsom,,Gavin Newsom
+2,gavin newsom,,Gavin Newsom
+2,gavin newsome,,Gavin Newsom
+2,kalvin newsome,,Gavin Newsom
+2,newsom,,Gavin Newsom
+2,newsome,,Gavin Newsom
+2,newsum,,Gavin Newsom
+2,bush one,,George HW Bush
+2,bush sr,,George HW Bush
+2,george h w bush,,George HW Bush
+2,george hw bush,,George HW Bush
+2,gw bush senior,,George HW Bush
+2,george de santos,,George Santos
+2,george santos,,George Santos
+2,rob santos,,George Santos
+2,santas,,George Santos
+2,santos,,George Santos
+2,busch,,"George W Bush, ambiguous"
+2,bush,,"George W Bush, ambiguous"
+2,george busch,,"George W Bush, ambiguous"
+2,george bush,,"George W Bush, ambiguous"
+2,bush two,,"George W Bush, unambiguous"
+2,george w busch,,"George W Bush, unambiguous"
+2,george w bush,,"George W Bush, unambiguous"
+2,gw bush jr,,"George W Bush, unambiguous"
+2,john w bush,,"George W Bush, unambiguous"
+2,president george w bush,,"George W Bush, unambiguous"
+2,ford,,Gerald Ford
+2,youngkin,,Glenn Youngkin
+2,abbot,,Greg Abbott
+2,abbott,,Greg Abbott
+2,governor abbott,,Greg Abbott
+2,greg abbot,,Greg Abbott
+2,greg abbott,,Greg Abbott
+2,greg abott,,Greg Abbott
+2,gregg abbott,,Greg Abbott
+2,greg gianforte,,Greg Gianforte
+2,gretchen whitmer,,Gretchen Whitmer
+2,gretchen whitmore,,Gretchen Whitmer
+2,whitmer,,Gretchen Whitmer
+2,whitmore,,Gretchen Whitmer
+2,hakeem jefferies,,Hakeem Jeffries
+2,hakeem jeffress,,Hakeem Jeffries
+2,hakeem jeffries,,Hakeem Jeffries
+2,hakem jefferies,,Hakeem Jeffries
+2,jeffries,,Hakeem Jeffries
+2,harry truman,,Harry Truman
+2,truman,,Harry Truman
+2,herman cain,,Herman Cain
+2,clinton,,"Hillary Clinton, ambiguous"
+2,hilary clinton,,"Hillary Clinton, unambiguous"
+2,hillary,,"Hillary Clinton, unambiguous"
+2,hillary clinton,,"Hillary Clinton, unambiguous"
+2,hilliary,,"Hillary Clinton, unambiguous"
+2,hilory clinton,,"Hillary Clinton, unambiguous"
+2,vance,,J.D. Vance
+2,jb pritzer,,JB Pritzker
+2,jaime harrison,,Jaime Harrison
+2,jamie harrison,,Jaime Harrison
+2,governor janet mills,,Janet Mills
+2,jason rae,,Jason Rae
+2,jerry nadler,,Jerrold Nadler
+2,john  danner,,Jim Danner
+2,jim jordan,,Jim Jordan
+2,representative jim jordan,,Jim Jordan
+2,carter,,Jimmy Carter
+2,jimmy carter,,Jimmy Carter
+2,joe manchin,,Joe Manchin
+2,manchin,,Joe Manchin
+2,senator manchin,,Joe Manchin
+2,john barrasso,,John Barrasso
+2,john curran,,John Curran
+2,john f robert,,John F Robert
+2,kennedy,,John F. Kennedy ambiguous
+2,jfk,,"John F. Kennedy, unambiguous"
+2,john  kennedy,,"John F. Kennedy, unambiguous"
+2,john f kennedy,,"John F. Kennedy, unambiguous"
+2,john kenndy,,"John F. Kennedy, unambiguous"
+2,john kennedy,,"John F. Kennedy, unambiguous"
+2,fetterman,,John Fetterman
+2,john fetterman,,John Fetterman
+2,john kasich,,John Kasich
+2,kerry,,John Kerry
+2,john mcain,,John McCain
+2,john mccain,,John McCain
+2,mccain,,John McCain
+2,john tester,,Jon Tester
+2,baby joe,,Joseph Biden
+2,baiden,,Joseph Biden
+2,beiden,,Joseph Biden
+2,biden,,Joseph Biden
+2,bidon,,Joseph Biden
+2,biedin,,Joseph Biden
+2,jhon biden,,Joseph Biden
+2,jo biden,,Joseph Biden
+2,joe abiden,,Joseph Biden
+2,joe bden,,Joseph Biden
+2,joe bidden,,Joseph Biden
+2,joe biden,,Joseph Biden
+2,joe bidien,,Joseph Biden
+2,joe binden,,Joseph Biden
+2,joe boden,,Joseph Biden
+2,joe buden,,Joseph Biden
+2,joseph biden,,Joseph Biden
+2,president biden,,Joseph Biden
+2,president joe biden,,Joseph Biden
+2,sleepy joe,,Joseph Biden
+2,josh green,,Josh Green
+2,josh hawley,,Joshua Hawley
+2,camala,,Kamala Harris
+2,camella,,Kamala Harris
+2,harris,,Kamala Harris
+2,kalama harris,,Kamala Harris
+2,kalmara harris,,Kamala Harris
+2,kamala,,Kamala Harris
+2,kamala hariis,,Kamala Harris
+2,kamala harris,,Kamala Harris
+2,kamale harris,,Kamala Harris
+2,kamela harris,,Kamala Harris
+2,kamila,,Kamala Harris
+2,kamila harris,,Kamala Harris
+2,kamilia harris,,Kamala Harris
+2,kamilla harris,,Kamala Harris
+2,kammala harris,,Kamala Harris
+2,karen harris,,Kamala Harris
+2,karmela harris,,Kamala Harris
+2,kemal harris,,Kamala Harris
+2,khamela harris,,Kamala Harris
+2,pamala harris,,Kamala Harris
+2,pamela harris,,Kamala Harris
+2,tamala harris,,Kamala Harris
+2,vice president kamala harris,,Kamala Harris
+2,katherine clark,,Katherine Clark
+2,katy porter,,Katherine Porter
+2,kathy hochul,,Kathleen Hochul
+2,keith greiner,,Keith Greiner
+2,kevin mccarthey,,Kevin McCarthy
+2,kevin mccarthy,,Kevin McCarthy
+2,mccarthy,,Kevin McCarthy
+2,kevin stitt,,Kevin Stitt
+2,kristina karamo,,Kristina Karamo
+2,boebert,,Lauren Boebert
+2,larry hogan,,Lawrence Hogan
+2,graham,,Lindsey Graham
+2,lindsay graham,,Lindsey Graham
+2,lindsey graham,,Lindsey Graham
+2,sara graham,,Lindsey Graham
+2,liz chaney,,Liz Cheney
+2,liz chanie,,Liz Cheney
+2,liz cheney,,Liz Cheney
+2,liz cheyney,,Liz Cheney
+2,lydon johnson,,Lyndon Johnson
+2,maggie hassan,,Maggie Hassan
+2,marco rubio,,Marco Rubio
+2,marko rubio,,Marco Rubio
+2,marianne williamson,,Marianne Williamson
+2,williamson,,Marianne Williamson
+2,green,,Marjorie Taylor Greene
+2,greene,,Marjorie Taylor Greene
+2,majorie taylor green,,Marjorie Taylor Greene
+2,margie green,,Marjorie Taylor Greene
+2,margie taylor green,,Marjorie Taylor Greene
+2,marjorie,,Marjorie Taylor Greene
+2,marjorie taylor green,,Marjorie Taylor Greene
+2,marjory taylor greene,,Marjorie Taylor Greene
+2,mtg,,Marjorie Taylor Greene
+2,taylor greene,,Marjorie Taylor Greene
+2,mark kelly,,Mark Kelly
+2,mark meadows,,Mark Meadows
+2,blackburn,,Marsha Blackburn
+2,gaetz,,Matt Gaetz
+2,matt gaetz,,Matt Gaetz
+2,maura healy,,Maura Healey
+2,johnson,,Michael Johnson
+2,johnston,,Michael Johnson
+2,m johnson,,Michael Johnson
+2,michael johnson,,Michael Johnson
+2,mike johnsin,,Michael Johnson
+2,mike johnson,,Michael Johnson
+2,speaker johnson,,Michael Johnson
+2,mike braun,,Mike Braun
+2,dewine,,Mike DeWine
+2,mike dewine,,Mike DeWine
+2,mike huckabee,,Mike Huckabee
+2,mike lee,,Mike Lee
+2,mike pence,,Mike Pence
+2,mike pense,,Mike Pence
+2,mike pience,,Mike Pence
+2,pence,,Mike Pence
+2,pense,,Mike Pence
+2,mc connell,,Mitch Mcconnell
+2,mcconel,,Mitch Mcconnell
+2,mcconnel,,Mitch Mcconnell
+2,mcconnell,,Mitch Mcconnell
+2,mitch,,Mitch Mcconnell
+2,mitch maconellj,,Mitch Mcconnell
+2,mitch mcconel,,Mitch Mcconnell
+2,mitch mcconell,,Mitch Mcconnell
+2,mitch mcconnel,,Mitch Mcconnell
+2,mitch mcconnell,,Mitch Mcconnell
+2,mitch o'connell,,Mitch Mcconnell
+2,mitch oconnell,,Mitch Mcconnell
+2,mitch whatever,,Mitch Mcconnell
+2,mitchell,,Mitch Mcconnell
+2,senator mitch mcconnell,,Mitch Mcconnell
+2,mit romney,,Mitt Romney
+2,mitt romeny,,Mitt Romney
+2,mitt rommey,,Mitt Romney
+2,mitt romney,,Mitt Romney
+2,romney,,Mitt Romney
+2,nancy,,Nancy Pelosi
+2,nancy peloiz,,Nancy Pelosi
+2,nancy pelosi,,Nancy Pelosi
+2,nancy pelosie,,Nancy Pelosi
+2,nancy pelosio,,Nancy Pelosi
+2,nancy pelosis,,Nancy Pelosi
+2,nancy peloski,,Nancy Pelosi
+2,nancy pelozi,,Nancy Pelosi
+2,nancy pelsoi,,Nancy Pelosi
+2,nancy piloski,,Nancy Pelosi
+2,palosey,,Nancy Pelosi
+2,pelosi,,Nancy Pelosi
+2,pelossi,,Nancy Pelosi
+2,polesi,,Nancy Pelosi
+2,polosi,,Nancy Pelosi
+2,representative nancy pelosi,,Nancy Pelosi
+2,gingrich,,Newt Gingrich
+2,newt gingrich,,Newt Gingrich
+2,nicole beus harris,,Nicole Beus Harris
+2,hailey,,Nikki Haley
+2,haley,,Nikki Haley
+2,halley,,Nikki Haley
+2,nicki haley,,Nikki Haley
+2,nicky haley,,Nikki Haley
+2,niki,,Nikki Haley
+2,niki haley,,Nikki Haley
+2,niki halley,,Nikki Haley
+2,niki haly,,Nikki Haley
+2,niki hayley,,Nikki Haley
+2,nikii haley,,Nikki Haley
+2,nikki,,Nikki Haley
+2,nikki hailey,,Nikki Haley
+2,nikki haley,,Nikki Haley
+2,nikki halley,,Nikki Haley
+2,nikky haley,,Nikki Haley
+2,vikki haley,,Nikki Haley
+2,pete aguilar,,Pete Aguilar
+2,buttegig,,Pete Buttigieg
+2,pete buddigegg,,Pete Buttigieg
+2,pete buttigieg,,Pete Buttigieg
+2,phillip gunn,,Philip Gunn
+2,phil murphy,,Philip Murphy
+2,rand paul,,Rand Paul
+2,wornock,,Raphael Warnock
+2,mayor daly chicago ill,,Richard Daley
+2,dick durban,,Richard Durbin
+2,dick durbin,,Richard Durbin
+2,durbin,,Richard Durbin
+2,richard durbin,,Richard Durbin
+2,nixon,,Richard Nixon
+2,richard nixion,,Richard Nixon
+2,richard nixon,,Richard Nixon
+2,rick scott,,Rick Scott
+2,robert kennedy,,Robert F. Kennedy
+2,robert kenney,,Robert F. Kennedy
+2,robert f kennedy jr,,Robert F. Kennedy Jr.
+2,de saintes,,Ron DeSantis
+2,de santis,,Ron DeSantis
+2,de santos,,Ron DeSantis
+2,desantes,,Ron DeSantis
+2,desanties,,Ron DeSantis
+2,desantis,,Ron DeSantis
+2,desantos,,Ron DeSantis
+2,desantus,,Ron DeSantis
+2,rick desantis,,Ron DeSantis
+2,robert desantis,,Ron DeSantis
+2,ron de aantis,,Ron DeSantis
+2,ron de santis,,Ron DeSantis
+2,ron de santos,,Ron DeSantis
+2,ron desantes,,Ron DeSantis
+2,ron desantia,,Ron DeSantis
+2,ron desantis,,Ron DeSantis
+2,ron desantos,,Ron DeSantis
+2,ron desanttis,,Ron DeSantis
+2,ron destantis,,Ron DeSantis
+2,ronald de santis,,Ron DeSantis
+2,ronald desantis,,Ron DeSantis
+2,rondesantis,,Ron DeSantis
+2,ron paul,,Ron Paul
+2,ron johnson,,Ronald Johnson
+2,gun grabber regan,,Ronald Reagan
+2,reagan,,Ronald Reagan
+2,reagen,,Ronald Reagan
+2,regan,,Ronald Reagan
+2,ronald raegan,,Ronald Reagan
+2,ronald ragan,,Ronald Reagan
+2,ronald ragen,,Ronald Reagan
+2,ronald raygun,,Ronald Reagan
+2,ronald reagan,,Ronald Reagan
+2,ronald regan,,Ronald Reagan
+2,ronna mc daniel,,Ronna Mcdaniel
+2,ronna mcdaniel,,Ronna Mcdaniel
+2,perot,,Ross Perot
+2,ros perro,,Ross Perot
+2,rudy guiliani,,Rudy Giuliani
+2,sara huchabee sanders,,Sarah Huckabee Sanders
+2,palen,,Sarah Palin
+2,sarah palin,,Sarah Palin
+2,s scalise,,Steve Scalise
+2,scalise,,Steve Scalise
+2,steve scalise,,Steve Scalise
+2,susan collins,,Susan Collins
+2,susan wild,,Susan Wild
+2,tammy duckworth,,Tammy Duckworth
+2,tate reeves,,Tate Reeves
+2,cruz,,Ted Cruz
+2,ted cruz,,Ted Cruz
+2,tes cruz,,Ted Cruz
+2,ted kennedy,,Ted Kennedy
+2,teddy kennedy,,Ted Kennedy
+2,ted budd,,Theodore Budd
+2,roosevelt,Republican,Theodore Roosevelt
+2,teddy roosevelt,,Theodore Roosevelt
+2,theodore roosevelt,,Theodore Roosevelt
+2,tom cotton,,Thomas Cotton
+2,thomas jefferson,,Thomas Jefferson
+2,tim ryan,,Tim Ryan
+2,tim scott,,Tim Scott
+2,tip o'neal,,Tip O'Neill
+2,tom emmer,,Tom Emmer
+2,tom emmere,,Tom Emmer
+2,tony mccombie,,Tony Mccombie
+2,valente gonzales,,Vicente Gonzalez
+2,victoria spartz,,Victoria Spartz
+2,rama swamy,,Vivek Ramaswamy
+2,ramaswami,,Vivek Ramaswamy
+2,ramaswamy,,Vivek Ramaswamy
+2,ramishwami,,Vivek Ramaswamy
+2,vivak,,Vivek Ramaswamy
+2,vivak ramiswami,,Vivek Ramaswamy
+2,vivek,,Vivek Ramaswamy
+2,vivek ram,,Vivek Ramaswamy
+2,vivek ramaswamay,,Vivek Ramaswamy
+2,vivek ramaswamey,,Vivek Ramaswamy
+2,vivek ramaswami,,Vivek Ramaswamy
+2,vivek ramaswammi,,Vivek Ramaswamy
+2,vivek ramaswammy,,Vivek Ramaswamy
+2,vivek ramaswamy,,Vivek Ramaswamy
+2,vivek ramaswaywi,,Vivek Ramaswamy
+2,vivek romersay,,Vivek Ramaswamy
+2,vivik,,Vivek Ramaswamy
+2,william howard taft,,William Howard Taft
+2,acn,,
+2,adam sandler,,
+2,antichrist,,
+2,ass,,
+2,asshole,,
+2,attention,,
+2,bennett,,
+2,bill,,
+2,bill gates,,
+2,buŕr,,
+2,candace owens,,
+2,cara,,
+2,chris,,
+2,colt butt,,
+2,dang,,
+2,daniel,,
+2,davis,,
+2,dde,,
+2,democrat,,
+2,desstos,,
+2,determined,,
+2,dianne,,
+2,dishonest,,
+2,dominican,,
+2,don't know,,
+2,donald,,
+2,egocentric,,
+2,elon musk,,
+2,fifth,,
+2,fit rug do,,
+2,flacco,,
+2,foreign,,
+2,gay,,
+2,george,,
+2,george washington,,
+2,governor of pa,,
+2,hitler,,
+2,homos,,
+2,honest,,
+2,hunter biden,,
+2,i don't know,,
+2,i don't remember,,
+2,i dont know,,
+2,i dont pay,,
+2,idk,,
+2,j,,
+2,jackson,,
+2,james madison,,
+2,jane s collins,,
+2,jean pierre,,
+2,jeffrey epstein,,
+2,jeremy,,
+2,jfk jr,,
+2,jill biden,,
+2,joe,,
+2,joe santis,,
+2,john,,
+2,jones,,
+2,justice thomas,,
+2,king,,
+2,kirk tom,,
+2,manipulative,,
+2,margaret,,
+2,mark,,
+2,michelle obama,,
+2,mike,,
+2,mills,,
+2,na,,
+2,naive,,
+2,neutral,,
+2,no,,
+2,no one,,
+2,nobe,,
+2,nome,,
+2,none,,
+2,nonenone,,
+2,not sure,,
+2,nothing,,
+2,paul simmons,,
+2,puppets,,
+2,reliable,,
+2,republicans,,
+2,ronald,,
+2,ruiz,,
+2,rush do,,
+2,sanchez,,
+2,sanchious,,
+2,sarah,,
+2,satan,,
+2,scam,,
+2,scott,,
+2,somebody else,,
+2,soto,,
+2,speaker of the house,,
+2,strong willed,,
+2,ted,,
+2,tf do,,
+2,the first one,,
+2,the guy we have now,,
+2,the only way,,
+2,the other asshole,,
+2,the the daily caller,,
+2,the vice president,,
+2,then,,
+2,they are all crooks,,
+2,they are all insurrectionists,,
+2,they should all be in jail,,
+2,tom cruise,,
+2,tom scott,,
+2,trustworthy,,
+2,unsure,,
+2,vic,,
+2,vp of trump,,
+2,walter,,
+2,white,,
+2,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,,
+2,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,,

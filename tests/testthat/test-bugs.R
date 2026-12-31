@@ -314,3 +314,25 @@ test_that("Each politician's facts are coded once and agree with the published c
   # Politicians on the closed-ended lists need every fact
   expect_false(anyNA(s2$df_closed_long_w2[c("office", "recent", "politician_gender", "politician_race")]))
 })
+
+test_that("Every answer is matched by the answers file", {
+  answers <- readr::read_csv(here::here("data", "politicians", "answers.csv"), show_col_types = FALSE)
+  open <- s2$df_er_open_w2
+  expect_setequal(answers$answer[answers$study == 1], stats::na.omit(w1$politician_as_entered))
+  expect_setequal(answers$answer[answers$study == 2], stats::na.omit(open$politicians_open_lower))
+  named <- \(answer) unique(open$politican_clean[open$politicians_open_lower %in% answer])
+  expect_equal(named("george w busch"), "George W Bush, unambiguous")
+  expect_setequal(named("roosevelt"), c("Franklin D. Roosevelt", "Theodore Roosevelt"))
+})
+
+test_that("Ambiguous names are shared out as clear ones are", {
+  source(here::here("R", "answers.R"), local = TRUE)
+  set.seed(1)
+  names <- rep(c("a", "b", "either", NA), c(3000, 1000, 4000, 10))
+  shared <- suppressMessages(allocate_ambiguous(names, list(either = c("b", "a"))))
+  drawn <- shared$prop[names %in% "either"]
+  expect_equal(mean(drawn == "a"), 0.75, tolerance = 0.03)
+  expect_true(all(shared$moderate[names %in% "either"] == "b"))
+  expect_true(all(shared$extreme[names %in% "either"] == "a"))
+  expect_equal(shared$prop[!names %in% "either"], names[!names %in% "either"])
+})

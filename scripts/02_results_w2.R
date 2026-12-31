@@ -18,11 +18,7 @@ source("scripts/00_survey_df_clean.R")
 df_er_open_w2 <-
   df_er_open_w2 |> 
   ungroup() |> 
-  # politican_clean_count is missing when the politician belongs to the other
-  # party, so none of the scores should count.
-  mutate(across(c(politican_clean_prop, politican_clean_moderate, politican_clean_extreme),
-                \(name) if_else(is.na(politican_clean_count), NA, name)),
-         cfscore = cfscores[politican_clean_prop],
+  mutate(cfscore = cfscores[politican_clean_prop],
          extremity = scale_extremity(cfscore, party_open_q),
          extremity_moderate = scale_extremity(cfscores[politican_clean_moderate], party_open_q),
          extremity_extreme = scale_extremity(cfscores[politican_clean_extreme], party_open_q),
@@ -159,12 +155,11 @@ print(bind_rows(
 ))
 
 
-# Politicians named under the wrong party, leaving aside historical and
-# third-party figures and "Kennedy" (which could be either party's)
-not_clearly_wrong <- c("Dwight Eisenhower", "Abraham Lincoln", "Thomas Jefferson", "Benjamin Franklin",
-                       "Ross Perot", "John F. Kennedy ambiguous")
+# Politicians named under the wrong party, leaving aside third-party figures and
+# "Kennedy", which could be Senator John Kennedy, a Republican
 df_er_open_w2 |>
-  filter(!is.na(politican_clean), party_name != party_open_q, !politican_clean %in% not_clearly_wrong) |>
+  filter(party_name %in% c("Democrat", "Republican"), party_name != party_open_q,
+         politican_clean != "John F. Kennedy ambiguous") |>
   count(party_open_q, politican_clean, sort = TRUE) |>
   mutate(total = sum(n)) |>
   print()

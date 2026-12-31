@@ -14,6 +14,7 @@ study,politician,office,recent
 1,Bob Dole,senator,no
 1,Bobby Jindal,governor,yes
 1,Chris Christie,governor,yes
+1,Chuck Hagel,other cabinet secretary,yes
 1,Chuck Schumer,senator,yes
 1,Condoleezza Rice,secretary of state,yes
 1,Cory Booker,senator,yes
@@ -80,6 +81,7 @@ study,politician,office,recent
 1,Nancy Pelosi,representative,yes
 1,Newt Gingrich,representative,yes
 1,Nikki Haley,governor,yes
+1,Orrin Hatch,senator,yes
 1,Pat Buchanan,none,yes
 1,Patrick Leahy,senator,yes
 1,Paul Ryan,representative,yes

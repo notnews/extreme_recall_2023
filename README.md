@@ -18,9 +18,10 @@ Half of Study 2 (362 people) was also asked which state or local leaders come to
 |---|---|
 | `data/turk/` | Study 1 (MTurk) survey data |
 | `data/lucid/` | Study 2 (Lucid, January 2024) survey data, codebook, and questionnaire |
-| `data/politicians/` | `politician_names.csv` (how each study writes a name), `politician_dime_ids.csv` (every DIME record of each politician), `politician_facts.csv` (party, gender and race), `politician_offices.csv` (office and recency as of each survey) |
+| `data/politicians/` | `answers.csv` (the politician each distinct answer refers to), `politician_names.csv` (how each study writes a name), `politician_dime_ids.csv` (every DIME record of each politician), `politician_facts.csv` (party, gender and race), `politician_offices.csv` (office and recency as of each survey) |
 | `data/cf_scores/` | DIME recipient CFscores (1979–2020) |
 | `data/kim_et_al/` | Media coverage replication files from Kim et al. |
+| `R/answers.R` | Match answers to politicians, and allocate ambiguous names such as "Bush" |
 | `R/dime.R` | The rule for each politician's DIME score: the last real campaign before the survey |
 | `R/figures.R` | Shared layouts for Figures 1 and 4, for Figures 3 and 6, and for the office figures |
 | `R/tables.R` | Shared layout for Tables 2 and 4 |

@@ -10,184 +10,76 @@ library("lmerTest")
 library("broom.mixed")
 
 source(here::here("R", "dime.R"))
+source(here::here("R", "answers.R"))
 source(here::here("R", "tables.R"))
 source(here::here("R", "figures.R"))
 
 set.seed(20230101L)
 dir.create(here::here("data", "build"), recursive = TRUE, showWarnings = FALSE)
 
-# Loading the data
-bill    <- c("bill clinton", "pres. clinton", "president clinton")
-hillary <- c("hilary clinton", "hillary clinton", "hillary", "hilliary clinton", "hillary cliton", "hiliary clinton", "hillary rodham clinton", "hillary cllinton")
-clinton <- c("clinton", "klinton", "clintony")
-jeb     <- c("jeb bush","bush's brother")
-bush <- c("president bush", "george bush", "bush")
-gwb  <- c("w. bush", "president george bush (jr)", "president george bush (2nd one)", 
-          "george wbush", "george w. bush", "george w bush", "george bush jr.", 
-          "george bush jr", "george bush ii", "bush junior", "bush jr.", 
-          "bush jr", "bush 2")
-ghwb <- c("george hw bush", "george h.w. bush", "george h. w. bush", 
-          "george h. bush", "george h w bush", "george bush, sr.", 
-          "george bush, senior", "george bush sr.", "g hw bush", "bush sr", 
-          "bush senior")
-
-
+# 1. Load the data ---
 
 scores <- readRDS(here::here("data", "build", "politicians.rds")) |>
   filter(study == 1)
-
-df_missing_names <- read_csv("data/politicians/wave1_politicians - wave1_names.csv") |> 
-  drop_na(politician_as_entered) |> 
-  dplyr::select(-recall_party) |> 
-  distinct()
-
-df_w1       <- import("data/turk/cleansurvey.dta") |> 
-  # Scores come from data/build/politicians.rds
-  dplyr::select(-c(cfscore, dwnom1, dwnom2, cfscoresdyn)) |>
-  rename(ResponseId = uniqid) |> 
-  mutate(party_name = ifelse(recall_party == "dem", "Democrat", 
-                             ifelse(recall_party == "rep", "Republican", NA)))
-
-
-df_w1_politician <- 
-  df_w1 |> 
-  dplyr::select(ResponseId, recall_party, recall_order, name, dem_ex_1:rep_ex_3, 
-                recall_rating, exec:party_name)
-
-df_w1_survey <- 
-  df_w1 |> 
-  dplyr::select(-c(recall_party, recall_order, name, dem_ex_1:rep_ex_3, 
-                   recall_rating, exec:party_name)) |> 
-  distinct()
-
-
-df_matched_names <-
-  df_w1 |> 
-  dplyr::select(dem_ex_1:rep_ex_3) |> 
-  distinct() |> 
-  pivot_longer(cols = everything(),
-               #cols = -c(ResponseId),
-               names_to = "question",
-               values_to = "politician_as_entered") |> 
-  separate(question, into = c("party", "drop", "number")) |> 
-  mutate(number = as.numeric(number),
-         politician_as_entered = ifelse(politician_as_entered == "", NA, politician_as_entered),
-         politician_as_entered = str_squish(politician_as_entered)) |>
-  drop_na(politician_as_entered) |> 
-  dplyr::select(politician_as_entered) |> 
-  distinct() |> 
-  left_join(df_missing_names) 
-
-
-
 cfscores <- deframe(dplyr::select(scores, name, cfscore))
+parties <- deframe(dplyr::select(scores, name, party))
 by_name <- transmute(scores, politician = name, cfscore)
-clintons <- by_extremity(by_name, c("bill clinton", "hillary clinton"))
-bushes <- by_extremity(by_name, c("george w bush", "george h. w. bush"))
 
-df_w1_complete <- 
-  df_w1 |> 
-  dplyr::select(ResponseId, dem_ex_1:rep_ex_3) |> 
-  distinct() |> 
-  pivot_longer(cols = -c(ResponseId),
-               names_to = "question",
-               values_to = "politician_as_entered") |> 
-  separate(question, into = c("party", "drop", "number"))  |> 
-  mutate(number = as.numeric(number),
-         politician_as_entered = ifelse(politician_as_entered == "", NA, politician_as_entered),
-         politician_as_entered = str_squish(politician_as_entered)) |> 
-  left_join(df_matched_names) |> 
-  rename(name = name_cleaned,
-         recall_order = number,
-         recall_party = party) |> 
-  left_join(df_w1_politician) |> 
-  dplyr::select(-c(dem_ex_1:rep_ex_3)) |> 
-  group_by(recall_party, name) |> 
-  fill(exec, gov, leg, legleader,
-       .direction = "updown")  |> 
-  group_by(name) |> 
-  add_count(recall_party, name = "subtotal") |> 
-  distinct() |> 
-  add_count(name = "total") |> 
-  mutate(name = ifelse(total > 1 & subtotal != max(subtotal), NA, name),
-         name = ifelse(name == "harry truman" & recall_party == "rep", NA, name),
-         # Republican senators no one named under the Republican question
-         name = ifelse(name %in% c("chuck hagel", "orin hatch") & recall_party == "dem", NA, name)) |> 
-  dplyr::select(-c(subtotal, total)) |> 
-  ungroup() |> 
-  mutate(party_name_new = ifelse(is.na(party_name) & recall_party == "dem", "Democrat",
-                                 ifelse(is.na(party_name) & recall_party == "rep", "Republican", NA)),
-         party_name = coalesce(party_name, party_name_new),
-         # First named = 1, third = 0
-         number_inverse = (3 - recall_order) / 2) |> 
-  dplyr::select(-c(ends_with("_new"), drop)) |> 
-  left_join(df_w1_survey) |> 
-  group_by(ResponseId, recall_party) |>
-  mutate(politicians_open_count = sum(!is.na(name))) |>
-  ungroup() |>
+# One row per politician recalled
+df_w1 <- import("data/turk/cleansurvey.dta") |>
+  rename(ResponseId = uniqid)
+
+ratings <- df_w1 |>
+  distinct(ResponseId, recall_party, recall_order, recall_rating)
+
+df_w1_survey <- df_w1 |>
+  dplyr::select(-c(dem_ex_1:rep_ex_3, recall_party, recall_order, recall_rating, name, exec:legleader,
+                   cfscore, dwnom1, dwnom2, cfscoresdyn)) |>
+  distinct()
+
+# 2. Code each answer ---
+
+df_w1_complete <- df_w1 |>
+  distinct(ResponseId, pick(dem_ex_1:rep_ex_3)) |>
+  pivot_longer(cols = -ResponseId, names_to = c("recall_party", "recall_order"), names_pattern = "(dem|rep)_ex_(\\d)",
+               values_to = "politician_as_entered") |>
   mutate(
-    name = ifelse(name %in% jeb, "jeb bush", name),
-    clinton_assign = ifelse(
-      politician_as_entered %in% clinton,
-      sample(c("bill", "hillary"), size = n(), replace = TRUE, prob = c(0.485, 0.515)),
-      NA_character_
-    ),
-    bush_assign = ifelse(
-      politician_as_entered %in% bush,
-      sample(c("w", "hw"), size = n(), replace = TRUE, prob = c(0.758, 0.242)),
-      NA_character_
-    ),
-    # `name` is missing when the politician belongs to the other party. Keep it
-    # missing, or the raw text below would score a Clinton as a Republican.
-    name_extreme = case_when(
-      is.na(name) ~ NA_character_,
-      politician_as_entered %in% clinton ~ clintons[2],
-      politician_as_entered %in% bill ~ "bill clinton",
-      politician_as_entered %in% hillary ~ "hillary clinton",
-      politician_as_entered %in% bush ~ bushes[2],
-      politician_as_entered %in% ghwb ~ "george h. w. bush",
-      politician_as_entered %in% gwb ~ "george w bush",
-      .default = name
-    ),
-    name_moderate = case_when(
-      is.na(name) ~ NA_character_,
-      politician_as_entered %in% clinton ~ clintons[1],
-      politician_as_entered %in% bill ~ "bill clinton",
-      politician_as_entered %in% hillary ~ "hillary clinton",
-      politician_as_entered %in% bush ~ bushes[1],
-      politician_as_entered %in% ghwb ~ "george h. w. bush",
-      politician_as_entered %in% gwb ~ "george w bush",
-      .default = name
-    ),
-    name_prop = case_when(
-      is.na(name) ~ NA_character_,
-      clinton_assign == "bill" ~ "bill clinton",
-      clinton_assign == "hillary" ~ "hillary clinton",
-      politician_as_entered %in% bill ~ "bill clinton",
-      politician_as_entered %in% hillary ~ "hillary clinton",
-      bush_assign == "w" ~ "george w bush",
-      bush_assign == "hw" ~ "george h. w. bush",
-      politician_as_entered %in% ghwb ~ "george h. w. bush",
-      politician_as_entered %in% gwb ~ "george w bush",
-      .default = name
-    )
+    recall_order = as.numeric(recall_order),
+    politician_as_entered = na_if(str_squish(politician_as_entered), ""),
+    party_name = if_else(recall_party == "dem", "Democrat", "Republican")
   ) |>
+  left_join(read_answers(1), by = c(politician_as_entered = "answer", party_name = "party_asked"),
+            relationship = "many-to-one") |>
+  rename(name_any_party = name) |>
+  left_join(ratings, by = c("ResponseId", "recall_party", "recall_order"), relationship = "one-to-one") |>
+  left_join(df_w1_survey, by = "ResponseId", relationship = "many-to-one") |>
+  mutate(
+    politician_party = case_match(
+      name_any_party,
+      "clinton, ambiguous" ~ "Democrat",
+      "bush, ambiguous" ~ "Republican",
+      .default = parties[name_any_party]
+    ),
+    # Politicians named under the other party do not count
+    name = if_else(politician_party == party_name, name_any_party, NA),
+    # First named = 1, third = 0
+    number_inverse = (3 - recall_order) / 2
+  ) |>
+  mutate(allocate_ambiguous(name, list(
+    "clinton, ambiguous" = by_extremity(by_name, c("bill clinton", "hillary clinton")),
+    "bush, ambiguous" = by_extremity(by_name, c("george w bush", "george h. w. bush"))
+  ))) |>
+  rename(name_prop = prop, name_moderate = moderate, name_extreme = extreme) |>
+  mutate(politicians_open_count = sum(!is.na(name)), .by = c(ResponseId, recall_party)) |>
   mutate(
     cfscore = cfscores[name_prop],
     extremity = scale_extremity(cfscore, party_name),
     extremity_moderate = scale_extremity(cfscores[name_moderate], party_name),
     extremity_extreme = scale_extremity(cfscores[name_extreme], party_name)
-  ) |>
-  dplyr::select(-c(bush_assign, clinton_assign))
-
+  )
+stopifnot(!anyNA(df_w1_complete$politician_party[!is.na(df_w1_complete$name_any_party)]))
 stopifnot(all(na.omit(df_w1_complete$name_prop) %in% scores$name))
 saveRDS(df_w1_complete, here::here("data", "build", "study1_clean.rds"), compress = FALSE)
-
-# Clean up
-rm(df_w1, df_w1_politician, df_w1_survey,
-   df_matched_names, df_missing_names,
-   bill, hillary, clinton, jeb, bush, ghwb, gwb)
-
 
 ## Number of politicians that came to mind
 df_w1_complete |> 
@@ -347,18 +239,11 @@ print(etable(
 ))
 
 
-# Politicians clearly named under the wrong party. The entries were read by hand,
-# because a cleared name can also be a non-answer or a non-politician.
-wrong_party <- list(
-  dem = c("bush", "cantor", "chris christie", "chuck hegel", "john boehner",
-          "newt gingrich", "nixon", "orin hatch", "rand paul", "ron paul"),
-  rep = c("barrac obama", "biden", "bill clinton", "harry reid", "harry truman", "hillary",
-          "jimmy carter", "john kerry", "kerry", "nancy pelosi", "obama")
-)
+# Politicians named under the wrong party
 df_w1_complete |>
-  summarize(wrong_party = sum(is.na(name) & (
-    (recall_party == "dem" & politician_as_entered %in% wrong_party$dem) |
-      (recall_party == "rep" & politician_as_entered %in% wrong_party$rep)))) |>
+  filter(politician_party != party_name) |>
+  count(party_name, name_any_party, sort = TRUE) |>
+  mutate(total = sum(n)) |>
   print()
 
 ## Closed ended analysis
